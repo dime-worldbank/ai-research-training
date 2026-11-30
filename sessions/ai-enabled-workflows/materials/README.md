@@ -269,6 +269,12 @@ lesson as same, changed, new or missing.
 
 ## Notes for presenting
 
+- **Short version of the deck.** Add `?short` to the address of the slides
+  (`.../slides/?short`) to present without the slides marked as full-only in
+  the source (`{.full-only}` after the slide title). The full deck, without
+  `?short`, keeps every slide and is the one to read afterwards. To move a
+  slide in or out of the short version, add or remove that mark and render.
+
 - **Choice of model.** With a large model the first attempts are already close
   and there is less to correct. For steps 2 and 3, a small, fast model in the
   model picker makes the gaps easier to see. In preparation, a small model

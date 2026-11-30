@@ -207,7 +207,7 @@ Each began as a task someone did by hand, many times. Today you write down one o
 Sessions 1, 2 and 6 of this series each used one of these. The point here is not the content of the skills but where they came from: a team's routine, written down.
 :::
 
-## Memory file or skill?
+## Memory file or skill? {.full-only}
 
 ```{=html}
 <div class="two-box">
@@ -372,7 +372,7 @@ The first lesson of the Moldova text becomes one row of the table:
 The lesson and the theme need judgment. The quote makes that judgment checkable.
 :::
 
-## The seven themes
+## The seven themes {.full-only}
 
 :::: {.columns}
 
@@ -405,7 +405,7 @@ The hard part is where two themes meet:
 A codebook is the list of themes plus the answers to questions like these.
 :::
 
-## The same shape as many research tasks
+## The same shape as many research tasks {.full-only}
 
 ```{=html}
 <div class="loop">
@@ -515,7 +515,7 @@ Open data/texts/T05744.txt and by-hand/hand_coded.csv side by side. Talk through
 data/texts/T05744.txt, first lesson. Each click highlights the part of the text the decision is about.
 :::
 
-## What I decide: which direction, which theme?
+## What I decide: which direction, which theme? {.full-only}
 
 :::: {.columns}
 
@@ -670,22 +670,6 @@ I did. Use the same columns and do the five texts again the same way.
 6 of 29 rows. One correction at a time, then look again. A correction can cause a new problem, as rule 2 did here in the other direction for T03770.
 :::
 
-## `agent-workflow-builder`: a helper skill
-
-A general helper we wrote for this session. You ask for one thing, and it builds that one thing for your task:
-
-::: {.mid-table}
-| You ask for | It builds |
-|---|---|
-| A check | A **script** that tests the output for what code can decide, and reports each problem |
-| A way to review | A **review sheet**: each source next to the output, evidence highlighted, a place for notes |
-| "Write down what we built" | A **skill and a memory file**, from what you said in the chat |
-| "Did that change break anything?" | A **test set** of the cases you approved, and a comparison with a new run |
-| "I did this a few times already" | A **list** of what you asked for and corrected in earlier sessions |
-:::
-
-It can also convert Word, PDF and Excel inputs into text an agent reads well, and test whether a cheaper model can run your skill. Before it builds, it puts the design to you with one recommendation, and you decide. In the demo project, in our [skills library](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library), and as a [download](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/agent-workflow-builder.zip).
-
 ## Iteration 4: add a check
 
 **What iteration 3 showed:** the agent tells me the quotes are exact. I cannot verify 29 quotes by eye, and next week there are a thousand.
@@ -817,7 +801,7 @@ so that a new chat gets this right the first time
 The list on the slide is shortened from what a small model returned in preparation. If you have existing material for the task (a protocol, a template, comments from past reviews), this is where you hand it over. Without the helper skill, the prompt in the materials README does the same. Fallback: copy harness/2-first-skill/ into the project.
 :::
 
-## What goes where
+## What goes where {.full-only}
 
 ::: {.mid-table}
 | File | Holds | From the example |
@@ -936,7 +920,7 @@ The agent proposes the wording. I approve it. Then a new chat runs the same text
 Numbers from one test run of the refined skill in preparation, with Claude models. Earlier comparison on the same ten texts, first skill against refined skill: texts where the rows did not match the text's own count went from 2 to 0, and open questions at the stop from 16 to 5. The sheet is shown with the filter Only flagged or changed.
 :::
 
-## What exists now
+## What exists now {.full-only}
 
 :::: {.columns}
 
@@ -970,7 +954,7 @@ What started as "I do this by hand" is now:
 
 ::::
 
-## Fast forward: the summary, first ask
+## Fast forward: the summary, first ask {.full-only}
 
 Twenty texts are coded and reviewed. The next part of the task is built the same way, starting with a plain ask:
 
@@ -1003,7 +987,7 @@ generic, such as "M&amp;E is important" (T03940-L06), and would be more useful w
 Shortened from what a small model returned in preparation. Its counts per theme were right this time; the point is that nothing guarantees it.
 :::
 
-## Fast forward: the summary, three corrections later
+## Fast forward: the summary, three corrections later {.full-only}
 
 ```markdown
 1. Tell me what recurs: a point needs lessons from at least two texts and ends
@@ -1039,7 +1023,7 @@ The same loop in a few minutes. With the helper skill: /agent-workflow-builder a
 
 # Agent or API? {background-color="#002A4F"}
 
-## Two ways to put a model to work
+## Two ways to put a model to work {.full-only}
 
 ::: {.small-table}
 | | **A coding agent**, in a chat | **A script that calls a model** through an API |
@@ -1080,7 +1064,7 @@ Ask of your own task:
 If enough trickles in regularly, a skill you run each time is the whole solution. You may never need the script.
 :::
 
-## Often both
+## Often both {.full-only}
 
 A chat handles tens of documents well. Thousands at once are a job for a script. The two fit together:
 
@@ -1098,7 +1082,7 @@ For the 6,800 lessons texts this is what a full run needs. For the 48 texts of t
 The rules are most of the work either way. A chat with an agent is the easiest place to develop them.
 :::
 
-## This is also what the tool makers recommend
+## This is also what the tool makers recommend {.full-only}
 
 The steps we followed are close to the published guidance on building skills:
 
@@ -1122,7 +1106,7 @@ VS Code: Chat: Open Customizations has a New Skill button, and you can ask the c
 
 # Which model? {background-color="#002A4F"}
 
-## Two ways to build: start strong, or start small
+## Two ways to build: start strong, or start small {.full-only}
 
 ```{=html}
 <div class="two-box">
@@ -1194,7 +1178,7 @@ Examples from research work:
 - Extracting the same fields from a set of papers, contracts or transcripts
 - Turning meeting notes into the team's action-item format
 
-## Already did this a few times with an agent?
+## Already did this a few times with an agent? {.full-only}
 
 Then the first iterations are already in your chat history. Start from them:
 
@@ -1289,6 +1273,19 @@ Ask yourself:
 ## Thank you {.closing}
 
 ```{=html}
+<script>
+/* Presenting mode. Open the deck with ?short at the end of the address to leave out the slides marked full-only.
+   Without it, every slide is shown. This runs before the deck starts, so the short deck numbers its slides on its own. */
+(function () {
+  var short = /[?&]short\b/.test(location.search);
+  var extra = document.querySelectorAll('.reveal .slides section.full-only');
+  if (short) {
+    extra.forEach(function (s) { s.setAttribute('data-visibility', 'hidden'); });
+    document.documentElement.classList.add('short-mode');
+  }
+  window.__deckMode = { short: short, fullOnly: extra.length };
+})();
+</script>
 <script>
 /* Places each zoom callout next to the rows it is about: below them when there is room, otherwise above,
    and never over the footer strip or beyond the slide. */
