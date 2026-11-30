@@ -1,0 +1,11 @@
+# Source material for preparing the session. Not published:
+# the email and notebooks are Claudia's, the workbooks are the full corpus.
+email_from_claudia.md
+0*_*.r
+1*_*.r
+*.xlsx
+
+# Working folders. The published demo package is icr-lessons.zip.
+icr-lessons/
+harness-dev/
+snapshots/

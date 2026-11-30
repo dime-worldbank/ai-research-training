@@ -1,0 +1,1339 @@
+---
+title: "Making Your Workflows AI-Enabled"
+subtitle: "Turning a task you repeat into a skill an AI agent can follow"
+author: "Jonas Weinert"
+institute: "DECDI, The World Bank"
+date: 2026-12-03
+date-format: "D MMMM YYYY"
+format:
+  decdi-revealjs:
+    output-file: index.html
+    self-contained: true
+    slide-number: true
+    toc: false
+    logo: "_extensions/decdi/logos/COLOR_WB_DEC.png"
+    footer: "AI for Research"
+    transition: none
+    background-transition: none
+    code-overflow: wrap
+    code-copy: true
+---
+
+## Objective
+
+```{=html}
+<style>
+/* Styles used across this deck. Kept here, inside the first slide, so they do not create an empty slide. */
+.reveal .slides a { text-decoration: underline; text-underline-offset: 0.15em; }
+.reveal div.sourceCode, .reveal pre.sourceCode { overflow: hidden !important; }
+.reveal .takeaway { font-family: 'Montserrat', sans-serif; font-weight: 700; color: #002A4F; font-size: 1.05em; border-left: 6px solid #2599CD; padding: 0.15em 0 0.15em 0.6em; margin-top: 0.8em; }
+.reveal .note-box { border-left: 4px solid #2599CD; background: #F5F8FB; padding: 0.5em 0.9em; margin: 0.6em 0; font-size: 0.78em; line-height: 1.4; }
+.reveal .loop { display: flex; align-items: stretch; gap: 0.4em; margin: 1.1em 0 1em; font-size: 0.6em; }
+.reveal .loop-step { flex: 1; background: #F5F8FB; border: 2px solid #2599CD; border-radius: 10px; padding: 0.55em 0.5em; text-align: center; line-height: 1.3; }
+.reveal .loop-step.dark { background: #002A4F; border-color: #002A4F; color: #FFFFFF; }
+.reveal .loop-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.15em; margin-bottom: 0.3em; }
+.reveal .loop-num { display: block; font-family: 'Montserrat', sans-serif; font-weight: 700; color: #2599CD; font-size: 1.5em; line-height: 1; margin-bottom: 0.15em; }
+.reveal .loop-step.dark .loop-num { color: #7FB8DE; }
+.reveal .loop-arrow { align-self: center; color: #2599CD; font-weight: 700; font-size: 1.4em; }
+.reveal .loop-back { text-align: center; font-size: 0.62em; color: #002A4F; margin-top: -0.4em; }
+.reveal .stat-row { display: flex; gap: 1em; margin: 0.5em 0 0.7em; }
+.reveal .stat-card { flex: 1; background: #F5F8FB; border-top: 6px solid #002A4F; border-radius: 8px; padding: 0.4em 0.7em; }
+.reveal .stat-num { font-family: 'Montserrat', sans-serif; font-weight: 700; color: #002A4F; font-size: 1.6em; line-height: 1.1; }
+.reveal .stat-label { font-size: 0.6em; line-height: 1.3; }
+.reveal .source-text { background: #F5F8FB; border: 1px solid #C9D6E2; border-radius: 8px; padding: 0.5em 0.8em; font-size: 0.64em; line-height: 1.45; }
+.reveal .source-text p { margin: 0 0 0.45em; }
+.reveal .source-text mark { background: #FFF1B8; padding: 0 0.1em; }
+.reveal .source-text .skip { color: #8A8A8A; }
+.reveal .card { border: 1px solid #C9D6E2; border-left: 6px solid #2599CD; border-radius: 6px; padding: 0.35em 0.6em; margin-bottom: 0.45em; font-size: 0.62em; line-height: 1.4; background: #FFFFFF; }
+.reveal .tag { display: inline-block; border-radius: 10px; padding: 0 0.6em; color: #FFFFFF; font-weight: 700; font-size: 0.85em; margin-right: 0.4em; }
+.reveal .tag.em { background: #1B7F5A; }
+.reveal .tag.av { background: #B8452B; }
+.reveal .tag.th { background: #002A4F; }
+.reveal .small-table table { font-size: 0.62em; }
+.reveal .mid-table table { font-size: 0.72em; }
+.reveal .small-table td, .reveal .mid-table td { vertical-align: top; }
+.reveal pre.tree-box { font-size: 0.5em; line-height: 1.5; background: #F5F8FB; border: 1px solid #C9D6E2; border-radius: 8px; padding: 0.8em 1em; box-shadow: none; width: 94%; margin: 0; box-sizing: border-box; overflow: hidden; }
+.reveal pre.tree-box span { color: #2599CD; font-style: italic; }
+.reveal pre.sourceCode.markdown code { font-size: 1.2em !important; line-height: 1.5 !important; }
+.reveal .slides section.closing { display: flex !important; flex-direction: column; justify-content: center; height: 100%; }
+.reveal .slides section.closing h2 { border-bottom: 4px solid #2599CD; padding-bottom: 0.25em; margin-bottom: 0.6em; }
+.reveal .slides section .source-text .fragment.hl { opacity: 1; visibility: inherit; transition: background 0.2s; border-radius: 3px; }
+.reveal .source-text .hl.visible.skipit { color: #9A9A9A; }
+.reveal .source-text .hl.visible.story { background: #DCEBF7; }
+.reveal .source-text .hl.visible.lesson { background: #FFF1B8; }
+.reveal .source-text .hl.visible.cond { background: #FFC94D; }
+.reveal .source-text .hl.visible.glitch { box-shadow: 0 0.18em 0 #B8452B; }
+.reveal .source-text .hl.visible.do { background: #BFE6D3; }
+.reveal .source-text .ann { color: #8A8A8A; }
+.reveal .source-text .sto { background: #DCEBF7; }
+.reveal .source-text .les { background: #FFF1B8; }
+.reveal .legend { font-size: 0.55em; margin: 0.4em 0 0; }
+.reveal .legend span { display: inline-block; border-radius: 4px; padding: 0 0.5em; margin-right: 0.8em; }
+.reveal .legend .ann { background: #EEEEEE; color: #666666; }
+.reveal .legend .les { background: #FFF1B8; }
+.reveal .legend .sto { background: #DCEBF7; }
+.reveal .decide { font-size: 0.86em; line-height: 1.32; }
+.reveal .decide li { margin-bottom: 0.5em; }
+.reveal .chain { display: flex; align-items: stretch; gap: 0.35em; margin: 0.6em 0; font-size: 0.56em; }
+.reveal .chain-step { flex: 1; background: #F5F8FB; border: 2px solid #2599CD; border-radius: 10px; padding: 0.5em; text-align: center; line-height: 1.3; }
+.reveal .chain-step b { display: block; font-family: 'Montserrat', sans-serif; color: #002A4F; font-size: 1.15em; margin-bottom: 0.2em; }
+.reveal .chain-arrow { align-self: center; color: #2599CD; font-weight: 700; font-size: 1.3em; }
+.reveal .chain-back { text-align: center; font-size: 0.6em; color: #B8452B; margin-top: -0.2em; }
+.reveal .two-box { display: flex; gap: 1em; margin: 0.5em 0; font-size: 0.66em; line-height: 1.4; }
+.reveal .two-box > div { flex: 1; border-radius: 10px; padding: 0.6em 0.9em; background: #F5F8FB; border-top: 6px solid #2599CD; }
+.reveal .two-box > div.dark { border-top-color: #002A4F; }
+.reveal .two-box h4 { font-family: 'Montserrat', sans-serif; color: #002A4F; margin: 0 0 0.3em; font-size: 1.15em; }
+.reveal .two-box ul { margin: 0; padding-left: 1.1em; }
+.reveal .cite { font-size: 0.5em; color: #555555; line-height: 1.35; margin-top: 0.6em; }
+.reveal .kit { position: absolute; left: 0; right: 0; bottom: 0.9em; font-size: 0.5em; display: flex; flex-wrap: wrap; gap: 0.4em; align-items: center; }
+.reveal .kit-label { color: #555555; margin-right: 0.3em; }
+.reveal .kit span.on, .reveal .kit span.off { border-radius: 1em; padding: 0.1em 0.8em; border: 1.5px solid #C9D6E2; color: #A0A0A0; background: #FFFFFF; }
+.reveal .kit span.on { border-color: #2599CD; color: #002A4F; background: #E8F0F7; }
+.reveal .kit span.new { border-color: #002A4F; background: #002A4F; color: #FFFFFF; font-weight: 700; }
+.reveal .rowcall { display: grid; grid-template-columns: 28fr 13fr 13fr 28fr 16fr; gap: 0; margin: 0.8em 0 0.6em; font-size: 0.56em; line-height: 1.35; }
+.reveal .rc-head { background: #002A4F; color: #FFFFFF; font-family: "SFMono-Regular", Consolas, monospace; padding: 0.3em 0.6em; border-right: 1px solid #FFFFFF; }
+.reveal .rc-cell { background: #F5F8FB; border: 1px solid #C9D6E2; border-top: 0; padding: 0.5em 0.6em; }
+.reveal .rc-why { margin: 1.1em 0.3em 0; padding: 0.5em 0.6em; border-top: 4px solid #2599CD; background: #FFFFFF; position: relative; color: #002A4F; }
+.reveal .rc-why::before { content: ""; position: absolute; top: -1.1em; left: 1.2em; border-left: 0.5em solid transparent; border-right: 0.5em solid transparent; border-bottom: 0.8em solid #2599CD; }
+.reveal .zt { position: relative; margin-top: 0.3em; }
+.reveal .zt table { width: 100%; border-collapse: collapse; font-size: 0.45em; line-height: 1.3; table-layout: fixed; margin: 0; }
+.reveal .zt th { background: #002A4F; color: #FFFFFF; font-family: "SFMono-Regular", Consolas, monospace; font-weight: 400; padding: 0.25em 0.5em; text-align: left; border: 0; }
+.reveal .zt td { border: 1px solid #C9D6E2; padding: 0.25em 0.5em; vertical-align: top; background: #FFFFFF; }
+.reveal .zt th, .reveal .zt td, .reveal .zt pre.term span, .reveal .zt img.zi-base { transition: opacity 0.25s; }
+.reveal .zt:has(.lens.current-fragment) td, .reveal .zt:has(.lens.current-fragment) th { opacity: 0.22; }
+.reveal .zt pre.term { font-size: 0.46em; line-height: 1.45; background: #1E2A36; color: #E8EEF4; border-radius: 8px; padding: 0.8em 1em; margin: 0; width: 100%; box-sizing: border-box; box-shadow: none; white-space: pre-wrap; }
+.reveal .zt:has(.lens.current-fragment) pre.term { color: rgba(232,238,244,0.3); }
+.reveal .zt pre.term span { color: inherit; }
+.reveal .lens-area { position: static; min-height: 0; margin: 0; }
+.reveal .zt .lens, .reveal .zt .zt-take { position: absolute; left: 0; right: 0; top: 0; z-index: 3; box-sizing: border-box; }
+.reveal .zt .fragment.lens:not(.current-fragment), .reveal .zt .fragment.zt-take:not(.current-fragment) { display: none; }
+.reveal .zt .lens { background: #FFFFFF; border: 2px solid #002A4F; border-radius: 10px; padding: 0.35em 0.7em; box-shadow: 0 4px 18px rgba(0,42,79,0.18); }
+.reveal .lens-big { font-size: 0.68em; line-height: 1.35; background: #FFF1B8; border-radius: 6px; padding: 0.35em 0.6em; margin-bottom: 0.35em; }
+.reveal .lens-big code { font-size: 0.85em; background: transparent; }
+.reveal .lens-note { font-size: 0.72em; line-height: 1.35; color: #002A4F; font-weight: 600; }
+.reveal .zt-take { font-family: 'Montserrat', sans-serif; font-weight: 700; color: #002A4F; font-size: 0.8em; border-left: 6px solid #2599CD; padding: 0.3em 0.4em 0.3em 0.6em; line-height: 1.3; background: #FFFFFF; box-shadow: 0 0 0 6px #FFFFFF; }
+.reveal .zt-take span { color: #2599CD; }
+.reveal .zt-take code { font-size: 0.9em; }
+.reveal .zi { text-align: center; }
+.reveal .zi img.zi-base { width: 62%; border: 1px solid #C9D6E2; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,42,79,0.15); margin: 0; }
+.reveal .zi:has(.lens.current-fragment) img.zi-base { opacity: 0.2; }
+.reveal .zi .zi-over { position: static; text-align: left; }
+.reveal .zi .lens img { width: 100%; max-height: 8.6em; object-fit: cover; object-position: top left; border-radius: 6px; margin: 0 0 0.3em; display: block; }
+
+.reveal .zt:has(.l1.current-fragment) td.h1, .reveal .zt:has(.l1.current-fragment) th.h1 { opacity: 1; background: #FFF1B8; color: #1A1A1A; }
+.reveal .zt:has(.l1.current-fragment) pre.term span.h1 { color: #FFE38A; }
+.reveal .zt:has(.l2.current-fragment) td.h2, .reveal .zt:has(.l2.current-fragment) th.h2 { opacity: 1; background: #FFF1B8; color: #1A1A1A; }
+.reveal .zt:has(.l2.current-fragment) pre.term span.h2 { color: #FFE38A; }
+.reveal .zt:has(.l3.current-fragment) td.h3, .reveal .zt:has(.l3.current-fragment) th.h3 { opacity: 1; background: #FFF1B8; color: #1A1A1A; }
+.reveal .zt:has(.l3.current-fragment) pre.term span.h3 { color: #FFE38A; }
+.reveal .zt:has(.l4.current-fragment) td.h4, .reveal .zt:has(.l4.current-fragment) th.h4 { opacity: 1; background: #FFF1B8; color: #1A1A1A; }
+.reveal .zt:has(.l4.current-fragment) pre.term span.h4 { color: #FFE38A; }
+.reveal .zt:has(.l5.current-fragment) td.h5, .reveal .zt:has(.l5.current-fragment) th.h5 { opacity: 1; background: #FFF1B8; color: #1A1A1A; }
+.reveal .zt:has(.l5.current-fragment) pre.term span.h5 { color: #FFE38A; }
+.reveal .vsc { background: #1F1F1F; color: #CCCCCC; border: 1px solid #3C3C3C; border-radius: 8px; overflow: hidden; text-align: left; font-family: -apple-system, "Segoe UI", system-ui, sans-serif; font-weight: 400; font-size: 0.55em; line-height: 1.42; box-shadow: 0 6px 22px rgba(0,0,0,0.28); }
+.reveal .vsc.crop { border-top-left-radius: 0; border-top-right-radius: 0; border-top: 0; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 1.1em); mask-image: linear-gradient(to bottom, transparent 0, #000 1.1em); padding-top: 0.5em; }
+.reveal .vsc-bar { background: #181818; border-bottom: 1px solid #2B2B2B; padding: 0.4em 1em 0; font-size: 0.8em; letter-spacing: 0.06em; color: #8C8C8C; display: flex; gap: 1.6em; }
+.reveal .vsc-bar span { padding-bottom: 0.35em; }
+.reveal .vsc-bar span.on { color: #E7E7E7; border-bottom: 2px solid #0078D4; }
+.reveal .vsc-body { padding: 0.7em 1em 0.6em; }
+.reveal .vsc-user { width: fit-content; max-width: 82%; margin: 0 0 0.7em auto; background: #1F3A5C; color: #E7E7E7; border-radius: 8px; padding: 0.35em 0.75em; }
+.reveal .vsc-agent .who { display: flex; align-items: center; gap: 0.5em; font-weight: 600; color: #E7E7E7; margin-bottom: 0.25em; }
+.reveal .vsc-agent .ico { display: inline-flex; width: 1.5em; height: 1.5em; align-items: center; justify-content: center; border-radius: 50%; background: #2D2D2D; color: #C586C0; font-size: 0.9em; }
+.reveal .vsc p { margin: 0 0 0.45em; }
+.reveal .vsc ul { margin: 0 0 0.3em 1.2em; padding: 0; }
+.reveal .vsc li { margin: 0 0 0.25em; }
+.reveal .vsc b { color: #E7E7E7; }
+.reveal .vsc code { background: #2D2D2D; color: #D7BA7D; border-radius: 3px; padding: 0 0.3em; font-size: 0.92em; }
+.reveal .vsc .hl { background: rgba(255, 227, 138, 0.2); box-shadow: 0 0 0 2px rgba(255, 227, 138, 0.55); border-radius: 3px; color: #FFFFFF; }
+.reveal .zt .zt-take.with-shot { border-left: 0; padding: 0; background: transparent; box-shadow: none; font-size: 1em; font-family: inherit; font-weight: 400; }
+.reveal .zt-take.with-shot .take-text { font-family: 'Montserrat', sans-serif; font-weight: 700; color: #002A4F; font-size: 0.8em; border-left: 6px solid #2599CD; padding: 0.3em 0.4em 0.3em 0.6em; line-height: 1.3; background: #FFFFFF; margin-top: 0.5em; }
+.reveal .zt-take.with-shot .take-text span { color: #2599CD; }
+.reveal .zt:has(.with-shot.current-fragment) td, .reveal .zt:has(.with-shot.current-fragment) th { opacity: 0.22; }
+.reveal .zt:has(.with-shot.current-fragment) pre.term { color: rgba(232,238,244,0.3); }
+.reveal .zt .lens.shot { padding: 0.45em; }
+.reveal .zt .lens.shot .lens-note { margin-top: 0.45em; }
+.reveal .shot-over { position: absolute; left: 4%; right: 4%; top: 27%; z-index: 4; }
+.reveal .fragment.shot-over:not(.current-fragment) { display: none; }
+.reveal .shot img { border: 1px solid #C9D6E2; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,42,79,0.15); }
+</style>
+```
+
+By the end of this session, you will have:
+
+- Seen one repeated task go from "I do this by hand" to a skill an AI agent follows the same way every time
+- A way to capture your own steps, conventions and judgment calls, and to add stops where the agent waits for your approval
+- The first version of a skill for a task of your own
+
+**We'll cover:** skills and memory files in brief → the task → one example, step by step → your turn
+
+## Before we begin: prerequisites
+
+- Access the [training slides](https://dime-worldbank.github.io/ai-research-training/sessions/ai-enabled-workflows/slides/)
+- **Visual Studio Code** installed from the Software Center
+- One AI assistant signed in within VS Code:
+  - GitHub Copilot with the Copilot Chat extension
+  - Claude Code extension linked to a personal or team account
+- A task of your own that you do over and over, with two or three cases you have already done by hand
+- Optional: the [demo project](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/icr-lessons.zip) used in the example, and the helper skill [agent-workflow-builder](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/agent-workflow-builder.zip) for your own task
+
+Do not bring private, confidential or restricted data.
+
+::: {.notes}
+Participants can follow the demonstration if they cannot complete the setup. The last 25 minutes are for their own tasks.
+:::
+
+# Skills and memory files: a recap {background-color="#002A4F"}
+
+## A skill is a workflow someone wrote down
+
+A skill is a folder with a `SKILL.md` file: instructions for one task, plus any scripts and reference files the task needs. Some that World Bank teams already use:
+
+::: {.small-table}
+| Skill | Whose workflow it captures | What is written down |
+|---|---|---|
+| [`research-code-review`](https://github.com/dime-worldbank/coding-agents-hub/releases/latest) | DECDI's peer code review | The reviewers' checklists. Read-only review first, a privacy question before anything is opened, fixes only after you approve |
+| [Reproducibility skill](https://github.com/worldbank/wb-reproducible-research-repository) | The reproducibility verification team | What a package needs to pass verification. A privacy gate, and a code-only mode for confidential data |
+| [`prepare-slides`](https://github.com/dime-worldbank/ai-research-training/tree/main/sessions/ai-skills-slides/skills/prepare-slides) | Research slides in the DIME format | How results become a deck: structure, style, what goes on a slide |
+| [`wbg-oss-review`](https://github.com/worldbank/open-source-kit) | The WBG open-source publication checklist | What a repository needs before it can be published |
+:::
+
+All are listed in our [skills library](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library).
+
+::: {.takeaway}
+Each began as a task someone did by hand, many times. Today you write down one of yours.
+:::
+
+::: {.notes}
+Sessions 1, 2 and 6 of this series each used one of these. The point here is not the content of the skills but where they came from: a team's routine, written down.
+:::
+
+## Memory file or skill?
+
+```{=html}
+<div class="two-box">
+  <div><h4>Memory file</h4>
+    <code>AGENTS.md</code>, <code>CLAUDE.md</code>
+    <ul>
+      <li><b>Read</b> at the start of every chat in the project</li>
+      <li><b>Holds</b> facts and conventions that are true for any task</li>
+      <li><b>Short:</b> everything in it is read every time</li>
+      <li><b>Example:</b> "Raw data is in <code>data/</code>. Never edit it."</li>
+    </ul>
+  </div>
+  <div class="dark"><h4>Skill</h4>
+    a folder with <code>SKILL.md</code>
+    <ul>
+      <li><b>Loaded</b> only when the task matches its description, or when you call it by name</li>
+      <li><b>Holds</b> the steps and rules of one task, with its scripts and reference files</li>
+      <li><b>Can be long,</b> and can be copied to other projects</li>
+      <li><b>Example:</b> "Code the texts, run the check, build the review sheet, then stop."</li>
+    </ul>
+  </div>
+</div>
+```
+
+A test: would you tell a new research assistant this **on their first day** (memory file), or **when you hand them this task** (skill)?
+
+::: {.fragment .takeaway}
+Neither one enforces anything. They are instructions the agent reads, like the ones you give a colleague.
+:::
+
+::: {.notes}
+Memory files were the June onboarding session, skills the July one. In VS Code, Copilot reads AGENTS.md and .github/copilot-instructions.md. Claude Code reads CLAUDE.md, and AGENTS.md when there is no CLAUDE.md.
+:::
+
+# Why your own workflows? {background-color="#002A4F"}
+
+## The tasks that take your time are yours
+
+Generic AI tools do generic tasks well: summarize this, fix this error, draft this email.
+
+The work that fills a research week is more specific:
+
+::: {.incremental}
+- The cleaning routine for *your* survey, with *your* rules for outliers
+- The report that goes out every quarter in the same format
+- The check you run on every dataset before it leaves the team
+- The way you read a set of documents and pull out what matters
+:::
+
+::: {.fragment .takeaway}
+An AI agent can help with these too, once it knows what you know.
+:::
+
+## What the agent does not know
+
+When you do a task for the tenth time, you no longer notice the decisions you make.
+
+::: {.incremental}
+- **Steps:** what comes first, what depends on what
+- **Conventions:** file names, formats, what a finished result looks like
+- **Judgment calls:** the borderline cases, and which way you decide them
+- **Stops:** the points where you would want to look before going on
+:::
+
+::: {.fragment .takeaway}
+Making a workflow AI-enabled means writing these down, in a form the agent reads every time.
+:::
+
+# The task we will automate {background-color="#002A4F"}
+
+## Where the texts come from
+
+::: {.incremental}
+- When a World Bank project closes, the project team writes an **Implementation Completion and Results Report** (ICR)
+- The Independent Evaluation Group (IEG) reviews it and publishes an **ICR Review** (ICRR). Some projects also get a fuller assessment (PPAR)
+- Each review ends with a section called **Lessons**: a few paragraphs of free text on what others should take from this project
+- IEG publishes these sections as open data
+:::
+
+```{=html}
+<div class="stat-row">
+  <div class="stat-card"><div class="stat-num">7,500+</div><div class="stat-label">project evaluations with a lessons section, completed 1998 to 2025, in 175 countries and regions</div></div>
+  <div class="stat-card"><div class="stat-num">1,300</div><div class="stat-label">characters in a typical lessons section: about a third of a page</div></div>
+  <div class="stat-card"><div class="stat-num">48</div><div class="stat-label">texts in today's demo: ICR Reviews from FY2012 to FY2025, twelve from each of four practice groups</div></div>
+</div>
+<div class="cite"><b>Data:</b> IEG, <i>World Bank Project Lessons</i> (open data, CC BY 4.0), as prepared in Agapitova, Nedayvoda, Winkler, de Rothschild, Ertekin and Lenoble (2026), <i>Reproducibility package for "Innovation Patterns in the World Bank Group Portfolio"</i>, World Bank, <a href="https://doi.org/10.60572/f3ma-2q12">doi.org/10.60572/f3ma-2q12</a>.</div>
+```
+
+::: {.notes}
+The package was verified by the DECDI reproducibility team; its dataset was accessed from IEG's data page in March 2025. The cleaned corpus our colleague built from it has 7,551 projects and 6,801 distinct lessons texts.
+:::
+
+## What a lessons section looks like
+
+```{=html}
+<div class="source-text" style="font-size:0.6em">
+<p><b>Moldova, Environmental Infrastructure Project</b> &middot; ICR Review, FY2014</p>
+<p><span class="ann">The ICR identifies three key lessons from the experience:</span></p>
+<p><span class="les">Risks related to political economy of projects should be identified and realistically addressed during project preparation.</span> <span class="sto">In this project, strong political opposition led to cancelation of the grant.</span> <span class="les">If the existence of potential opposition is not identified during preparation, then it cannot be mitigated and may lead to surprises during implementation.</span></p>
+<p><span class="les">When it is recognized that critical implementation issues cannot be resolved, the Bank should be proactive in deciding to withdraw from the project or to adopt other alternative measures.</span> <span class="sto">In this project, the Bank chose to defer action, which led to an extended period of inaction before the project was canceled.</span></p>
+<p><span class="les">Low-cost technologies may face opposition if they are perceived to be inferior, even when technical and economic analysis supports their use.</span> <span class="sto">In this project, constructed wasteland technology was new to Moldova, and many people preferred higher quality but more expensive options that had been in use in the Soviet era.</span> <span class="les">The Bank faces reputational risk if it is perceived as overselling specific technologies that are resisted by stakeholders.</span></p>
+</div>
+<div class="legend"><span class="ann">announces the lessons</span><span class="les">the general lesson</span><span class="sto">what happened in this project</span></div>
+```
+
+Most sections have this shape. It is not marked in the text: a reader has to see it.
+
+::: {.notes}
+This is data/texts/T03108.txt, complete. Ask the room: how many lessons are there? The text says three. Count the yellow sentences and you get five. That question comes back in step 5.
+:::
+
+## The question, and why reading is not enough
+
+**What do thousands of lessons sections say, taken together?** Which lessons recur? Do they differ by sector, by region, over time?
+
+::: {.incremental}
+- Reading 6,800 sections is weeks of work, and two readers would not sort them the same way
+- Counting keywords is fast, but "capacity" in a text does not tell you what the lesson about capacity is
+- Asking a chatbot to "summarize the lessons" gives fluent text that nobody can check
+:::
+
+::: {.fragment}
+The approach researchers use for interviews and open-ended survey answers: turn the text into **rows**, then count the rows.
+
+```{=html}
+<div class="chain">
+  <div class="chain-step"><b>Text</b>one lessons section</div>
+  <div class="chain-arrow">→</div>
+  <div class="chain-step"><b>Lessons</b>one row per lesson, in one sentence</div>
+  <div class="chain-arrow">→</div>
+  <div class="chain-step"><b>Themes</b>each row sorted into one of seven</div>
+  <div class="chain-arrow">→</div>
+  <div class="chain-step"><b>Counts</b>how many texts raise each theme</div>
+  <div class="chain-arrow">→</div>
+  <div class="chain-step"><b>Summary</b>what recurs, with the lessons it rests on</div>
+</div>
+<div class="chain-back">← every statement in the summary can be followed back to a sentence in a source text</div>
+```
+:::
+
+## One row per lesson
+
+The first lesson of the Moldova text becomes one row of the table:
+
+```{=html}
+<div class="rowcall">
+  <div class="rc-head">lesson</div><div class="rc-head">direction</div><div class="rc-head">topic</div><div class="rc-head">quote</div><div class="rc-head">theme</div>
+  <div class="rc-cell">Risks related to the political economy of projects should be identified and realistically addressed during project preparation.</div>
+  <div class="rc-cell">Emulate</div>
+  <div class="rc-cell">political economy risks</div>
+  <div class="rc-cell">"Risks related to political economy of projects should be identified and realistically addressed during project preparation."</div>
+  <div class="rc-cell">1</div>
+  <div class="rc-why fragment" data-fragment-index="1"><b>One sentence,</b> so lessons from different projects can be read and compared side by side</div>
+  <div class="rc-why fragment" data-fragment-index="2"><b>Emulate:</b> the text says what to do. <b>Avoid:</b> what not to do, or what went wrong</div>
+  <div class="rc-why fragment" data-fragment-index="3"><b>A few words</b> to scan a long table</div>
+  <div class="rc-why fragment" data-fragment-index="4"><b>Copied from the text.</b> Shows where the lesson comes from, and that it was not invented</div>
+  <div class="rc-why fragment" data-fragment-index="5"><b>One of seven.</b> The category the lesson is counted under: here, project preparation and design</div>
+</div>
+```
+
+::: {.fragment .takeaway data-fragment-index="6"}
+The lesson and the theme need judgment. The quote makes that judgment checkable.
+:::
+
+## The seven themes
+
+:::: {.columns}
+
+::: {.column width="56%"}
+::: {.mid-table}
+| | Theme |
+|---|---|
+| 1 | Project preparation and design |
+| 2 | Institutional capacity and implementation arrangements |
+| 3 | Monitoring, supervision and adaptive management |
+| 4 | Ownership and stakeholder engagement |
+| 5 | Sustainability, financing and incentives |
+| 6 | Sector reform and market policy |
+| 7 | Service delivery and technical approaches |
+:::
+:::
+
+::: {.column width="44%"}
+The themes are the researcher's choice. They came from an earlier keyword analysis and from reading the lessons that fitted nowhere.
+
+The hard part is where two themes meet:
+
+- Assessing an agency's capacity *during preparation*: theme 1 or 2?
+- Staff turnover: the borrower's staff (2) or the Bank's (3)?
+:::
+
+::::
+
+::: {.takeaway}
+A codebook is the list of themes plus the answers to questions like these.
+:::
+
+## The same shape as many research tasks
+
+```{=html}
+<div class="loop">
+  <div class="loop-step"><div class="loop-title">Many documents</div>reports, transcripts, reviews, abstracts</div>
+  <div class="loop-arrow">→</div>
+  <div class="loop-step"><div class="loop-title">Extract</div>the same pieces of information from each one</div>
+  <div class="loop-arrow">→</div>
+  <div class="loop-step"><div class="loop-title">Sort</div>into categories you defined</div>
+  <div class="loop-arrow">→</div>
+  <div class="loop-step dark"><div class="loop-title">Summarize</div>what recurs, and how often</div>
+</div>
+```
+
+Interview transcripts, open-ended survey answers, referee reports, policy documents, a literature review. Common in research, and never quite the same twice: what counts as an item, which categories, and where one category ends are yours to decide.
+
+::: {.note-box}
+**How it was done first:** a colleague built a pipeline of three notebooks, about 2,500 lines of R, sending the texts to a model in batches. It produced 31,479 lessons from the full set of texts. Most of the effort went into the rules, not the code.
+
+**Today:** the same task, built up in conversation with a coding agent on 48 texts, so that the rules are what we spend our time on.
+:::
+
+## The steps
+
+```{=html}
+<div class="loop">
+  <div class="loop-step"><span class="loop-num">1</span><div class="loop-title">By hand</div>Do two cases yourself</div>
+  <div class="loop-arrow">→</div>
+  <div class="loop-step"><span class="loop-num">2</span><div class="loop-title">Experiment</div>The agent does a few; you correct it and add checks as you need them</div>
+  <div class="loop-arrow">→</div>
+  <div class="loop-step"><span class="loop-num">3</span><div class="loop-title">Write it down</div>Corrections become a skill and a memory file</div>
+  <div class="loop-arrow">→</div>
+  <div class="loop-step"><span class="loop-num">4</span><div class="loop-title">Run and check</div>New chat, new cases, you look at the result</div>
+  <div class="loop-arrow">→</div>
+  <div class="loop-step dark"><span class="loop-num">5</span><div class="loop-title">Repeat</div>Each round of corrections goes back into the skill</div>
+</div>
+<div class="loop-back">↺ &nbsp;steps 4 and 5 repeat until the corrections are about single cases, not about rules</div>
+```
+
+::: {.takeaway}
+You do not design the skill up front. Each piece is added when a problem calls for it.
+:::
+
+# The example, step by step {background-color="#002A4F"}
+
+## Step 1: by hand
+
+:::: {.columns}
+
+::: {.column width="54%"}
+```{=html}
+<div class="source-text">
+<p class="skip">IEG has drawn following lessons based on those reported in the ICR (para 112-119) with some changes inlanguage:</p>
+<p>For a demonstration project to be replicable and guide policy, careful planning isrequired. In this project there were deficiencies in the monitoring of the results on demonstration plots and an absenceof control plots. [...] The lesson is that <mark>to gain any benefit from a demonstration project it needs to be carefully implementedand appropriate counterfactuals need to be established</mark> if the demonstration plots are to be useful for technical or policypurposes.</p>
+<p>[...]</p>
+<p><mark>Projects thataim to enhance the weak capacity of decentralized government institutions need to assess the root causes of this weakness duringappraisal.</mark> This project aimed to enhance the low capacity of the forestry stakeholders [...]</p>
+</div>
+```
+:::
+
+::: {.column width="46%"}
+```{=html}
+<div class="card"><span class="tag em">Direction: Emulate</span><span class="tag th">Theme 3: Monitoring and supervision</span><br>A demonstration project needs careful implementation and appropriate counterfactuals, such as control plots, if its results are to be useful for technical or policy purposes.</div>
+<div class="card"><span class="tag em">Direction: Emulate</span><span class="tag th">Theme 2: Institutional capacity</span><br>Projects that aim to strengthen weak decentralized government institutions need to assess at appraisal the root causes of the weakness and how it could affect implementation capacity.</div>
+```
+
+One row per lesson. The highlighted passage is the quote.
+
+::: {.legend}
+**Emulate** = the text says what to do. **Theme** = which of the seven the lesson is counted under.
+:::
+:::
+
+::::
+
+::: {.notes}
+Open data/texts/T05744.txt and by-hand/hand_coded.csv side by side. Talk through each decision while pointing at the text. The missing spaces are in the source.
+:::
+
+## What I decide: what is a lesson?
+
+:::: {.columns}
+
+::: {.column width="52%"}
+```{=html}
+<div class="source-text" style="font-size:0.76em; line-height:1.5">
+<p><span class="fragment hl skipit" data-fragment-index="1">IEG has drawn following lessons based on those reported in the ICR (para 112-119) with some changes inlanguage:</span></p>
+<p>For a demonstration project to be replicable and guide policy, careful planning isrequired. <span class="fragment hl story" data-fragment-index="2">In this project there were deficiencies in the monitoring of the results on demonstration plots and an absenceof control plots. Consequently, it was not possible to assess whether the results of the demonstration plots were attributable tothe project or not.</span> The lesson is that <span class="fragment hl lesson" data-fragment-index="3">to gain any benefit from a demonstration project it needs to be carefully <span class="fragment hl glitch" data-fragment-index="5">implementedand</span> appropriate counterfactuals need to be established</span> <span class="fragment hl cond" data-fragment-index="4">if the demonstration plots are to be useful for technical or <span class="fragment hl glitch" data-fragment-index="5">policypurposes</span></span>.</p>
+</div>
+```
+:::
+
+::: {.column width="48%"}
+```{=html}
+<ol class="decide">
+  <li class="fragment" data-fragment-index="1">The first sentence only <b>announces</b> the lessons. I skip it.</li>
+  <li class="fragment" data-fragment-index="2">This is the <b>story</b> of the project. It is the evidence, not the lesson.</li>
+  <li class="fragment" data-fragment-index="3">Here the text <b>states the lesson</b>. This becomes my one sentence, and my quote.</li>
+  <li class="fragment" data-fragment-index="4">I keep the <b>condition</b>. The text does not say all demonstration projects need control plots.</li>
+  <li class="fragment" data-fragment-index="5">The quote is <b>copied, not retyped</b>, missing spaces included, so I can find it again.</li>
+</ol>
+```
+:::
+
+::::
+
+::: {.notes}
+data/texts/T05744.txt, first lesson. Each click highlights the part of the text the decision is about.
+:::
+
+## What I decide: which direction, which theme?
+
+:::: {.columns}
+
+::: {.column width="52%"}
+```{=html}
+<div class="source-text" style="font-size:0.76em; line-height:1.5">
+<p>IEG draws the following additional lesson:</p>
+<p>Projects thataim to enhance the weak capacity of <span class="fragment hl cond" data-fragment-index="2">decentralized government institutions</span> <span class="fragment hl do" data-fragment-index="1">need to assess</span> <span class="fragment hl lesson" data-fragment-index="3">the root causes of this weakness</span> <span class="fragment hl story" data-fragment-index="3">duringappraisal</span>. <span class="fragment hl story" data-fragment-index="4">This project aimed to enhance the low capacity of the forestry stakeholders (regarding policies, strategies andplanning) inthe context of the decentralized and complex institutional and policy framework of the different entities of BiH. [...]</span> <span class="fragment hl skipit" data-fragment-index="4">The lesson is that aprojects appraisal needs to properly assess how a weak decentralized government could affect implementation capacity andpose a risk for project outcomes.</span></p>
+</div>
+```
+:::
+
+::: {.column width="48%"}
+```{=html}
+<ol class="decide">
+  <li class="fragment" data-fragment-index="1">"Need to assess" says <b>what to do</b>: direction <i>Emulate</i>, although the project itself went badly.</li>
+  <li class="fragment" data-fragment-index="2">The lesson is about <b>decentralized</b> institutions. That word stays.</li>
+  <li class="fragment" data-fragment-index="3">Assessing <b>capacity</b>, during <b>appraisal</b>. Is this design (theme 1) or capacity (theme 2)? I put it under capacity.</li>
+  <li class="fragment" data-fragment-index="4">The rest tells the story and then says the same lesson again. <b>One row, not two.</b></li>
+</ol>
+```
+:::
+
+::::
+
+::: {.fragment .takeaway data-fragment-index="5"}
+Each of these is a rule the agent will need. I do not have to list them all now.
+:::
+
+::: {.notes}
+Same text, third lesson. The theme decision in point 3 is exactly the kind of boundary question from the themes slide.
+:::
+
+## Iteration 1: just ask
+
+No skill, no setup, no examples. Ask the way you would ask a new colleague in a hurry:
+
+```markdown
+The files in data/texts/ are the lessons sections of World Bank project
+evaluations. Pull out the lessons from T04432, T03770, T05115, T04973 and
+T03181, sort them into my themes (themes.md) and save a table as
+output/lessons.csv.
+```
+
+```{=html}
+<div class="zt">
+<table>
+<colgroup><col style="width:8%"><col style="width:8%"><col style="width:62%"><col style="width:22%"></colgroup>
+<tr><th class="h1">text_id</th><th class="h1">lesson_no</th><th class="h1">lesson</th><th class="h1">theme</th></tr>
+<tr><td class="">T04432</td><td class="">1</td><td class="">Institutional leadership can be pivotal to project success; under MPWT&#x27;s leadership, road sector planning and management improvements were carried int…</td><td class="">4 Ownership and stakeholder…</td></tr>
+<tr><td class="h2">T04432</td><td class="h2">2</td><td class="h2">Learning from the handling of a fiduciary case investigated by the Bank&#x27;s Integrity Department, the government enhanced procurement transparency and t…</td><td class="h2">2 Institutional capacity and…</td></tr>
+<tr><td class="">T04432</td><td class="">3</td><td class="">Disasters are setbacks but can also be opportunities to try new approaches.</td><td class="">3 Monitoring, supervision an…</td></tr>
+<tr><td class="h2">T04432</td><td class="h2">4</td><td class="h2">Introducing a south-south knowledge exchange, exploring PPPs, performance-based contracting and a sector-wide approach helped the project move forward…</td><td class="h2">6 Sector reform and market p…</td></tr>
+<tr><td class="">T05115</td><td class="">1</td><td class="">Limited Bank financing can give stakeholders confidence that economic, fiduciary and safeguard aspects of large infrastructure are carried out, throug…</td><td class="">1 Project preparation and de…</td></tr>
+<tr><td class="">T05115</td><td class="">2</td><td class="">For a large infrastructure project to be successful and cost-effective, long-term planning, strong government commitment and an experienced implementi…</td><td class="">2 Institutional capacity and…</td></tr>
+<tr><td class="h3">T05115</td><td class="h3">3</td><td class="h3">Good project management is essential for large, technically complex infrastructure; misaligned accountabilities between the railway company (incentive…</td><td class="h3">2 Institutional capacity and…</td></tr>
+</table>
+<div class="lens-area">
+<div class="fragment lens l1" data-fragment-index="1"><div class="lens-big"><code>text_id · project_id · project_name · country · evaluation_fy · lesson_no · lesson · theme_no · theme</code></div><div class="lens-note">Columns of its own choosing. No direction, and nothing that says where in the text a lesson comes from.</div></div>
+<div class="fragment lens l2" data-fragment-index="2"><div class="lens-big">Learning from the handling of a fiduciary case investigated by the Bank&#x27;s Integrity Department, the government enhanced procurement transparency and trained procurement staff to lower risk.</div><div class="lens-note">This row tells what happened in this project. It is not a lesson. Two of the four rows for this text are like it.</div></div>
+<div class="fragment lens l3" data-fragment-index="3"><div class="lens-big">Good project management is essential for large, technically complex infrastructure; misaligned accountabilities between the railway company (incentive to build fast) and local government (land acquisition and resettlement) contributed to resettlement delays.</div><div class="lens-note">A lesson and the project&rsquo;s story in one cell, 31 words.</div></div>
+<div class="fragment zt-take with-shot" data-fragment-index="4"><div class="vsc crop"><div class="vsc-body"><div class="vsc-agent"><div class="who"><span class="ico">&#10022;</span>Agent</div><p>I pulled 23 lessons from the five evaluations, sorted each into one of your seven themes, and saved the table to <code>output/lessons.csv</code>.</p><p>Each lesson has one primary theme. <span class="hl">I wrote the lesson text myself, lightly cleaned, because the source files have run-together words and missing spaces.</span></p></div></div></div><div class="take-text">It did what I asked. I had not said what I wanted. <span>Next: show it what I did.</span></div></div>
+</div>
+</div>
+```
+
+```{=html}
+<div class="kit"><span class="kit-label">Built so far:</span><span class="off">my examples</span><span class="off">my corrections</span><span class="off">check script</span><span class="off">review sheet</span><span class="off">codebook</span><span class="off">memory file + skill</span><span class="off">test set</span></div>
+```
+
+::: {.notes}
+The chat excerpts on these slides are the agent's actual replies from preparation, set in a VS Code-style frame; they are not screen captures. Run this live; the table on the slide is 7 of the 23 rows a small model returned in preparation. Results differ by run and by model. For these first iterations pick a small, fast model in the model picker: the gaps are easier to see, and it is the kind of model you would use on thousands of texts.
+:::
+
+## Iteration 2: show it what I did
+
+**What iteration 1 showed:** it does not know my format. The fastest way to say it is the two texts I coded by hand.
+
+```markdown
+Not quite. I code these by hand: see by-hand/hand_coded.csv for two texts
+I did. Use the same columns and do the five texts again the same way.
+```
+
+```{=html}
+<div class="zt">
+<table>
+<colgroup><col style="width:11%"><col style="width:9%"><col style="width:42%"><col style="width:30%"><col style="width:8%"></colgroup>
+<tr><th class="h1">lesson_id</th><th class="h1">direction</th><th class="h1">lesson</th><th class="h1">quote</th><th class="h1">theme</th></tr>
+<tr><td class="">T04432-L01</td><td class="">Emulate</td><td class="">Institutional leadership can be pivotal to the success of a project.</td><td class="">Institutional leadership can be pivotal to the success of a project.</td><td class="">4</td></tr>
+<tr><td class="h2">T04432-L02</td><td class="h2">Emulate</td><td class="h2">Improvements in road sector planning were carried forward into the sector&#x27;s strategic planning and prioritizat…</td><td class="h2">Under MPWT&#x27;s leadership, improvements in road sector planning and mana…</td><td class="h2">5</td></tr>
+<tr><td class="h2">T04432-L03</td><td class="h2">Emulate</td><td class="h2">Learning from a fiduciary case, the government enhanced procurement disclosure and trained procurement staff t…</td><td class="h2">The Government has subsequently enhanced its transparency of procureme…</td><td class="h2">2 + 3</td></tr>
+<tr><td class="">T04432-L04</td><td class="">Emulate</td><td class="">Disasters are setbacks but can also be opportunities to try new approaches.</td><td class="">Disasters are setbacks, but can also be opportunities to try new appro…</td><td class="">3</td></tr>
+<tr><td class="h2">T04432-L05</td><td class="h2">Emulate</td><td class="h2">Knowledge exchange, PPP exploration, performance-based contracting and a sector-wide approach can be introduce…</td><td class="h2">The project was able to introduce a south-south knowledge exchange pro…</td><td class="h2">6 + 5</td></tr>
+<tr><td class="">T04973-L04</td><td class="">Emulate</td><td class="h3">An institutional capacity and readiness assessment during preparation strengthens readiness for complex initia…</td><td class="h3">An institutional capacity and readiness assessment during the preparat…</td><td class="">1 + 2</td></tr>
+<tr><td class="">T05115-L03</td><td class="">Avoid</td><td class="h4">Misaligned accountabilities between the railway company and local government, with different incentives, delay…</td><td class="">This misalignment of accountabilities created challenges and contribut…</td><td class="">2</td></tr>
+</table>
+<div class="lens-area">
+<div class="fragment lens l1" data-fragment-index="1"><div class="lens-big"><code>text_id · lesson_id · direction · lesson · topic · quote · theme · theme_2</code></div><div class="lens-note">My columns now. Every lesson has a direction and a quote.</div></div>
+<div class="fragment lens l2" data-fragment-index="2"><div class="lens-big">Learning from a fiduciary case, the government enhanced procurement disclosure and trained procurement staff to lower risk.</div><div class="lens-note">Still five rows for this text. It has two lessons; rows 2, 3 and 5 are what the project did.</div></div>
+<div class="fragment lens l3" data-fragment-index="3"><div class="lens-big"><b>Quote:</b> An institutional capacity and readiness assessment during the preparation stage could have strengthened readiness condit…<br><b>Lesson:</b> An institutional capacity and readiness assessment during preparation strengthens readiness for complex initiatives piloted for the first time.</div><div class="lens-note">The text says &ldquo;could have strengthened&rdquo;. The lesson says &ldquo;strengthens&rdquo;.</div></div>
+<div class="fragment lens l4" data-fragment-index="4"><div class="lens-big">Misaligned accountabilities between the railway company and local government, with different incentives, delayed resettlement; roles and incentives need to be aligned.</div><div class="lens-note">&ldquo;Roles and incentives need to be aligned&rdquo; is sensible advice. The text does not give it.</div></div>
+<div class="fragment zt-take with-shot" data-fragment-index="5"><div class="vsc crop"><div class="vsc-body"><div class="vsc-agent"><div class="who"><span class="ico">&#10022;</span>Agent</div><p>I coded the five texts and saved 28 lessons to <code>output/lessons.csv</code>. The columns match <code>hand_coded.csv</code>. A few calls to check:</p><ul><li><b>Direction:</b> Your examples only use "Emulate", and <code>themes.md</code> doesn't define the values. I used "Avoid" for three lessons framed as what went wrong.</li><li><b>Quotes:</b> <span class="hl">I copied the source sentences but fixed the joined-up words from PDF extraction (for example "successofa"), so they read cleanly.</span></li></ul></div></div></div><div class="take-text">Examples got me most of the way. And it &ldquo;fixed&rdquo; my quotes. <span>Next: correct it in plain words.</span></div></div>
+</div>
+</div>
+```
+
+```{=html}
+<div class="kit"><span class="kit-label">Built so far:</span><span class="on new">my examples</span><span class="off">my corrections</span><span class="off">check script</span><span class="off">review sheet</span><span class="off">codebook</span><span class="off">memory file + skill</span><span class="off">test set</span></div>
+```
+
+::: {.notes}
+7 of 28 rows. The agent also wrote in its reply: I copied the source sentences but fixed the joined-up words. Keep that in mind for iteration 4.
+:::
+
+## Iteration 3: say the rules in plain words
+
+**What iteration 2 showed:** things my examples did not happen to show. I say them:
+
+```markdown
+1. One sentence per lesson, at most 30 words. Leave out the project's story.
+2. What happened in this project is not a lesson of its own.
+3. Stay within the text. "Could have strengthened" is not "strengthens".
+4. What went wrong is its own row, with direction Avoid.
+```
+
+```{=html}
+<div class="zt">
+<table>
+<colgroup><col style="width:11%"><col style="width:9%"><col style="width:44%"><col style="width:28%"><col style="width:8%"></colgroup>
+<tr><th class="">lesson_id</th><th class="">direction</th><th class="">lesson</th><th class="">quote</th><th class="">theme</th></tr>
+<tr><td class="h1">T04432-L01</td><td class="h1">Emulate</td><td class="h1">Institutional leadership can be pivotal to the success of a project.</td><td class="h1">Institutional leadershipcan be pivotalto the successofa proj…</td><td class="h1">4</td></tr>
+<tr><td class="h1">T04432-L02</td><td class="h1">Emulate</td><td class="h1">Disasters are setbacks but can also be opportunities to try new approaches.</td><td class="h1">Disasters are setbacks, but can also be opportunities to try…</td><td class="h1">3</td></tr>
+<tr><td class="h2">T05115-L03</td><td class="h2">Emulate</td><td class="h2">Good project management is essential for the success of large and technically complex infrastructure investment projects…</td><td class="h2">Good project management is essential for the success of a la…</td><td class="h2">2</td></tr>
+<tr><td class="h2">T05115-L04</td><td class="h2">Avoid</td><td class="h2">Misalignment of accountabilities between parties with different incentives creates challenges and contributes to delays…</td><td class="h2">This misalignment of accountabilities createdchallenges and…</td><td class="h2">2</td></tr>
+<tr><td class="h3">T03770-L01</td><td class="h3">Emulate</td><td class="h3">Sufficient project funds should be allocated to strengthening government anti-corruption systems.</td><td class="h3">In order to ensure value for money and control risks of corr…</td><td class="h3">1 + 2</td></tr>
+<tr><td class="h3">T03770-L02</td><td class="h3">Emulate</td><td class="h3">In-depth appraisal of risks to in-country financial management, procurement and auditing is required.</td><td class="h3">This requires in-depth appraisal of risks to in-country fina…</td><td class="h3">1 + 2</td></tr>
+</table>
+<div class="lens-area">
+<div class="fragment lens l1" data-fragment-index="1"><div class="lens-big">Institutional leadership can be pivotal to the success of a project.<br>Disasters are setbacks but can also be opportunities to try new approaches.</div><div class="lens-note">Two lessons for this text now, and no project story.</div></div>
+<div class="fragment lens l2" data-fragment-index="2"><div class="lens-big"><span class="tag av">Avoid</span> Misalignment of accountabilities between parties with different incentives creates challenges and contributes to delays in resettlement.</div><div class="lens-note">What went wrong has its own row, as I asked in rule 4. Remember this one: it comes back.</div></div>
+<div class="fragment lens l3" data-fragment-index="3"><div class="lens-big">Sufficient project funds should be allocated to strengthening government anti-corruption systems.<br>In-depth appraisal of risks to in-country financial management, procurement and auditing is required.</div><div class="lens-note">New problem: the sentence on <i>how</i> to do it became its own lesson. Ten rows where I count six.</div></div>
+<div class="fragment zt-take with-shot" data-fragment-index="4"><div class="vsc crop"><div class="vsc-body"><div class="vsc-agent"><div class="who"><span class="ico">&#10022;</span>Agent</div><p>I redid the five texts and saved <code>output/lessons.csv</code>. It has 29 lessons: T04432 has 2, T03770 has 10, T05115 has 4, T04973 has 8 and T03181 has 5.</p><p>Each lesson is one sentence of at most 30 words, stated generally with no project details. <span class="hl">Every quote is taken by exact substring from the source file, so the spacing is as it appears there.</span></p></div></div></div><div class="take-text">It says every quote is exact. <span>Next: how would I know?</span></div></div>
+</div>
+</div>
+```
+
+```{=html}
+<div class="kit"><span class="kit-label">Built so far:</span><span class="on">my examples</span><span class="on new">my corrections</span><span class="off">check script</span><span class="off">review sheet</span><span class="off">codebook</span><span class="off">memory file + skill</span><span class="off">test set</span></div>
+```
+
+::: {.notes}
+6 of 29 rows. One correction at a time, then look again. A correction can cause a new problem, as rule 2 did here in the other direction for T03770.
+:::
+
+## `agent-workflow-builder`: a helper skill
+
+A general helper we wrote for this session. You ask for one thing, and it builds that one thing for your task:
+
+::: {.mid-table}
+| You ask for | It builds |
+|---|---|
+| A check | A **script** that tests the output for what code can decide, and reports each problem |
+| A way to review | A **review sheet**: each source next to the output, evidence highlighted, a place for notes |
+| "Write down what we built" | A **skill and a memory file**, from what you said in the chat |
+| "Did that change break anything?" | A **test set** of the cases you approved, and a comparison with a new run |
+| "I did this a few times already" | A **list** of what you asked for and corrected in earlier sessions |
+:::
+
+It can also convert Word, PDF and Excel inputs into text an agent reads well, and test whether a cheaper model can run your skill. Before it builds, it puts the design to you with one recommendation, and you decide. In the demo project, in our [skills library](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library), and as a [download](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/agent-workflow-builder.zip).
+
+## Iteration 4: add a check
+
+**What iteration 3 showed:** the agent tells me the quotes are exact. I cannot verify 29 quotes by eye, and next week there are a thousand.
+
+```markdown
+/agent-workflow-builder I want a script that checks that every quote in
+output/lessons.csv is really in its source text, and the length limits.
+```
+
+```{=html}
+<div class="zt">
+<pre class="term"><span class="h1">29 lessons from 5 texts checked.</span>
+2 problem(s), saved to output/check_report.csv:
+  <span class="h2">T03770-L09: quote has 880 characters, the limit is 300</span>
+  T04973-L01: topic should be 2 to 5 words</pre>
+<div class="lens-area">
+<div class="fragment lens l5 shot" data-fragment-index="1"><div class="vsc"><div class="vsc-bar"><span class="on">CHAT</span><span>PROBLEMS</span><span>OUTPUT</span><span>TERMINAL</span></div><div class="vsc-body"><div class="vsc-agent"><div class="who"><span class="ico">&#10022;</span>Agent</div><p>I have not written the script yet. Here is the design I recommend. Tell me yes, or name the one change you want.</p><p><b>2. What counts as a pass:</b> the quote appears in the source after collapsing runs of spaces and line breaks. <span class="hl">The source has joined words from PDF extraction (for example "leadershipcan"), so a quote that adds the missing space would fail. I recommend flagging that case as "found, spacing differs" rather than as an error. Your call.</span></p><p><b>3. What it reports:</b> one line per problem with <code>lesson_id</code>, <code>text_id</code> and the status, plus a count.</p></div></div></div><div class="lens-note">It asks before it builds, and puts the one real decision to me. In iteration 2 an exact comparison would have found only 14 of 28 quotes; I chose to compare letters and digits only.</div></div>
+<div class="fragment lens l1" data-fragment-index="2"><div class="lens-big">29 lessons checked, no quote missing</div><div class="lens-note">Every quote is in its text. Before, I was told so. Now I know.</div></div>
+<div class="fragment lens l2" data-fragment-index="3"><div class="lens-big">T03770-L09: quote has 880 characters</div><div class="lens-note">Found by the script, missed by me: one &ldquo;quote&rdquo; is a whole paragraph.</div></div>
+<div class="fragment zt-take" data-fragment-index="4">The script checks the form. It cannot tell me whether a lesson is right. <span>Next: a faster way to read.</span></div>
+</div>
+</div>
+```
+
+```{=html}
+<div class="kit"><span class="kit-label">Built so far:</span><span class="on">my examples</span><span class="on">my corrections</span><span class="on new">check script</span><span class="off">review sheet</span><span class="off">codebook</span><span class="off">memory file + skill</span><span class="off">test set</span></div>
+```
+
+::: {.notes}
+The design message is shortened from a small model's reply in preparation; the output below it is from the finished check script in the demo project, which also checks the limits. From now on the agent runs the check after every batch and fixes what it reports before showing me anything. Approve the Rscript command when the tool asks. Fallback: copy harness/1-check-scripts/ into the project.
+:::
+
+## Iteration 5: add a view
+
+**What iteration 4 showed:** to judge one lesson I open the table, find the row, open the text file, find the sentence.
+
+```markdown
+/agent-workflow-builder build me a review sheet for output/lessons.csv
+```
+
+```{=html}
+<div class="zt zi">
+<img class="zi-base" src="images/review-sheet.png" alt="The review sheet: each source text on the left with quotes highlighted and numbered, one card per lesson on the right with direction, theme, the lesson and a field for a note.">
+<div class="zi-over">
+<div class="fragment lens l1" data-fragment-index="1"><img src="images/review-crop-story.png" alt=""><div class="lens-note">The whole text on the left, each quote highlighted. What is <b>not</b> highlighted is what the agent left out: here the project&rsquo;s story, correctly.</div></div>
+<div class="fragment lens l2" data-fragment-index="2"><img src="images/review-crop-split.png" alt=""><div class="lens-note">Here every sentence is highlighted, and there are ten cards. The over-splitting from iteration 3 is visible at a glance.</div></div>
+<div class="fragment lens l3" data-fragment-index="3"><img src="images/review-crop-notes.png" alt=""><div class="lens-note">Under each lesson I write what should change, tick the texts that are right, and <b>Copy my notes</b> puts it all on the clipboard for the chat.</div></div>
+<div class="fragment zt-take" data-fragment-index="4">In my notes I keep writing the same thing: &ldquo;this is theme 2, not theme 1&rdquo;. <span>Next: write those answers down once.</span></div>
+</div>
+</div>
+```
+
+```{=html}
+<div class="kit"><span class="kit-label">Built so far:</span><span class="on">my examples</span><span class="on">my corrections</span><span class="on">check script</span><span class="on new">review sheet</span><span class="off">codebook</span><span class="off">memory file + skill</span><span class="off">test set</span></div>
+```
+
+::: {.notes}
+agent-workflow-builder is a small general skill we wrote for this session. Before it builds, it tells you in a few lines what it will treat as a case, an item and the evidence, and what the sheet will show, and waits for your yes. It is in the demo project and in our skills library. Its review part works for any task with cases, sources and outputs: the agent writes a short script that feeds a ready-made page. This sheet was built by a small model in about 30 seconds.
+:::
+
+## Iteration 6: add a codebook
+
+**What iteration 5 showed:** I answer the same question about where one theme ends, again and again.
+
+```markdown
+Turn themes.md into a table, references/themes.csv, with a column
+boundary_rule. Write down what I decided so far. Make the check and the
+review sheet read it.
+```
+
+```{=html}
+<div class="zt">
+<table>
+<colgroup><col style="width:6%"><col style="width:20%"><col style="width:34%"><col style="width:40%"></colgroup>
+<tr><th class="h2">theme</th><th class="h2">theme_name</th><th class="h2">what_it_covers</th><th class="h2">boundary_rule</th></tr>
+<tr><td class="">1</td><td class="">Project preparation and design</td><td class="">Diagnostic, political-economy, market and risk work before approval; readiness of designs, procurement, safeguards and l…</td><td class="">Assessing capacity, and roles and arrangements for implementation, go to theme 2 even when done at design; skills and staffing go to theme 2; governme…</td></tr>
+<tr><td class="">2</td><td class="">Institutional capacity and implementation arrangements</td><td class="">Matching design to capacity; technical assistance, training and mentoring; staff continuity and turnover; project units…</td><td class="h1">Assessing an agency&#x27;s or a government&#x27;s capacity, and matching the design or the implementation arrangements to it, belong here even when done before…</td></tr>
+<tr><td class="">3</td><td class="">Monitoring, supervision and adaptive management</td><td class="">Results chain, indicators, baseline, M&amp;E systems, mid-term review, use of evidence; the Bank&#x27;s supervision, field presen…</td><td class="">The borrower&#x27;s own staff go to theme 2.</td></tr>
+</table>
+<div class="lens-area">
+<div class="fragment lens l1" data-fragment-index="1"><div class="lens-big">Assessing an agency&#x27;s or a government&#x27;s capacity, and matching the design or the implementation arrangements to it, belong here even when done before approval; fiduciary systems (financial management, procurement, audit, anti-corruption) belong here; … Bank staff continuity goes to theme 3.</div><div class="lens-note">My answers, each written once. The agent reads this before it assigns a theme. So can a colleague.</div></div>
+<div class="fragment lens l2" data-fragment-index="2"><div class="lens-big"><code>theme · theme_name · what_it_covers · boundary_rule</code></div><div class="lens-note">A plain table. It opens in Excel, and I can edit it without touching anything else.</div></div>
+<div class="fragment zt-take" data-fragment-index="3">Examples, rules, a check, a view, a codebook: all of it lives in this one chat. <span>Next: write it down.</span></div>
+</div>
+</div>
+```
+
+```{=html}
+<div class="kit"><span class="kit-label">Built so far:</span><span class="on">my examples</span><span class="on">my corrections</span><span class="on">check script</span><span class="on">review sheet</span><span class="on new">codebook</span><span class="off">memory file + skill</span><span class="off">test set</span></div>
+```
+
+## Step 3: write it down
+
+**The problem now:** a new chat, or a colleague, starts from nothing.
+
+```markdown
+/agent-workflow-builder write down what we built,
+so that a new chat gets this right the first time
+```
+
+```{=html}
+<div class="zt">
+<pre class="term"><span class="h1"><b>Rules (go in the skill)</b>
+- Each lesson is one sentence of at most 30 words, stated generally. Leave out what happened in this project.
+- Stay within the text and add nothing. Keep the strength of the claim.
+- Where the text says what went wrong, that is its own row with direction Avoid.</span>
+<span class="h2"><b>Decisions on borderline cases (go in a codebook reference file)</b>
+- Direction is Emulate or Avoid only. (my reading: the examples show only Emulate)
+- T04973: only IEG's added observations are coded, not the 17 ICR lessons. (my reading)</span>
+<b>Checks (go in a script)</b> ...   <b>Views (go in a script)</b> ...   <b>Facts (go in the memory file)</b> ...
+<span class="h3"><b>Questions before I write anything</b>
+2. What must never be changed or deleted? I would guess the texts, hand_coded.csv and themes.md.
+3. Where should I stop and wait for you?
+4. If a text has no general lesson, or a sentence fits no theme, should I skip it, flag it or ask you?</span></pre>
+<div class="lens-area">
+<div class="fragment lens l1" data-fragment-index="1"><div class="lens-note">It went back through the whole chat and found my corrections, in my words, and says where each will go.</div></div>
+<div class="fragment lens l2" data-fragment-index="2"><div class="lens-note">What it inferred is marked <b>(my reading)</b>. I strike what I did not mean before it becomes a rule.</div></div>
+<div class="fragment lens l3" data-fragment-index="3"><div class="lens-note">It asks what a chat leaves unsaid: what must never change, where to stop, what to do with a case that fits nowhere.</div></div>
+<div class="fragment zt-take" data-fragment-index="4">Only after I answer does it write <code>SKILL.md</code> and <code>AGENTS.md</code> and move the scripts and the codebook into the skill folder.</div>
+</div>
+</div>
+```
+
+```{=html}
+<div class="kit"><span class="kit-label">Built so far:</span><span class="on">my examples</span><span class="on">my corrections</span><span class="on">check script</span><span class="on">review sheet</span><span class="on">codebook</span><span class="on new">memory file + skill</span><span class="off">test set</span></div>
+```
+
+::: {.notes}
+The list on the slide is shortened from what a small model returned in preparation. If you have existing material for the task (a protocol, a template, comments from past reviews), this is where you hand it over. Without the helper skill, the prompt in the materials README does the same. Fallback: copy harness/2-first-skill/ into the project.
+:::
+
+## What goes where
+
+::: {.mid-table}
+| File | Holds | From the example |
+|---|---|---|
+| **Memory file** `AGENTS.md` | Facts about the project, true for any task in it | "Many texts have missing spaces. Leave the files as they are." |
+| **Skill** `SKILL.md` | The steps of this task, your rules, where to stop | "One sentence, at most 30 words." "Stop after the review sheet is built." |
+| **Reference files** | What the skill looks up | The seven themes with their boundary rules; the rows you corrected |
+| **Scripts** | Every check that code can do | Is each quote in its source? Is each lesson at most 30 words? |
+:::
+
+::: {.takeaway}
+Rules the agent must judge go in the skill. Rules a script can check go in a script.
+:::
+
+## Stops: where the agent waits for you
+
+The skill names the points where the agent must stop:
+
+::: {.incremental}
+- **After the review sheet is built.** It reports what it coded and at most five open questions, then waits for your notes.
+- **Before changing the skill, the codebook or the examples.** It proposes the wording; you approve.
+- **Never** edits the source texts, and never writes a count or a share itself.
+:::
+
+::: {.fragment}
+Put a stop wherever a wrong result would be costly, hard to see later, or hard to undo. In your own workflows that is often: before overwriting data, before dropping observations, before anything is sent or published.
+:::
+
+::: {.fragment .note-box}
+A stop in a skill is an instruction, and agents usually follow it. It is not a lock. What does hold: the approval prompt your tool shows before it runs a command, and Git, which lets you see and undo every change to a file.
+:::
+
+## Step 4: a new chat, new texts
+
+**The test that counts:** an agent that knows only what is written down, on new texts.
+
+```markdown
+/icr-lessons code the next ten texts
+```
+
+It codes ten texts, runs the check, builds the review sheet, and stops. On the sheet, the Moldova text:
+
+```{=html}
+<div class="zt">
+<table>
+<colgroup><col style="width:13%"><col style="width:10%"><col style="width:70%"><col style="width:7%"></colgroup>
+<tr><th class="">lesson_id</th><th class="">direction</th><th class="">lesson</th><th class="">theme</th></tr>
+<tr><td class="h1">T03108-L01</td><td class="h1">Emulate</td><td class="h1">Risks related to the political economy of projects should be identified and realistically addressed during project preparation.</td><td class="h1">1</td></tr>
+<tr><td class="h1">T03108-L02</td><td class="h1">Avoid</td><td class="h1">Potential opposition that is not identified during preparation cannot be mitigated and may lead to surprises during implementation.</td><td class="h1">1</td></tr>
+<tr><td class="h2">T03108-L03</td><td class="h2">Emulate</td><td class="h2">When critical implementation issues cannot be resolved, the Bank should be proactive in deciding to withdraw from the project or to adopt alternative measures.</td><td class="h2">3</td></tr>
+<tr><td class="h2">T03108-L04</td><td class="h2">Avoid</td><td class="h2">Deferring action when critical implementation issues cannot be resolved, as the Bank did here, led to an extended period of inaction before cancellation.</td><td class="h2">3</td></tr>
+<tr><td class="">T03108-L05</td><td class="">Avoid</td><td class="">Low-cost technologies may face opposition if perceived as inferior, even when analysis supports them, and the Bank faces reputational risk if seen as overselling technologies stakeholders resist.</td><td class="">7</td></tr>
+</table>
+<div class="lens-area">
+<div class="fragment lens l1" data-fragment-index="1"><div class="lens-big"><span class="tag em">Emulate</span> Risks related to the political economy of projects should be identified and realistically addressed during project preparation.<br><span class="tag av">Avoid</span> Potential opposition that is not identified during preparation cannot be mitigated and may lead to surprises during implementation.</div><div class="lens-note">One lesson, told from two sides.</div></div>
+<div class="fragment lens l2" data-fragment-index="2"><div class="lens-big"><span class="tag em">Emulate</span> When critical implementation issues cannot be resolved, the Bank should be proactive in deciding to withdraw from the project or to adopt alternative measures.<br><span class="tag av">Avoid</span> Deferring action when critical implementation issues cannot be resolved, as the Bank did here, led to an extended period of inaction before cancellation.</div><div class="lens-note">And again. The text announces <b>three key lessons</b>. The table has five rows.</div></div>
+<div class="fragment zt-take" data-fragment-index="3">The agent did exactly what I told it in iteration 3: what went wrong gets its own row. <span>The mistake was in my rule.</span></div>
+</div>
+</div>
+```
+
+::: {.notes}
+In Copilot, typing / lists the skills in the project. If the skill is not listed, or in Claude Code, use: Read .agents/skills/icr-lessons/SKILL.md and code the next ten texts. Approve the Rscript commands when the tool asks. These five rows are from the first version of the skill in preparation.
+:::
+
+## Step 5: fix the rule, with the agent
+
+Notes from the review sheet go back into the chat. Then:
+
+```markdown
+Which of my notes are general rules and not one-off fixes? Propose the exact
+changes to the skill and the codebook, and wait for my approval.
+```
+
+::: {.small-table}
+| What I saw in the review sheet | What changed |
+|---|---|
+| Five rows for three lessons: the *Avoid* rows repeat the *Emulate* rows | **Skill:** "One passage, one row." "Use the text's own count, and report any difference." |
+| Sixteen open questions at the stop, half of them about which of two themes | **Codebook:** more boundary rules. **Skill:** at most five questions, none that a rule settles |
+| Lessons squeezed to fit a list of "how to" into 30 words | **Skill:** "Keep the lesson and leave the list out." |
+| In most runs the agent wrote its own helper to add rows to the table | **Script:** `add_lessons.R`, which also stores each quote exactly as it is in the source |
+:::
+
+```{=html}
+<div class="fragment shot-over"><div class="vsc"><div class="vsc-bar"><span class="on">CHAT</span><span>PROBLEMS</span><span>OUTPUT</span><span>TERMINAL</span></div><div class="vsc-body"><div class="vsc-user">T03455-L01: capacity building of communities is theme 4 only. Theme 2 is for agencies.</div><div class="vsc-agent"><div class="who"><span class="ico">&#10022;</span>Agent</div><p>Two of your notes read as rules that would apply to other texts, so I propose the additions below. <span class="hl">I have not changed the skill or the reference files; I will only do so once you approve.</span></p><p>In <code>references/themes.csv</code>, theme 4 <code>boundary_rule</code>, <b>change</b> "Skills and capacity go to theme 2" <b>to</b> "Skills and capacity of agencies and their staff go to theme 2; capacity building of communities stays here."</p></div></div></div></div>
+```
+
+::: {.takeaway}
+The agent proposes the wording. I approve it. Then a new chat runs the same texts again.
+:::
+
+## Keep a test set
+
+**What step 5 showed:** I just changed a rule. What else did that change?
+
+```markdown
+/icr-lessons I changed the skill. Test the change against the reviewed texts.
+```
+
+```{=html}
+<div class="zt zi">
+<img class="zi-base" src="images/compare-sheet.png" alt="The review sheet after a test run: summary numbers at the top, and each lesson marked same as approved or changed.">
+<div class="zi-over">
+<div class="fragment lens l1" data-fragment-index="1"><img src="images/compare-crop-summary.png" alt=""><div class="lens-note">A new chat coded the 15 texts I had approved, without seeing my approved rows. It found all 61 lessons again. Three came back with another direction or theme.</div></div>
+<div class="fragment lens l2" data-fragment-index="2"><img src="images/compare-crop-changed.png" alt=""><div class="lens-note">Each difference is marked on the sheet, with what it was and what it is now. I decide which side is right.</div></div>
+<div class="fragment zt-take" data-fragment-index="3">Approved texts are kept apart from the examples the skill reads. <span>A text the agent was shown the answer to tells me nothing.</span></div>
+</div>
+</div>
+```
+
+```{=html}
+<div class="kit"><span class="kit-label">Built so far:</span><span class="on">my examples</span><span class="on">my corrections</span><span class="on">check script</span><span class="on">review sheet</span><span class="on">codebook</span><span class="on">memory file + skill</span><span class="on new">test set</span></div>
+```
+
+::: {.notes}
+Numbers from one test run of the refined skill in preparation, with Claude models. Earlier comparison on the same ten texts, first skill against refined skill: texts where the rows did not match the text's own count went from 2 to 0, and open questions at the stop from 16 to 5. The sheet is shown with the filter Only flagged or changed.
+:::
+
+## What exists now
+
+:::: {.columns}
+
+::: {.column width="54%"}
+```{=html}
+<pre class="tree-box">icr-lessons/
+├── AGENTS.md            <span>memory file</span>
+├── .agents/skills/icr-lessons/
+│   ├── SKILL.md         <span>steps, rules, stops</span>
+│   ├── references/
+│   │   ├── themes.csv   <span>codebook</span>
+│   │   └── examples.csv <span>corrected rows</span>
+│   ├── evals/
+│   │   └── reviewed.csv <span>test set: rows I approved</span>
+│   ├── assets/          <span>the review sheet page</span>
+│   └── scripts/         <span>add, check, review sheet,</span>
+│                        <span>counts, compare with test set</span>
+├── data/                <span>never edited</span>
+└── output/              <span>lessons, review sheet</span></pre>
+```
+:::
+
+::: {.column width="46%"}
+What started as "I do this by hand" is now:
+
+- **repeatable:** a new chat gets the same instructions
+- **checkable:** scripts and a review sheet, every run
+- **shareable:** a folder a colleague can copy
+- **improvable:** each correction has a place to go
+:::
+
+::::
+
+## Fast forward: the summary, first ask
+
+Twenty texts are coded and reviewed. The next part of the task is built the same way, starting with a plain ask:
+
+```markdown
+output/lessons.csv has the lessons I coded from 20 project evaluations, sorted
+into my themes. Write me a summary of what the lessons say, by theme.
+```
+
+```{=html}
+<div class="zt">
+<pre class="term"><b>## 1. Project preparation and design <span class="h2">(15 lessons)</span></b>
+<span class="h1">Lessons here are about what to settle before approval and how to stage the work. Projects should identify
+political-economy risks and realistically address them during preparation (T03108-L01). Land acquisition and
+compensation obstacles can derail infrastructure, so safeguard screenings should start early (T03644-L01).
+Activities should be phased and sequenced rather than done at once (T03181-L01, T03940-L02). Pilots should be
+well evaluated before they inform design (T03181-L02). ...</span>
+<b>## Observations</b>
+<span class="h2">Themes 2 (20 lessons) and 1 (15 lessons) account for about 43 percent of the lessons.</span> <span class="h3">Several lessons are
+generic, such as "M&amp;E is important" (T03940-L06), and would be more useful with context attached.</span></pre>
+<div class="lens-area">
+<div class="fragment lens l1" data-fragment-index="1"><div class="lens-note">A walk through the lessons, one after the other. It tells me what each text says, not what <b>recurs</b> across texts.</div></div>
+<div class="fragment lens l2" data-fragment-index="2"><div class="lens-note">It counted by itself. The file says &ldquo;about 43 percent&rdquo;; its message to me said 42. And a percentage of 83 lessons from 20 texts claims more than it can.</div></div>
+<div class="fragment lens l3" data-fragment-index="3"><div class="lens-note">Its own opinion of the lessons. A reader of the summary would take it for a finding of the evaluations.</div></div>
+<div class="fragment zt-take" data-fragment-index="4">Readable, and already citing lesson ids. <span>But three things I would not sign.</span></div>
+</div>
+</div>
+```
+
+::: {.notes}
+Shortened from what a small model returned in preparation. Its counts per theme were right this time; the point is that nothing guarantees it.
+:::
+
+## Fast forward: the summary, three corrections later
+
+```markdown
+1. Tell me what recurs: a point needs lessons from at least two texts and ends
+   with their ids. Lessons that stand alone go in a short list.
+2. Do not count yourself. Write a script that counts lessons and texts by
+   theme, and use only its numbers. No percentages with 20 texts.
+3. Leave out your own observations. Only what the lessons say.
+```
+
+```{=html}
+<div class="zt">
+<pre class="term"><b>## 1. Project preparation and design</b>
+<span class="h2">15 lessons from 10 of 20 texts.</span>
+<span class="h1"><b>Sequence the work and allow enough time.</b> Activities should be phased and sequenced rather than done at once,
+and the project period must be long enough to complete core activities. (T03181-L01, T03940-L02, T03245-L01)</span>
+<b>Use evidence from pilots and past experience before scaling up.</b> Well-evaluated pilots contribute to effective
+design, and lessons from experience must be taken into account. (T03181-L02, T03872-L02)
+<span class="h3">Lessons from one text only:
+- T03903-L03: keep other IT options open for a complex integrated financial management system.
+- T04666-L02: energy-efficiency investment budgets may need to allow for non-energy-efficiency measures.</span></pre>
+<div class="lens-area">
+<div class="fragment lens l1" data-fragment-index="1"><div class="lens-note">A point, and the lessons from three different texts it rests on. From each id I can go to the quote, and from the quote to the place in the source.</div></div>
+<div class="fragment lens l2" data-fragment-index="2"><div class="lens-note">Printed by a script the agent wrote, <code>theme_counts.R</code>. A count of texts, no percentage.</div></div>
+<div class="fragment lens l3" data-fragment-index="3"><div class="lens-note">What only one evaluation says is kept, and kept apart.</div></div>
+<div class="fragment zt-take" data-fragment-index="4">Ask, look, correct, add a script for what code can do. <span>Then these rules went into the skill as its second part.</span></div>
+</div>
+</div>
+```
+
+::: {.notes}
+The same loop in a few minutes. With the helper skill: /agent-workflow-builder add what we just worked out to the icr-lessons skill. In the finished skill: /icr-lessons summarize the lessons coded so far.
+:::
+
+# Agent or API? {background-color="#002A4F"}
+
+## Two ways to put a model to work
+
+::: {.small-table}
+| | **A coding agent**, in a chat | **A script that calls a model** through an API |
+|---|---|---|
+| How it runs | You ask. It reads files, runs commands, and comes back to you | Your code sends one request per case and saves each reply |
+| Who decides the next step | The agent, within your instructions | Your code. The same steps every time |
+| Where your rules live | Skill, memory file, reference files | The prompt text inside the script |
+| Where you are | In the loop: it stops, you review and approve | Out of the loop while it runs. You check afterwards |
+| What one case can involve | Several files, a look-up, running a script, a question back to you | One input in, one reply out |
+| Good at | Cases that differ; tasks still being worked out; work that needs your judgment along the way | Many similar cases; identical treatment; running unattended |
+| Watch for | Time and cost per case; small differences between runs | Someone has to write and maintain the code; a mistake in the prompt repeats on every case |
+:::
+
+::: {.takeaway}
+Same models underneath. The difference is who drives: the agent, or your code.
+:::
+
+::: {.notes}
+The original pipeline for this task was the right-hand column: R notebooks sending batches of texts to a model through the Bank's gateway. Today's session is the left-hand column.
+:::
+
+## How to choose
+
+Ask of your own task:
+
+::: {.small-table}
+| Question | Points to an agent | Points to a script |
+|---|---|---|
+| **How do cases arrive?** | A few at a time, as they come in: this week's reports, each new survey round | All at once, in the thousands |
+| **What does one case need?** | Several files, other tools, or a decision about what to do next | The same single step for every case |
+| **Do you want to be asked?** | Yes: approve before changes, answer open questions | No: run it overnight, look at the result |
+| **Are the rules settled?** | Still changing as you see more cases | Stable, and tested on cases you approved |
+| **Must every case be treated identically, on record?** | Not strictly | Yes: same prompt, same model, logged |
+| **Who will run it?** | You or a colleague, in VS Code | Someone who can maintain code |
+:::
+
+::: {.fragment .takeaway}
+If enough trickles in regularly, a skill you run each time is the whole solution. You may never need the script.
+:::
+
+## Often both
+
+A chat handles tens of documents well. Thousands at once are a job for a script. The two fit together:
+
+::: {.incremental}
+- **With the agent:** work out the rules, the codebook, the examples and the checks on a sample, until a new chat gets your approved cases right
+- **With a script:** send the same rules, codebook and examples with every batch, and run the same checks on what comes back. The agent can write this script for you
+- **With the agent again:** review a sample of the script's output on the same review sheet, and add what you approve to the test set
+:::
+
+::: {.fragment .note-box}
+For the 6,800 lessons texts this is what a full run needs. For the 48 texts of today, or for the reviews that arrive next month, the skill is enough.
+:::
+
+::: {.fragment .takeaway}
+The rules are most of the work either way. A chat with an agent is the easiest place to develop them.
+:::
+
+## This is also what the tool makers recommend
+
+The steps we followed are close to the published guidance on building skills:
+
+::: {.small-table}
+| The guidance says | In this session |
+|---|---|
+| Start from real expertise: do a real task with the agent first, then write down what worked and what you corrected. A skill written by a model from general knowledge comes out vague ([Agent Skills](https://agentskills.io/skill-creation/best-practices)) | Steps 1 and 2 |
+| Let the agent that did the task draft the skill, then test it with a fresh agent that has only the skill ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)) | Steps 3 and 4 |
+| Write only what closes a gap you observed. Every extra line is read every time | Rules come from corrections, not from brainstorming |
+| Keep a few test cases and a baseline without the skill, and rerun them after each change | The reviewed texts, kept as a test set |
+| Look at how the agent worked, not only at what it produced | Watch which files it reads and what it runs |
+| A helper the agent rewrites on every run belongs in the skill as a script | `add_lessons.R` was added for this reason |
+| Use your existing material: notes, templates, review comments, past corrections | Bring them into step 3 |
+:::
+
+Both VS Code and Claude Code can draft a skill from the current chat. The prompt in step 3 does the same and works in either.
+
+::: {.notes}
+VS Code: Chat: Open Customizations has a New Skill button, and you can ask the chat to turn the session into a skill. Anthropic publishes a skill-creator skill that also runs test cases with and without the skill.
+:::
+
+# Which model? {background-color="#002A4F"}
+
+## Two ways to build: start strong, or start small
+
+```{=html}
+<div class="two-box">
+  <div class="dark"><h4>Start strong, then step down</h4>
+    <ul>
+      <li><b>Build</b> with the strongest model you have. It picks up most from your examples, so you correct less</li>
+      <li><b>Then test cheaper ones.</b> Once the skill and the test set exist, run the test set on cheaper models and see how cheap you can go</li>
+      <li><b>Optional last step:</b> the strong model reads where the cheaper ones slipped and makes the skill explicit there</li>
+    </ul>
+  </div>
+  <div><h4>Start small</h4>
+    <ul>
+      <li><b>Build</b> with a small, cheap model from the first ask</li>
+      <li><b>More tedious.</b> It picks up less from examples, so you have to say more yourself</li>
+      <li><b>But</b> the skill you end up with is explicit enough for a small model, because it had to be</li>
+    </ul>
+  </div>
+</div>
+```
+
+::: {.note-box}
+**From preparing this session:** given my two hand-coded texts, the large model's first table was close to mine. The small model returned 28 rows where I count about 21, coded project events as lessons, and added advice the text does not give. Each of those became a rule I had to state.
+:::
+
+::: {.takeaway}
+The model you build with and the model you run with do not have to be the same.
+:::
+
+## Which path, and what it costs
+
+::: {.small-table}
+| Path | What it costs | Worth it when |
+|---|---|---|
+| **Strong throughout** | Least of your time. Most per run | The task runs rarely, or each case matters more than its cost |
+| **Strong, then test cheaper models** | One extra test run per model you try | The task runs regularly and you have a test set anyway |
+| **Strong, then the strong model evaluates and refines for a cheap one** | The most expensive to build | The workflow will run many times, or unattended. The saving per run repays the build |
+| **Small from the start** | Fewest tokens to build. Most of your time | The budget is tight, or it has to run on the small model in any case |
+:::
+
+```markdown
+/agent-workflow-builder can a cheaper model run this skill?
+```
+
+::: {.note-box}
+**Measure, do not guess.** After each *test* run of the skill, in a fresh chat, look at what it used and note the model and the number of cases. Usage per case times the cases you expect is your running cost. Do this when testing, not while building: a long building chat is not what a normal run looks like.
+:::
+
+::: {.notes}
+Where to look: Claude Code reports the usage of a session on request; in VS Code with Copilot, the model picker shows each model's request multiplier and your GitHub account shows what you have used. Session 5 of this series, Using AI Agents Cost Effectively, covers this. The helper skill runs the comparison: one test run per model in a new chat, the differences sorted into skill not explicit, model cannot do it, and approved case debatable.
+:::
+
+# Your turn {background-color="#002A4F"}
+
+## Pick a task
+
+A good first task:
+
+- You have done it at least three times and expect to do it again
+- You can tell a good result from a bad one by looking at it
+- It has rules a newcomer would get wrong
+
+. . .
+
+Examples from research work:
+
+- Cleaning each new round of a survey the same way
+- Building the standard tables for a monitoring report
+- Checking a dataset against its codebook before sharing it
+- Extracting the same fields from a set of papers, contracts or transcripts
+- Turning meeting notes into the team's action-item format
+
+## Already did this a few times with an agent?
+
+Then the first iterations are already in your chat history. Start from them:
+
+```markdown
+/agent-workflow-builder I have cleaned a new survey round with you a few times
+already. Look back at my earlier sessions on this project.
+```
+
+```{=html}
+<div class="zt">
+<pre class="term"><span class="h1"><b>Said in 3 of 3 sessions</b>
+- "Show me how many you changed before saving", "Show me the counts first please." (last 24 Nov)
+<b>Said in 2 of 3 sessions</b>
+- "Never drop rows, flag them in a column called flag_income instead." (3 Nov). On 17 Nov: "Again you dropped rows..."</span>
+<span class="h2"><b>Said once</b>
+- "District names must match the list in docs/districts.csv exactly." (17 Nov). Rule, or a fix for that one case?</span>
+<span class="h3"><b>Changed</b>
+- Age limit: 3 Nov "Ages above 110 are entry errors". 24 Nov "use 105 as the limit from now on." I take 105.</span>
+I read 4 sessions, 3 of them about this task.</pre>
+<div class="lens-area">
+<div class="fragment lens l1" data-fragment-index="1"><div class="lens-note">What you said in several sessions comes first. If you had to repeat it, the agent does not do it unless told: that is a rule.</div></div>
+<div class="fragment lens l2" data-fragment-index="2"><div class="lens-note">What you said once is put to you as a question: a rule, or a fix for one case?</div></div>
+<div class="fragment lens l3" data-fragment-index="3"><div class="lens-note">Where you changed your mind, the later version counts, and you are told.</div></div>
+<div class="fragment zt-take" data-fragment-index="4">You confirm the list, and it goes straight into step 3: write it down. <span>Then test in a new chat, as before.</span></div>
+</div>
+</div>
+```
+
+::: {.notes}
+The list is what a small model returned from four made-up session logs in preparation. It reads only what you typed, not the tool output, and only logs of this project. Claude Code keeps session logs on your machine; in VS Code with Copilot, export the chats you remember (Chat: Export Chat) into a folder and point the agent to it. Session logs can contain anything you ever pasted, so the skill asks before reading outside the project folder.
+:::
+
+## Start at step 1
+
+Put two or three cases you have already done into a folder: the input and your result. Unzip [agent-workflow-builder](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/agent-workflow-builder.zip) into `.agents/skills/`. Open the folder in VS Code and ask:
+
+```markdown
+The files in <input folder> are <what they are>. I process them by hand:
+see <examples> for cases I did. Do the same for <two or three new cases>
+and save the result in output/.
+```
+
+Correct it in plain words, one point at a time. Add a check or a review sheet when you need one (`/agent-workflow-builder build me a review sheet`). When the result is close:
+
+```markdown
+/agent-workflow-builder write down what we built, so that a new chat gets
+this right the first time
+```
+
+All prompts: [your-own-workflow.md](https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-enabled-workflows/materials/your-own-workflow.md)
+
+## While you work
+
+Ask yourself:
+
+- Did the agent make a choice without telling me? Add a stop, or a rule.
+- Did I make the same correction twice? It belongs in the skill.
+- Am I checking something by eye that a script could check?
+- Is there a step where a wrong result would be costly or hard to undo? The agent should ask before it.
+
+. . .
+
+**To share at the end:** one rule you had to tell the agent that you did not know you had.
+
+## Key takeaways
+
+- Start from cases you did by hand, not from a blank instruction file
+- Experiment first. The corrections you make are the content of the skill
+- Add each check, view and reference file when a problem calls for it, not before
+- Facts go in the memory file, steps and rules in the skill, checks in scripts
+- Test in a new chat, on new cases, and make the result quick to check
+- Keep what you reviewed as a test set, and rerun it when the skill changes
+- A first correction can overshoot. Expect to revise your own rules
+- The agent proposes changes to the skill. You approve them
+- Build with a strong model if you can, then test how cheap a model can run it
+
+## Sources
+
+**Data**
+
+- Agapitova, N., Nedayvoda, A., Winkler, S., de Rothschild, A., Ertekin, E. and Lenoble, S. (2026). *Reproducibility package for "Innovation Patterns in the World Bank Group Portfolio"*. World Bank. [doi.org/10.60572/f3ma-2q12](https://doi.org/10.60572/f3ma-2q12)
+- Independent Evaluation Group. *IEG Data: World Bank Project Lessons*. Open data, CC BY 4.0, from [IEG's data page](https://ieg.worldbankgroup.org/data)
+
+**Guidance on building skills**
+
+- Agent Skills: [specification](https://agentskills.io/specification) and [best practices for skill creators](https://agentskills.io/skill-creation/best-practices)
+- Anthropic: [skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+- VS Code: [agent skills](https://code.visualstudio.com/docs/copilot/customization/agent-skills) and [custom instructions](https://code.visualstudio.com/docs/copilot/customization/custom-instructions)
+- DECDI: [coding agents hub](https://github.com/dime-worldbank/coding-agents-hub), with the skills library and memory file templates
+- The helper skill used in this session: [agent-workflow-builder](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/ai-skill-building/agent-workflow-builder)
+
+## Thank you {.closing}
+
+```{=html}
+<script>
+/* Places each zoom callout next to the rows it is about: below them when there is room, otherwise above,
+   and never over the footer strip or beyond the slide. */
+(function () {
+  function place() {
+    if (!window.Reveal || !Reveal.getCurrentSlide) return;
+    var sec = Reveal.getCurrentSlide(); if (!sec) return;
+    sec.querySelectorAll('.zt').forEach(function (zt) {
+      var box = zt.querySelector('.lens.current-fragment, .zt-take.current-fragment'); if (!box) return;
+      var zr = zt.getBoundingClientRect(); if (!zt.offsetHeight) return;
+      var sc = zr.height / zt.offsetHeight;
+      function y(v) { return (v - zr.top) / sc; }
+      var slides = document.querySelector('.reveal .slides').getBoundingClientRect();
+      var kit = sec.querySelector('.kit'), h2 = sec.querySelector('h2');
+      var maxY = (kit ? y(kit.getBoundingClientRect().top) : y(slides.top) + Reveal.getConfig().height - 40) - 8;
+      var minY = (h2 ? y(h2.getBoundingClientRect().bottom) : y(slides.top)) + 4;
+      var h = box.offsetHeight, top;
+      var n = (Array.prototype.find.call(box.classList, function (c) { return /^l\d$/.test(c); }) || '').slice(1);
+      var hot = n ? zt.querySelectorAll('.h' + n) : [];
+      if (hot.length) {
+        var t = Infinity, b = -Infinity;
+        hot.forEach(function (e) { var r = e.getBoundingClientRect(); t = Math.min(t, y(r.top)); b = Math.max(b, y(r.bottom)); });
+        if (b + 8 + h <= maxY) top = b + 8;
+        else if (t - 8 - h >= minY) top = t - 8 - h;
+        else top = (maxY - b >= t - minY) ? maxY - h : minY;
+      } else {
+        var base = zt.querySelector('table, pre.term, img.zi-base');
+        var below = base ? y(base.getBoundingClientRect().bottom) + 8 : 0;
+        top = box.classList.contains('zt-take') ? Math.min(below, maxY - h) : Math.min(6, maxY - h);
+      }
+      box.style.top = Math.max(top, Math.min(minY, maxY - h)) + 'px';
+    });
+  }
+  window.__placeLens = place;
+  function hook() {
+    if (!window.Reveal || !Reveal.on) { setTimeout(hook, 200); return; }
+    ['ready', 'slidechanged', 'fragmentshown', 'fragmenthidden', 'resize'].forEach(function (ev) { Reveal.on(ev, function () { place(); setTimeout(place, 60); }); });
+    place();
+  }
+  hook();
+})();
+</script>
+```
+
+
+Materials: [dime-worldbank.github.io/ai-research-training](https://dime-worldbank.github.io/ai-research-training/sessions/ai-enabled-workflows/)
+
+Questions: dimeanalytics@worldbank.org
