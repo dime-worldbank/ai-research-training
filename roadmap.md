@@ -22,7 +22,7 @@ A series of stand-alone sessions on using AI tools across the research lifecycle
 | 5 | Using AI Agents Cost Effectively: Best Practices and Case Studies | Nov 5 | **Available** &middot; [Slides →]({{ '/sessions/ai-cost-efficiency/' | relative_url }}) |
 | 6 | [AI Skills for Code Review]({{ '/sessions/ai-skills-review-code/' | relative_url }}) | Nov 9 | **Available** &middot; [Slides →]({{ '/sessions/ai-skills-review-code/slides/' | relative_url }}) |
 | 7 | AI Skills for Reproducible Research | Dec 2 | Upcoming |
-| 8 | Making Your Workflows AI-Enabled | Dec 3 | Upcoming |
+| 8 | [Making Your Workflows AI-Enabled]({{ '/sessions/ai-enabled-workflows/' | relative_url }}) | Dec 3 | **Available** &middot; [Slides →]({{ '/sessions/ai-enabled-workflows/slides/' | relative_url }}) |
 
 ## Onboarding series (delivered)
 
