@@ -19,6 +19,22 @@ format:
     code-copy: true
 ---
 
+## Getting around these slides
+
+```{=html}
+<div class="keys">
+  <div><span class="key">&rarr;</span><span class="key">Space</span><b>Next step.</b> Many slides build up in several steps, so one slide can take a few presses</div>
+  <div><span class="key">&larr;</span><b>One step back</b></div>
+  <div><span class="key menu">&#9776;</span><b>Menu, bottom left.</b> Lists every slide. Select one to jump straight to it</div>
+  <div><span class="key">O</span><b>Overview.</b> All slides as a grid. Select one, or press <span class="key small">O</span> again to return</div>
+  <div><span class="key">F</span><b>Full screen.</b> <span class="key small">Esc</span> to leave</div>
+</div>
+```
+
+::: {.note-box}
+The slides are a web page. Click once on the page first if the keys do nothing. To come back to a slide later, copy the address from the browser: each slide has its own.
+:::
+
 ## Objective
 
 ```{=html}
@@ -154,6 +170,12 @@ format:
 .reveal .zt .lens.shot .lens-note { margin-top: 0.45em; }
 .reveal .shot-over { position: absolute; left: 4%; right: 4%; top: 27%; z-index: 4; }
 .reveal .fragment.shot-over:not(.current-fragment) { display: none; }
+.reveal .keys { display: grid; gap: 0.55em; margin: 0.8em 0 0.6em; font-size: 0.82em; }
+.reveal .keys > div { display: flex; align-items: center; gap: 0.5em; }
+.reveal .keys b { color: #002A4F; margin-right: 0.2em; }
+.reveal .key { display: inline-block; min-width: 1.7em; text-align: center; border: 2px solid #002A4F; border-bottom-width: 4px; border-radius: 7px; padding: 0.05em 0.5em; font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.85em; color: #002A4F; background: #FFFFFF; }
+.reveal .key.menu { color: #2599CD; border-color: #2599CD; }
+.reveal .key.small { min-width: 0; border-width: 1px; border-bottom-width: 2px; padding: 0 0.35em; font-size: 0.78em; }
 .reveal .shot img { border: 1px solid #C9D6E2; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,42,79,0.15); }
 </style>
 ```
@@ -162,24 +184,26 @@ By the end of this session, you will have:
 
 - Seen one repeated task go from "I do this by hand" to a skill an AI agent follows the same way every time
 - A way to capture your own steps, conventions and judgment calls, and to add stops where the agent waits for your approval
-- The first version of a skill for a task of your own
+- The steps and prompts to do the same for a task of your own, after the session
 
-**We'll cover:** skills and memory files in brief → the task → one example, step by step → your turn
+**We'll cover:** skills and memory files in brief → the task → one example, step by step → agent or API, and which model → applying it to your own task
 
-## Before we begin: prerequisites
+## What you need
 
-- Access the [training slides](https://dime-worldbank.github.io/ai-research-training/sessions/ai-enabled-workflows/slides/)
-- **Visual Studio Code** installed from the Software Center
-- One AI assistant signed in within VS Code:
-  - GitHub Copilot with the Copilot Chat extension
-  - Claude Code extension linked to a personal or team account
+**To follow today:** nothing but the [training slides](https://dime-worldbank.github.io/ai-research-training/sessions/ai-enabled-workflows/slides/). The session is a walkthrough of one example.
+
+**To do it yourself afterwards:**
+
+- **Visual Studio Code**, installed from the Software Center
+- One AI assistant signed in within VS Code: GitHub Copilot with the Copilot Chat extension, or the Claude Code extension
 - A task of your own that you do over and over, with two or three cases you have already done by hand
-- Optional: the [demo project](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/icr-lessons.zip) used in the example, and the helper skill [agent-workflow-builder](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/agent-workflow-builder.zip) for your own task
+- The helper skill [agent-workflow-builder](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/agent-workflow-builder.zip)
+- Optional: the [demo project](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/icr-lessons.zip), to repeat today's example step by step
 
-Do not bring private, confidential or restricted data.
+Keep private, confidential or restricted data out of the folder you open with the agent.
 
 ::: {.notes}
-Participants can follow the demonstration if they cannot complete the setup. The last 25 minutes are for their own tasks.
+There is no hands-on block. The last part of the session walks through the steps participants follow on their own project afterwards, so that the tasks are clear.
 :::
 
 # Skills and memory files: a recap {background-color="#002A4F"}
@@ -281,10 +305,8 @@ Making a workflow AI-enabled means writing these down, in a form the agent reads
 ## Where the texts come from
 
 ::: {.incremental}
-- When a World Bank project closes, the project team writes an **Implementation Completion and Results Report** (ICR)
-- The Independent Evaluation Group (IEG) reviews it and publishes an **ICR Review** (ICRR). Some projects also get a fuller assessment (PPAR)
-- Each review ends with a section called **Lessons**: a few paragraphs of free text on what others should take from this project
-- IEG publishes these sections as open data
+- When a World Bank project closes, the team writes a completion report (**ICR**). The Independent Evaluation Group (IEG) reviews it and publishes an **ICR Review**
+- Each review has a section called **Lessons**: a few paragraphs of free text. IEG publishes these as open data
 :::
 
 ```{=html}
@@ -296,8 +318,12 @@ Making a workflow AI-enabled means writing these down, in a form the agent reads
 <div class="cite"><b>Data:</b> IEG, <i>World Bank Project Lessons</i> (open data, CC BY 4.0), as prepared in Agapitova, Nedayvoda, Winkler, de Rothschild, Ertekin and Lenoble (2026), <i>Reproducibility package for "Innovation Patterns in the World Bank Group Portfolio"</i>, World Bank, <a href="https://doi.org/10.60572/f3ma-2q12">doi.org/10.60572/f3ma-2q12</a>.</div>
 ```
 
+::: {.note-box}
+**We borrow the data, not the analysis.** The package reproduces a paper on innovation in the Bank's portfolio and ships these texts, cleaned and public. Our task is different: coding each text into single lessons by theme, as a colleague did on the full set with a scripted pipeline.
+:::
+
 ::: {.notes}
-The package was verified by the DECDI reproducibility team; its dataset was accessed from IEG's data page in March 2025. The cleaned corpus our colleague built from it has 7,551 projects and 6,801 distinct lessons texts.
+Three things to keep apart. The package: only our source of texts; its authors asked a different question. The task: our colleague's, coding and summarizing the lessons. The way of building it: hers was a pipeline of notebooks calling a model; ours is a skill built in conversation. The package was verified by the DECDI reproducibility team; its dataset was accessed from IEG's data page in March 2025. The cleaned corpus our colleague built from it has 7,551 projects and 6,801 distinct lessons texts.
 :::
 
 ## What a lessons section looks like
@@ -1158,7 +1184,7 @@ The model you build with and the model you run with do not have to be the same.
 Where to look: Claude Code reports the usage of a session on request; in VS Code with Copilot, the model picker shows each model's request multiplier and your GitHub account shows what you have used. Session 5 of this series, Using AI Agents Cost Effectively, covers this. The helper skill runs the comparison: one test run per model in a new chat, the differences sorted into skill not explicit, model cannot do it, and approved case debatable.
 :::
 
-# Your turn {background-color="#002A4F"}
+# On your own project {background-color="#002A4F"}
 
 ## Pick a task
 
@@ -1211,9 +1237,9 @@ I read 4 sessions, 3 of them about this task.</pre>
 The list is what a small model returned from four made-up session logs in preparation. It reads only what you typed, not the tool output, and only logs of this project. Claude Code keeps session logs on your machine; in VS Code with Copilot, export the chats you remember (Chat: Export Chat) into a folder and point the agent to it. Session logs can contain anything you ever pasted, so the skill asks before reading outside the project folder.
 :::
 
-## Start at step 1
+## The steps, for your task
 
-Put two or three cases you have already done into a folder: the input and your result. Unzip [agent-workflow-builder](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/agent-workflow-builder.zip) into `.agents/skills/`. Open the folder in VS Code and ask:
+After the session, on your own project. Put two or three cases you have already done into a folder: the input and your result. Unzip [agent-workflow-builder](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/agent-workflow-builder.zip) into `.agents/skills/`. Open the folder in VS Code and ask:
 
 ```markdown
 The files in <input folder> are <what they are>. I process them by hand:
@@ -1230,7 +1256,7 @@ this right the first time
 
 All prompts: [your-own-workflow.md](https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-enabled-workflows/materials/your-own-workflow.md)
 
-## While you work
+## While you build it
 
 Ask yourself:
 
@@ -1241,7 +1267,7 @@ Ask yourself:
 
 . . .
 
-**To share at the end:** one rule you had to tell the agent that you did not know you had.
+**Expect to find** at least one rule you had to tell the agent that you did not know you had.
 
 ## Key takeaways
 

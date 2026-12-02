@@ -26,6 +26,10 @@ They are a sample from IEG's open dataset *World Bank Project Lessons*
 > World Bank Group Portfolio"*. World Bank.
 > <https://doi.org/10.60572/f3ma-2q12>
 
+We use the package only as a source of clean, public texts. Its authors study
+innovation patterns in the Bank's portfolio, which is a different question
+from the task here.
+
 The full dataset has lessons from more than 7,500 project evaluations completed
 between 1998 and 2025. `make_sample.R` in this folder shows how the 48 were drawn.
 

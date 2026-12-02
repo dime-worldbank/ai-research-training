@@ -20,9 +20,9 @@ We work through one real example from start to finish: reading the "lessons" sec
 4. **Run and check.** Start a fresh chat, run the skill on new cases, and look at the result.
 5. **Repeat.** Each round of corrections goes back into the skill.
 
-**Objective:** leave with the first version of a skill for one of your own recurring tasks, and a routine for improving it.
+**Objective:** see one repeated task go from "I do this by hand" to a skill an agent follows the same way every time, and leave with the steps and prompts to do the same for a task of your own.
 
-> **Short on time or can't install things?** You can just **watch**. The example runs live, and everything here stays available afterward so you can repeat it on your own machine.
+The session is a **walkthrough**: nothing needs to be installed to follow it. The last part goes through the steps you then follow on your own project, and everything here stays available so you can do that, or repeat the example, on your own machine.
 
 ## In this folder
 
@@ -32,9 +32,9 @@ We work through one real example from start to finish: reading the "lessons" sec
 - [`materials/agent-workflow-builder.zip`](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/agent-workflow-builder.zip): a small helper skill for any repeated task. It reads your earlier sessions for what you corrected repeatedly, builds a review sheet, writes down what you and the agent worked out as a skill, and keeps approved cases as a test set. Also in our [skills library](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library)
 - this README: session overview and setup
 
-## Before the session
+## To do it yourself
 
-Please set these up beforehand (about 10 minutes) if you want to follow along on your own machine.
+You need none of this to follow the session. To apply it to your own task afterwards, or to repeat the example, set up the following (about 10 minutes).
 
 ### 1. Visual Studio Code
 
@@ -53,17 +53,17 @@ Either one works. Quick test: open the chat panel in VS Code and confirm it resp
 
 ### 3. A task of your own
 
-Come with a task you find yourself doing over and over. The more specific to your work, the better. Bring any code, templates or notes you already use for it, and two or three real cases: inputs you have already processed by hand, with the result you produced.
+Pick a task you find yourself doing over and over. The more specific to your work, the better. Collect any code, templates or notes you already use for it, and two or three real cases: inputs you have already processed by hand, with the result you produced.
 
 **Do not include private, confidential or restricted data.**
 
 ### 4. The helper skill (optional)
 
-To use it on your own task, download [agent-workflow-builder.zip](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/agent-workflow-builder.zip), unzip it, and put the `agent-workflow-builder` folder into `.agents/skills/` inside your project folder. We do this together in the session.
+To use it on your own task, download [agent-workflow-builder.zip](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/agent-workflow-builder.zip), unzip it, and put the `agent-workflow-builder` folder into `.agents/skills/` inside your project folder.
 
 ### 5. The demo project (optional)
 
-To repeat the example from the session, download [icr-lessons.zip](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/icr-lessons.zip) and unzip it. The scripts in the example use R with no extra packages. You can follow the session without R; the agent then cannot run the checks for you.
+To repeat the example from the session step by step, download [icr-lessons.zip](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/icr-lessons.zip) and unzip it. The scripts in the example use R with no extra packages. You can follow the session without R; the agent then cannot run the checks for you.
 
 ## Setup checklist
 
@@ -76,7 +76,7 @@ To repeat the example from the session, download [icr-lessons.zip](https://githu
 
 The demo uses the lessons sections of 48 project evaluations, a sample from IEG's open dataset *World Bank Project Lessons* (CC BY 4.0) as prepared in: Agapitova, N., Nedayvoda, A., Winkler, S., de Rothschild, A., Ertekin, E. and Lenoble, S. (2026). *Reproducibility package for "Innovation Patterns in the World Bank Group Portfolio"*. World Bank. <https://doi.org/10.60572/f3ma-2q12>
 
-The example builds on a colleague's work synthesizing these lessons across the full dataset.
+We use that package only as a source of clean, public texts. Its authors study innovation patterns in the Bank's portfolio, which is a different question from ours. The task in the session, coding each lessons text into single lessons by theme, builds on a colleague's separate work that did this across the full dataset with a scripted pipeline. The session builds the same task up with an AI coding agent.
 
 ## Questions
 
