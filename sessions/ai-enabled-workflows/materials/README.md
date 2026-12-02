@@ -1,3 +1,10 @@
+---
+layout: default
+title: "Demo project: lessons from project evaluations"
+---
+
+[← Back to the session page](../)
+
 # Demo project: lessons from project evaluations
 
 The example used in the session. The task: read the "lessons" section of a
@@ -7,7 +14,7 @@ theme.
 
 | Download | What's inside |
 |---|---|
-| [icr-lessons.zip](icr-lessons.zip) | 48 lessons texts, two of them coded by hand, the list of themes, the helper skill `agent-workflow-builder`, and the harness at three stages |
+| [icr-lessons.zip](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/icr-lessons.zip) | 48 lessons texts, two of them coded by hand, the list of themes, the helper skill `agent-workflow-builder`, and the harness at three stages |
 | [agent-workflow-builder](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/ai-skill-building/agent-workflow-builder) | The helper skill on its own, in our skills library: converting office files, looking back at earlier sessions, check scripts, review sheet, writing down a chat as a skill, test set, testing cheaper models. For any repeated task |
 | [your-own-workflow.md](your-own-workflow.md) | The same steps and prompts for a task of your own |
 
@@ -60,7 +67,7 @@ contents of a stage into the top of the project folder.
 
 ## Set up
 
-1. Download [icr-lessons.zip](icr-lessons.zip) and unzip it.
+1. Download [icr-lessons.zip](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/icr-lessons.zip) and unzip it.
 2. Open the `icr-lessons/` folder in VS Code (**File → Open Folder**).
 3. Open the Copilot Chat or Claude Code panel and select agent mode.
 

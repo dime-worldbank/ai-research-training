@@ -1,3 +1,10 @@
+---
+layout: default
+title: "Turning your own workflow into a skill"
+---
+
+[← Back to the session page](../)
+
 # Turning your own workflow into a skill
 
 A one-page guide for doing with your own task what the session did with the
@@ -7,7 +14,7 @@ out of the folder.
 
 ## A helper skill
 
-[agent-workflow-builder](agent-workflow-builder.zip) does five of the steps
+[agent-workflow-builder](https://github.com/dime-worldbank/ai-research-training/raw/refs/heads/main/sessions/ai-enabled-workflows/materials/agent-workflow-builder.zip) does five of the steps
 below for you, for any task: it reads your earlier sessions for what you
 corrected repeatedly, it writes check scripts, it builds a review sheet, it writes down what you
 and the agent worked out in a chat as a skill, and it keeps the cases you
