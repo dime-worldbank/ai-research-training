@@ -1359,4 +1359,4 @@ Ask yourself:
 
 Materials: [dime-worldbank.github.io/ai-research-training](https://dime-worldbank.github.io/ai-research-training/sessions/ai-enabled-workflows/)
 
-Questions: dimeanalytics@worldbank.org
+Questions: dimeanalytics@worldbank.org or j.weinert@lse.ac.uk
