@@ -2853,6 +2853,21 @@ display:block!important;
 })();
 </script>
 <script>
+/* Links to other pages open in a new tab, so the deck stays where it is. Links within the deck are left alone. */
+(function () {
+  function mark() {
+    document.querySelectorAll('.reveal .slides a[href]').forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return;
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+    });
+  }
+  mark();
+  document.addEventListener('DOMContentLoaded', mark);
+})();
+</script>
+<script>
 /* Places each zoom callout next to the rows it is about: below them when there is room, otherwise above,
    and never over the footer strip or beyond the slide. */
 (function () {
