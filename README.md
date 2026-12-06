@@ -49,5 +49,6 @@ The site is built by GitHub Pages from `main`. It serves the files committed to 
 | 6 | AI Skills for Code Review | Nov 9 |
 | 7 | AI Skills for Reproducible Research | Dec 2 |
 | 8 | Making Your Workflows AI-Enabled | Dec 3 |
+| 9 | AI Project Sprints | Dec 10 (makeup Jan 14) |
 
 Questions: reproducibility@worldbank.org
