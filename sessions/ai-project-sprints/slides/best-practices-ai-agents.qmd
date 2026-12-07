@@ -706,13 +706,21 @@ format:
 
 **Ankriti** · Room: [room]
 
-::: {.placeholder}
-**[Placeholder for the instructor]**
-
-* Tasks in this group
-* Suggested starting point (prompt, memory file, skill or script)
-* Resources and examples
-:::
+```{=html}
+<div class="ds">
+<div class="cards cols-3" style="grid-auto-rows:auto">
+  <div class="card"><span class="num">1</span><h3>Where are you now?</h3><span>Which stage is your project at? Is it ready for an agent: code apart from data, PII apart, a main script, documents saved as files? If not, <b>reorganizing is step 0</b>.</span></div>
+  <div class="card"><span class="num">2</span><h3>Fill in the worksheet</h3><span>No AI yet. Your task, what exists, what you want at the end, decisions only you can make, and <b>roadblocks</b>. Check the skills library first.</span></div>
+  <div class="card"><span class="num">3</span><h3>Plan with the agent</h3><span>Plan mode. Paste the worksheet and your data inventory. Review the plan, answer its questions, <b>save the memory file</b>.</span></div>
+</div>
+<div class="takeaway">The agent needs your <b>structure</b> (inventory, questionnaire, PAP), not your data.</div>
+<div class="deck-link">Start here →
+<a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/planning-worksheet/worksheet.md" target="_blank">Planning worksheet</a>
+<a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/planning-worksheet/example.md" target="_blank">Filled-in example</a>
+<a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library" target="_blank">Skills library</a>
+</div>
+</div>
+```
 
 ## Reproducibility
 

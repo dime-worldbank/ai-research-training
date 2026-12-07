@@ -16,6 +16,7 @@ A hands-on day to make progress on **your own task** with the AI tools you alrea
 
 - [`slides/`](./slides/): **[view the opening deck](./slides/)**, *Best Practices for AI Agents in Research*: key concepts (model, agent, memory file, skill), which tool for which data, and cost-effective use. It also has the slides for each group and the cost & efficiency audit.
 - [`materials/agent-safe-data/`](./materials/agent-safe-data/): scripts to give the agent the **structure** of your data without the data: `data_inventory.do` / `.R` / `.py` (data outside the project) and `code_only_copy.py` (data inside the project). Each writes a `data_inventory.csv` with dataset and variable names, no values.
+- [`materials/planning-worksheet/`](./materials/planning-worksheet/): for Hands-on 1. A [planning worksheet](./materials/planning-worksheet/worksheet.md) to fill in before opening the agent (task, inputs, outputs, data and tools, decisions, checks), the prompt that turns it into a plan in plan mode, and a [filled-in example](./materials/planning-worksheet/example.md).
 - this README: session overview
 
 ## Agenda
