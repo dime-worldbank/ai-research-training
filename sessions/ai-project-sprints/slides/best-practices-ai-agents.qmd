@@ -196,10 +196,10 @@ format:
   <div class="ag"><span class="time">11:15 – 12:00</span><span>Hands-on 1: <b>Planning</b> in your group</span></div>
   <div class="ag"><span class="time">12:45 – 14:00</span><span>Hands-on 2: <b>Building</b></span></div>
   <div class="ag"><span class="time">14:00 – 14:20</span><span>Cost &amp; efficiency audit</span></div>
-  <div class="ag"><span class="time">14:20 – 15:30</span><span>Reflections · DECDI standards · Next steps</span></div>
+  <div class="ag"><span class="time">14:20 – 15:15</span><span>Reflections · DECDI standards · Next steps</span></div>
 </div>
 <ul>
-  <li>A <b>reminder or introduction to a few key concepts</b>, based on what you told us in the intake form</li>
+  <li>A <b>reminder/introduction to a few key concepts</b>, based on what you told us in the intake form</li>
   <li>Every slide links to a past session in the <a href="https://dime-worldbank.github.io/ai-research-training/">AI for Research series</a>, where you can go deeper</li>
 </ul>
 </div>
@@ -251,7 +251,7 @@ format:
   <div class="kg-ex"><span><code>CLAUDE.md</code><br><code>AGENTS.md</code></span></div>
 
   <div class="kg-term kg-skill">Skill<small>the team's how-to</small></div>
-  <div><span><b>How your team does a kind of task</b>: steps, checks, templates. Read <b>only</b> when a task needs it.</span></div>
+  <div><span><b>Automates a team protocol or workflow</b>: steps, checks, templates. Read <b>only</b> when a task needs it.</span></div>
   <div class="kg-ex"><span><code>SKILL.md</code><br>e.g. "prepare a reproducibility package"</span></div>
 </div>
 <div class="ds"><div class="deck-link">Go deeper →
@@ -298,7 +298,7 @@ format:
         </div>
         <div class="kc-file kc-skill fragment" data-fragment-index="3">
           <span class="kc-tag">SKILL</span> <span class="kc-fname">SKILL.md</span>
-          <div><b>How our team does a kind of task:</b> steps, checks, templates. Reusable across projects.</div>
+          <div><b>Automates a team protocol or workflow:</b> steps, checks, templates. Reusable across projects.</div>
           <div class="kc-when">Read only when the task needs it</div>
         </div>
       </div>
@@ -308,7 +308,7 @@ format:
   <div class="kc-take fragment" data-fragment-index="4">
     Think of how a human would work: the <b>model</b> is our brain, the <b>agent</b> is us sitting at our computer,<br>
     the <b>memory file</b> is the project briefing or meeting notes, and a <b>skill</b> is the team's how-to manual, dime wiki,
-    reproducibility resources.
+    reproducibility resources.<br>
   </div>
 </div>
 ```
@@ -359,10 +359,10 @@ format:
   <div class="step"><span class="task">A one-off task</span><div class="need" style="border-color:var(--grey)"><span class="tag t-prompt">Prompt</span> A good prompt, in plan mode</div></div>
   <div class="step fragment"><span class="task">A project you'll come back to</span><div class="need" style="border-color:var(--orange)"><span class="tag t-mem">+ Memory file</span> What's true about the project</div></div>
   <div class="step fragment"><span class="task">A procedure you repeat across projects</span><div class="need" style="border-color:var(--purple)"><span class="tag t-skill">+ Skill</span> How your team does it</div></div>
-  <div class="step fragment"><span class="task">Something you rerun on new data</span><div class="need" style="border-color:var(--green)"><span class="tag t-script">+ Script</span> The agent writes it once, you run it</div></div>
+  <div class="step fragment"><span class="task">Something you rerun on new data</span><div class="need" style="border-color:var(--green)"><span class="tag t-script">+ Script</span> The agent writes it once, you run it (cost only to create the script)</div></div> 
   <div class="step fragment"><span class="task">Needs model judgment every time</span><div class="need" style="border-color:var(--navy)"><span class="tag t-agent">+ Scheduled agent</span> Or an API call. Rare.</div></div>
 </div>
-<div class="takeaway fragment">Most tasks need a <b>memory file</b>, a <b>skill</b> or a <b>script</b>, not a new agent.</div>
+<div class="takeaway fragment">Most tasks need a <b>memory file</b>, a <b>skill</b> or a <b>script</b>, not a new agent.<br>
 <div class="deck-link">Go deeper →
 <a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-agents-for-you/#/when-should-prompts-become-memory-files-or-skills">When should prompts become memory files or skills?</a>
 </div>
@@ -378,21 +378,19 @@ format:
     <h3>"An agent that writes high-frequency checks"</h3>
     <div class="ex-step"><span class="tag t-mem">Memory file</span><span>For the survey project: folders, where the raw data and questionnaire live, ID variables, naming rules.</span></div>
     <div class="ex-step"><span class="tag t-prompt">Prompt</span><span>In plan mode: "Write <code>hfc.do</code> with these checks: duplicates on <code>hhid</code>, income outliers, survey duration, enumerator productivity. Output to <code>Outputs/hfc/</code>."</span></div>
-    <div class="ex-step"><span class="tag t-agent">Agent</span><span>Works from the questionnaire and a <b>data inventory</b>, not the data. You review the plan, then the code.</span></div>
+    <div class="ex-step"><span class="tag t-agent">Agent</span><span>Works from the questionnaire and a <b>data inventory</b> or the data depending on the tool and data classifiation see slide 12.. You review the plan, then the code.</span></div>
     <div class="ex-step"><span class="tag t-script">Script</span><span><b>You run it</b> every day on new data.</span></div>
-    <div class="ex-result"><b>You end up with:</b> a memory file + a script. Zero tokens per day. Checks on every survey? You can then turn the prompt into a <span class="tag t-skill">Skill</span></div>
+    <div class="ex-result"><b>You end up with:</b> a memory file + a script. The <b>script</b> runs the checks every day, with no AI and zero tokens. Checks on every survey? Turn the prompt into a <span class="tag t-skill">Skill</span>: it helps the agent <b>write</b> the next survey's script, it doesn't run the checks.</div>
   </div>
   <div class="card c-agent">
-    <h3>"The full pipeline": merge, clean, construct, tables, paper</h3>
-    <div class="ex-step"><span class="tag t-mem">Memory file</span><span>Written once (by the agent + you) for the project and you can re-use (takes 10 minutes). Every step below reads it.</span></div>
-    <div class="ex-step"><span class="tag t-prompt">Prompt</span><span><b>One step, one session:</b> merge → clean → construct → tables. A new session for each.</span></div>
-    <div class="ex-step"><span class="tag t-agent">Agent</span><span>Proposes a plan, and <b>you check the research decisions</b> (sample, recodes, specifications) before it writes code.</span></div>
-    <div class="ex-step"><span class="tag t-script">Script</span><span>Each step leaves a script, called from the main do-file, that you can rerun end to end.</span></div>
-    <div class="ex-result"><b>You end up with:</b> a reproducible pipeline you understand. Repeated procedures you will use in other project (table formatting, the reproducibility package) become <span class="tag t-skill">Skills</span></div>
+    <h3>"Build the reproducibility package for my working paper"</h3>
+    <div class="ex-step"><span class="tag" style="background:var(--bad)">Check first</span><span><b>Has someone already automated this?</b> Here, yes: a skill exists. Look before you build.</span></div>
+    <div class="ex-step"><span class="tag t-skill">Skill</span><span>Install the <b>WB reproducibility skill</b>. It already knows the standard: folders, main do-file, README, data availability statement.</span></div>
+    <div class="ex-step"><span class="tag t-prompt">Prompt</span><span>Just: "Prepare a reproducibility package for this project." <b>No memory file needed</b>: the skill brings the standard, its audit learns your project.</span></div>
+    <div class="ex-step"><span class="tag t-agent">Agent</span><span>Asks how your data is classified first (confidential → it works from a data inventory, never the data). Then audit → outline → build, <b>stopping for your approval</b> after each.</span></div>
+    <div class="ex-step"><span class="tag t-script">Script</span><span>The main do-file it builds. <b>You run it</b> end to end and compare the outputs to the paper.</span></div>
+    <div class="ex-result"><b>You end up with:</b> a package that runs with one command. Someone already turned this procedure into a <span class="tag t-skill">Skill</span>: you just use it. 
   </div>
-</div>
-<div class="deck-link">We'll go deeper on your own tasks in the groups today →
-<a href="https://github.com/dime-worldbank/coding-agents-hub">Example memory files and skills (coding-agents-hub)</a>
 </div>
 </div>
 ```
@@ -415,6 +413,7 @@ format:
 </div>
 <ul style="margin-top:12px">
   <li>The type applies to <b>every file</b>: code, documents, outputs and logs, not only datasets</li>
+  <li><b>Check your code for PII.</b> Names, phone numbers, GPS or IDs hard-coded in recodes, comments or logs make the code <b>Confidential data</b> too</li>
   <li><b>A personal account with training switched off is still not an approved tool.</b> Check which account you're on: <code>/status</code> in Claude Code</li>
   <li><b>An approved tool doesn't answer whether your data agreement allows this use</b></li>
 </ul>
@@ -429,6 +428,7 @@ format:
 
 ```{=html}
 <div class="ds">
+<p style="margin:0 0 10px;font-size:22px">👉 <b>Click</b> the answer that fits your task.</p>
 <div class="tool-game" id="toolGame">
   <div class="tg-path" id="tgPath"></div>
 
@@ -461,7 +461,7 @@ format:
 
   <div class="tg-node" data-node="rCode">
     <div class="tg-result blue"><strong>Any tool on code only</strong>
-    GitHub Copilot first. Keep the data out of the agent's folder: multi-root workspace, data inventory or a code-only copy (next slide).</div>
+    GitHub Copilot first, <b>if the code has no PII</b> (names, IDs, GPS in recodes or comments). Otherwise the code is Confidential data. Keep the data out of the agent's folder: <a href="#/keep-the-data-away-1-data-outside-the-project">data inventory</a> (data outside the project) or a <a href="#/keep-the-data-away-2-data-inside-the-project">code-only copy</a> (data inside it).</div>
   </div>
   <div class="tg-node" data-node="rCopilot">
     <div class="tg-result blue"><strong>GitHub Copilot first</strong>
@@ -478,7 +478,7 @@ format:
 
   <button class="tg-reset" id="tgReset">↺ Start again</button>
 </div>
-<div class="warn"><b>Running out of credits is never a reason to move confidential data to a personal license or to GitHub Copilot.</b> Talk to your manager, agree on a new limit, and submit the <a href="https://worldbankgroup.service-now.com/wbg/en/productivity-software-license-request?id=wbg_sc_catalog&sys_id=ebfd4d6693065210a2f6fd647aba10d7">eServices request</a>.</div>
+<div class="warn"><b>Running out of credits is never a reason to move confidential data to a personal license or to GitHub Copilot.</b> Talk to your manager, book a meeting with Analytics to review your workflow and find efficiencies, then submit the <a href="https://worldbankgroup.service-now.com/wbg/en/productivity-software-license-request?id=wbg_sc_catalog&sys_id=ebfd4d6693065210a2f6fd647aba10d7">eServices request</a>.</div>
 <div class="deck-link">Go deeper →
 <a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-claude-enterprise/#/pick-the-tool-by-task-and-data">Pick the tool by task and data</a>
 </div>
@@ -546,7 +546,7 @@ format:
 .kd-steps-row .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
 </style>
 <div class="ds">
-<div class="kd-sub"><b>Multi-root workspace:</b> code on GitHub, data on OneDrive. The DIME setup already does this.</div>
+<div class="kd-sub"><b>Data outside the repo:</b> code on GitHub, data on OneDrive. The DIME setup already does this.</div>
 <div class="kd1">
   <div>
     <div class="kd-folders">
@@ -560,7 +560,7 @@ format:
       </div>
       <div class="kd-bridge"><span class="ar">⇢</span>main<br>points<br>here</div>
       <div class="kd-folder locked">
-        <div class="kd-ftitle">🔒 OneDrive · agent can't see</div>
+        <div class="kd-ftitle">🔒 OneDrive · outside its folder</div>
 <div class="kd-tree">data/
 ├─ raw/
 │  └─ survey.dta
@@ -569,19 +569,64 @@ format:
       </div>
     </div>
     <div class="kd-links" style="margin-top:12px">
-      <a href="https://github.com/dime-worldbank/coding-agents-hub/blob/main/guides/multi-root-VSCode-workspace-setup.md">Multi-root setup guide</a>
       <a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/data_inventory.do">data_inventory.do</a>
       <a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/data_inventory.R">.R</a>
       <a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/data_inventory.py">.py</a>
+      <a href="https://code.claude.com/docs/en/permissions">Deny rule (Claude Code)</a>
     </div>
   </div>
   <div class="kd-steps">
-    <div><span class="n">1</span><span>Open <b>only the GitHub repo</b> in VS Code. That is all the agent can see.</span></div>
-    <div><span class="n">2</span><span>Run <b>data_inventory</b> (.do, .R or .py): data folder = OneDrive, output folder = your repo. It saves <code>data_inventory.csv</code>: every dataset and its variable names, no values.</span></div>
+    <div><span class="n">1</span><span>Open <b>only the GitHub repo</b> in VS Code. That is where the agent works. It can still read other folders if a task leads it there, so to block the data folder for sure, add a <b>deny rule</b>.</span></div>
+    <div><span class="n">2</span><span>Run <b>data_inventory</b> (.do, .R or .py): data folder = OneDrive, output folder = your repo. It saves <code>data_inventory.csv</code>: every dataset and its variable names, no values. It's a plain script, <b>no AI involved</b>, so running it on the OneDrive data is safe.</span></div>
     <div><span class="n">3</span><span>The agent writes code against that <b>structure</b>. Your main script (<code>main.do</code>, <code>main.R</code> or <code>main.py</code>) holds the data path, so the code runs on the real data when <b>you</b> run it.</span></div>
   </div>
 </div>
 <div class="kd-rule">The agent needs the <b>structure</b> of your data, not the data. It sees everything in its folder, and <b>anything your code prints</b>.</div>
+</div>
+```
+
+## What the agent sees instead: a data inventory
+
+```{=html}
+<style>
+.inv{display:grid;grid-template-columns:330px 60px 1fr;align-items:center;font-family:Lato,sans-serif;text-align:left}
+.inv-sheet{border:1px solid #C8CDD2;border-radius:6px;overflow:hidden;font-family:Inconsolata,monospace;font-size:17px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.inv-bar{background:#217346;color:#fff;font-family:Lato,sans-serif;font-size:15px;font-weight:700;padding:5px 10px}
+.inv-sheet table{border-collapse:collapse;width:100%;margin:0!important}
+.inv-sheet th{background:#EEF1F4;color:#444;font-weight:700;border:1px solid #D5DDE5;padding:4px 7px!important;text-align:left}
+.inv-sheet td{border:1px solid #E1E6EB;padding:4px 7px!important;vertical-align:top;background:#fff}
+.inv-sheet td.v{font-size:15px;line-height:1.25}
+.inv-sheet .rn{background:#EEF1F4;color:#888;text-align:center;width:22px}
+</style>
+<div class="ds">
+<div class="kd-sub">The agent learns what exists and what it's called, and sees <b>no values</b>.</div>
+<div class="inv">
+  <div class="kd-folder locked">
+    <div class="kd-ftitle">🔒 Data folder · OneDrive</div>
+<div class="kd-tree">data/
+├─ raw/
+│  ├─ baseline_hh.csv
+│  └─ endline_hh.csv
+└─ clean/
+   └─ hh_panel.rds</div>
+  </div>
+  <div class="kd-bridge"><span class="ar">→</span>data_<br>inventory</div>
+  <div class="inv-sheet">
+    <div class="inv-bar">data_inventory.csv · in your repo</div>
+    <table>
+      <tr><th class="rn"></th><th>filename</th><th>path</th><th>n_vars</th><th>variables</th><th>sha256</th></tr>
+      <tr><td class="rn">2</td><td>baseline_hh.csv</td><td>raw/</td><td>12</td><td class="v">hhid village_id treatment hh_size head_female head_age head_educ_yrs consumption_pc food_insecure n_children_u5 livestock_tlu dist_market_km</td><td>d554c7…</td></tr>
+      <tr><td class="rn">3</td><td>endline_hh.csv</td><td>raw/</td><td>4</td><td class="v">hhid consumption_pc_el food_insecure_el child_haz_el</td><td>feeb5c…</td></tr>
+      <tr><td class="rn">4</td><td>hh_panel.rds</td><td>clean/</td><td></td><td class="v"><i style="color:#888">(.rds: hash and size only)</i></td><td>b637ed…</td></tr>
+    </table>
+  </div>
+</div>
+<div class="kd-steps-row">
+  <div><span class="n">1</span><span>Enough to write a merge: both files have <code>hhid</code>, endline variables end in <code>_el</code>.</span></div>
+  <div><span class="n">2</span><span>Enough to write a balance table: <code>treatment</code>, <code>village_id</code> and the baseline covariates.</span></div>
+  <div><span class="n">3</span><span>Not enough to leak anything: no rows, no values, no labels. <b>Review it</b> before you share it.</span></div>
+</div>
+<div class="kd-links" style="margin-top:10px"><a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/example/data_inventory.csv">Open the full example CSV</a>.</div>
 </div>
 ```
 
@@ -616,8 +661,51 @@ format:
   <div><span class="n">2</span><span>Open the <b>copy</b> in VS Code. Its <code>data_inventory.csv</code> lists every dataset left out, with its variables.</span></div>
   <div><span class="n">3</span><span>Bring the agent's code back and run it in your <b>original project</b>, where the data is.</span></div>
 </div>
-<div class="kd-links" style="margin-top:12px"><a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/code_only_copy.py">code_only_copy.py</a> &nbsp;Data git-ignored? A fresh <code>git clone</code> + <b>data_inventory</b> works too.</div>
-<div class="kd-rule">Better long term: move the data out of the project and use the multi-root setup.</div>
+<div class="kd-links" style="margin-top:12px"><a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/code_only_copy.py">code_only_copy.py</a> &nbsp;No Python? <a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-0/setup-python-r/#/installing-python---wb-computer">Install it (bootcamp)</a> &nbsp;Data git-ignored? A fresh <code>git clone</code> + <b>data_inventory</b> works too.</div>
+<div class="kd-rule">Better long term: move the data out of the project (option 1).</div>
+</div>
+```
+
+## Option 3: the agent needs the data itself
+
+```{=html}
+<div class="ds">
+<div class="kd-sub"><b>Code + data workspace</b>, a last resort: some tasks need the <b>values</b>, not just the structure.</div>
+<div class="kd1">
+  <div>
+    <div class="kd-folders">
+      <div class="kd-folder agent">
+        <div class="kd-ftitle">✓ GitHub repo</div>
+<div class="kd-tree">project/
+├─ main.do
+└─ code/
+   └─ clean.do</div>
+      </div>
+      <div class="kd-bridge"><span class="ar">+</span>one<br>workspace</div>
+      <div class="kd-folder agent" style="border-color:var(--orange)">
+        <div class="kd-ftitle" style="color:var(--orange)">⚠ Data · agent sees it</div>
+<div class="kd-tree">data/
+├─ raw/
+│  └─ survey.dta
+└─ clean/
+   └─ hh.dta</div>
+      </div>
+    </div>
+    <div class="sec-title" style="margin-top:14px">When it's worth it</div>
+    <ul style="margin:4px 0 0;font-size:20px">
+      <li>Exploring messy raw data: odd codes, free text, inconsistent formats</li>
+      <li>Debugging an error that only shows up with the real values</li>
+    </ul>
+  </div>
+  <div class="kd-steps">
+    <div><span class="n">1</span><span><b>Check the tool</b> is cleared for your data (play the game). Confidential data: <b>Claude Code Enterprise only</b>.</span></div>
+    <div><span class="n">2</span><span>In VS Code, make a <b>multi-root workspace</b>: <b>File → Add Folder to Workspace…</b>, add the data folder, save the <code>.code-workspace</code>. In Claude Code, <code>/add-dir &lt;data folder&gt;</code> does the same.</span></div>
+    <div><span class="n">3</span><span><b>Give it the least data you can:</b> one file, a sample or a de-identified copy.</span></div>
+    <div><span class="n">4</span><span>Values can end up in the chat, logs and outputs: <b>don't commit them</b>, and remove the folder when you're done.</span></div>
+  </div>
+</div>
+<div class="kd-links" style="margin-top:10px"><a href="https://github.com/dime-worldbank/coding-agents-hub/blob/main/guides/multi-root-VSCode-workspace-setup.md">Multi-root workspace setup guide</a></div>
+<div class="kd-rule">Start with options 1 or 2. Add the data only for the task that needs it.</div>
 </div>
 ```
 
@@ -666,23 +754,47 @@ format:
 ```
 
 
+## Cost in practice: same tasks, three ways of working
+
+```{=html}
+<div class="ds">
+<div class="kd-sub">We gave an agent three tasks on a small RCT project: <b>fix a broken balance table</b>, <b>proofread an abstract</b>, <b>write a README</b>. Same tasks, three ways of working:</div>
+<div class="dt" style="grid-template-columns:1.1fr 2.4fr .7fr .6fr;font-size:20px">
+  <div class="h">Workflow</div><div class="h">How it worked</div><div class="h">Tokens</div><div class="h">Cost</div>
+  <div class="tool">A: one long chat</div><div>All three tasks in one conversation, vague prompts, Opus for everything</div><div>675k</div><div class="bad">$0.65</div>
+  <div class="tool">B: new sessions</div><div>A fresh session per task, still vague prompts and Opus</div><div>333k</div><div class="mid">$0.43</div>
+  <div class="tool" style="border-bottom:none">C: all habits</div><div style="border-bottom:none">New sessions + a memory file + specific prompts + Sonnet to debug, Haiku to proofread and write</div><div style="border-bottom:none">191k</div><div class="ok" style="border-bottom:none">$0.05</div>
+</div>
+<div class="cards cols-3" style="grid-auto-rows:auto;margin-top:14px;font-size:20px">
+  <div class="card c-agent fragment"><h3 style="font-size:23px!important">New session</h3><span>The same proofreading prompt cost 229k tokens as task 2 of a long chat, 48k in a fresh one. Every message resends the whole conversation.</span></div>
+  <div class="card c-mem fragment"><h3 style="font-size:23px!important">Memory file</h3><span>Without it, the agent read the pre-analysis plan and field notes no task needed. With it, it opened 4 small files.</span></div>
+  <div class="card c-model fragment"><h3 style="font-size:23px!important">Smaller model</h3><span>Haiku proofread and wrote the README fine. And C's README was the best: the memory file asked for the data availability statement.</span></div>
+</div>
+<div class="takeaway fragment">Tasks done as well or better, <b>12x cheaper</b>.</div>
+<div class="deck-link">Go deeper →
+<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/#/three-workflows-three-costs">Three workflows, three costs (case study you can rerun)</a>
+</div>
+</div>
+```
+
+
 # Now: plan in your group {background-color="#002A4F"}
 
 ## Session 1: Planning (11:15 – 12:00)
 
 ```{=html}
 <div class="ds">
-<p style="margin:0 0 12px">In your group, answer four questions about your task:</p>
+<p style="margin:0 0 12px">In your group: <b>where would your project benefit most from automation?</b> Map it all, even what you can't build today. Then answer four questions:</p>
 <div class="cards cols-4" style="grid-auto-rows:auto">
-  <div class="card"><span class="num">1</span><h3>What will you build?</h3><span>Pick the smallest version you can finish today.</span></div>
+  <div class="card"><span class="num">1</span><h3>What will you build today?</h3><span>Pick one piece of that map: the smallest version you can finish today.</span></div>
   <div class="card"><span class="num">2</span><h3>What does it need?</h3>
     <span><span class="tag t-prompt">Prompt</span> <span class="tag t-mem">Memory file</span> <span class="tag t-skill">Skill</span> <span class="tag t-script">Script</span></span></div>
   <div class="card"><span class="num">3</span><h3>Which tool, given your data?</h3><span>Play the game: Copilot, Enterprise, or code only?</span></div>
   <div class="card"><span class="num">4</span><h3>How will you check it?</h3><span>What does "done" look like, and what would a mistake look like?</span></div>
 </div>
-<div class="takeaway fragment">Then start with the <b>memory file</b>. It's the first step of almost every workflow.</div>
-<div class="deck-link">Need a refresher →
-<a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/create-a-memory-file/">Create a memory file and install a skill</a>
+<div class="deck-link">Want more structure? →
+<a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/planning-worksheet/worksheet.md" target="_blank">Planning worksheet</a>
+<a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/planning-worksheet/example.md" target="_blank">Filled-in example</a>
 </div>
 </div>
 ```
@@ -692,11 +804,11 @@ format:
 ::: {.small-table}
 | Group | Instructor | Room |
 |---|---|---|
-| Analysis-ready datasets · Analysis | Ankriti | [room] |
-| Reproducibility | Mer | [room] |
-| Data quality · Dissemination | Roshni | [room] |
+| Analysis-ready datasets · Analysis | Ankriti | MC C2-370 |
+| Reproducibility | Mer | MC C2-370 |
+| Data quality · Dissemination | Roshni | MC C2-370 |
 | Data prep · Coordination / project management | Kris | MC 4-500 |
-| Admin data | Marina | [room] |
+| Admin data | Marina | MC C2-370 |
 | Advanced / misc | Jonas | MC 3-500 |
 :::
 
@@ -722,18 +834,37 @@ format:
 </div>
 ```
 
-## Reproducibility
+## Reproducibility {#repro}
 
-**Mer** · Room: [room]
-
-::: {.placeholder}
-**[Placeholder for the instructor]**
-
-* Tasks in this group
-* Suggested starting point (prompt, memory file, skill or script)
-:::
-
-**Resources:** [Reproducibility skill](https://github.com/worldbank/wb-reproducible-research-repository/releases/latest/download/reproducibility-skill.zip) · [AI skills in action: from messy project to reproducibility package](https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/)
+```{=html}
+<div class="ds">
+<p style="margin:0 0 12px;font-size:23px"><b>Mer</b> · Room: [room] · <b>First: has someone already automated it?</b> For this group, partly yes: the <b>reproducibility skill</b>. Useful for all three paths if you already have code.</p>
+<div class="deck-link" style="margin:0 0 12px">Everyone →
+<a href="https://github.com/worldbank/wb-reproducible-research-repository/releases/latest/download/reproducibility-skill.zip" target="_blank">Download the skill</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/#/hands-on-use-ai-to-create-a-reproducibility-package" target="_blank">Hands-on: step by step</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/" target="_blank">Skill slides</a>
+</div>
+<div class="cards cols-3" style="grid-auto-rows:auto">
+  <div class="card" style="border-top-color:var(--purple)">
+    <h3>Build the reproducibility package</h3>
+    <span><b>Already automated.</b> Install the skill and type <i>"Prepare a reproducibility package for this project."</i> It guides you and stops for your approval at each phase.</span>
+    <div class="deck-link" style="margin-top:auto"><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/#/code-only-mode-how-to-run-data_inventory" target="_blank">Confidential data</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/#/when-is-a-package-done" target="_blank">When is it done?</a></div>
+  </div>
+  <div class="card" style="border-top-color:var(--green)">
+    <h3>Check the draft against the code</h3>
+    <span><b>Plan it with the worksheet.</b> Tables vs. outputs, numbers in the text, table notes, references. The skill's audit already maps every table and figure to its script. What else needs a script, and what needs you?</span>
+    <div class="deck-link" style="margin-top:auto"><a href="https://github.com/dime-worldbank/rrr-package-agent/tree/main/.agents/skills/create-report" target="_blank">Reviewers' report skill</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/writing_and_reviewing_workingpapers/" target="_blank">Paper review skills</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-2/reproducible-exhibits/" target="_blank">Hand-made tables → code</a></div>
+  </div>
+  <div class="card" style="border-top-color:var(--orange)">
+    <h3>From codebase to working paper</h3>
+    <span><b>Plan it with the worksheet.</b> What is the paper's story, which outputs support it, what is missing? Set up for reproducibility from day one.</span>
+    <div class="deck-link" style="margin-top:auto"><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/writing_and_reviewing_workingpapers/" target="_blank">Paper writing skills</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/ai-skills-slides/" target="_blank">Slides skill</a></div>
+  </div>
+</div>
+<div class="takeaway" style="font-size:22px">Today's goal is <b>one step done and checked</b>. The agent finds problems; <b>you judge</b> them.</div>
+<div class="deck-link">For every path →
+<a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/planning-worksheet/worksheet.md" target="_blank">Planning worksheet</a><a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library" target="_blank">Skills library</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-0/setup-coding-agent/" target="_blank">Agent not set up?</a>
+</div>
+</div>
+```
 
 ## Data quality · Dissemination
 
@@ -750,18 +881,6 @@ format:
 ## Data prep · Coordination / project management
 
 **Kris** · Room: MC 4-500
-
-::: {.placeholder}
-**[Placeholder for the instructor]**
-
-* Tasks in this group
-* Suggested starting point (prompt, memory file, skill or script)
-* Resources and examples
-:::
-
-## Admin data
-
-**Marina** · Room: [room]
 
 ::: {.placeholder}
 **[Placeholder for the instructor]**
@@ -902,7 +1021,7 @@ Everything else: [AI for Research Roadmap](https://dime-worldbank.github.io/ai-r
 |---|---|
 | [coding-agents-hub](https://github.com/dime-worldbank/coding-agents-hub) | Example memory files and skills to copy and adapt |
 | [Reproducibility skill](https://github.com/worldbank/wb-reproducible-research-repository/releases/latest/download/reproducibility-skill.zip) | Build and check a WB reproducibility package |
-| [Multi-root workspace guide](https://github.com/dime-worldbank/coding-agents-hub/blob/main/guides/multi-root-VSCode-workspace-setup.md) | Keep data and code in separate folders in VS Code |
+| [Multi-root workspace guide](https://github.com/dime-worldbank/coding-agents-hub/blob/main/guides/multi-root-VSCode-workspace-setup.md) | Open code and data together in VS Code, when the agent needs the data (option 3) |
 | [data_inventory.do](https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/data_inventory.do) | Data outside the project: list every dataset and its variable names, no values (also .R and .py) |
 | [code_only_copy.py](https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/code_only_copy.py) | Data inside the project: a code-only copy, with `data_inventory.csv` included |
 | [AI@WBG approved tools](https://ai.worldbankgroup.org/) | Current list of cleared tools |
