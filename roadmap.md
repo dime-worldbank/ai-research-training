@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI for Research Roadmap"
-description: "Eight sessions on AI for research · May–Dec 2026"
+description: "Eight sessions on AI for research, plus an AI sprint · May 2026–Jan 2027"
 permalink: /roadmap/
 ---
 
@@ -21,8 +21,16 @@ A series of stand-alone sessions on using AI tools across the research lifecycle
 | 4 | Claude Enterprise at the World Bank | Oct 22 | **Available** &middot; [Slides →]({{ '/sessions/ai-claude-enterprise/' | relative_url }}) |
 | 5 | Using AI Agents Cost Effectively: Best Practices and Case Studies | Nov 5 | **Available** &middot; [Slides →]({{ '/sessions/ai-cost-efficiency/' | relative_url }}) |
 | 6 | [AI Skills for Code Review]({{ '/sessions/ai-skills-review-code/' | relative_url }}) | Nov 9 | **Available** &middot; [Slides →]({{ '/sessions/ai-skills-review-code/slides/' | relative_url }}) |
-| 7 | AI Skills for Reproducible Research | Dec 2 | Upcoming |
+| 7 | [AI Skills for Reproducible Research]({{ '/sessions/ai-skills-reproducibility/' | relative_url }}) | Dec 2 | **Available** &middot; [Slides →]({{ '/sessions/ai-skills-reproducibility/slides/' | relative_url }}) |
 | 8 | [Making Your Workflows AI-Enabled]({{ '/sessions/ai-enabled-workflows/' | relative_url }}) | Dec 3 | **Available** &middot; [Slides →]({{ '/sessions/ai-enabled-workflows/slides/' | relative_url }}) |
+
+## AI Sprint
+
+A hands-on day to apply the series to your own task, outside the eight core sessions.
+
+| Session | Date | Status |
+|---------|------|--------|
+| [AI Project Sprints]({{ '/sessions/ai-project-sprints/' | relative_url }}) | Dec 8 (makeup Jan 14) | **Available** &middot; [Slides →]({{ '/sessions/ai-project-sprints/slides/' | relative_url }}) |
 
 ## Onboarding series (delivered)
 

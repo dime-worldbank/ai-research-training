@@ -1,0 +1,993 @@
+---
+title: "Best Practices for AI Agents in Research"
+subtitle: "Key concepts, data privacy and cost effective use"
+author: "Mer Reyes Retana"
+institute: "Impact Analytics, DECDI, The World Bank"
+date: 12-8-2026
+format:
+  decdi-revealjs:
+    output-file: index.html
+    footer: "AI Project Sprints · DECDI"
+    self-contained: true
+    slide-number: true
+    toc: false
+    logo: "_extensions/decdi/logos/COLOR_WB_DEC.png"
+    width: 1245
+    height: 700
+---
+
+## Where this fits in today
+
+```{=html}
+<style>
+/* ===== Design system: one color per concept, used on every slide =====
+   model = blue · agent = navy · memory file = orange · skill = purple · script/tools = green */
+.reveal{--navy:#002A4F;--blue:#2599CD;--green:#3F9C5A;--orange:#E8833A;--purple:#7A4FA8;--grey:#5B6B7A;--bg:#F5F8FA;--line:#D5DDE5;--ok:#1E7B4A;--mid:#B9651B;--bad:#C0392B}
+.ds{font-family:Lato,sans-serif;color:#1A1A1A;text-align:left;font-size:25px;line-height:1.35}
+.ds b,.ds strong{color:var(--navy)}
+.tag{display:inline-block;font-family:Lato,sans-serif;font-size:15px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:3px 9px;border-radius:3px;line-height:1.3;vertical-align:middle;background:var(--grey)}
+.t-model{background:var(--blue)}.t-agent{background:var(--navy)}.t-mem{background:var(--orange)}.t-skill{background:var(--purple)}.t-script{background:var(--green)}.t-prompt{background:var(--grey)}
+.cards{display:grid;gap:14px;grid-auto-rows:1fr}
+.cols-2{grid-template-columns:repeat(2,1fr)}.cols-3{grid-template-columns:repeat(3,1fr)}.cols-4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--bg);border-radius:10px;padding:16px 18px;border-top:6px solid var(--navy);display:flex;flex-direction:column;gap:6px}
+.card h3{font-family:Lato,sans-serif;margin:0!important;font-size:27px!important;font-weight:800;color:var(--navy);line-height:1.2;text-transform:none}
+.card .sub{font-size:20px;color:var(--grey)}
+.card>.tag,.tier>.tag{align-self:flex-start}
+.card .foot{margin-top:auto;font-size:19px}
+.c-model{border-color:var(--blue)}.c-agent{border-color:var(--navy)}.c-mem{border-color:var(--orange)}.c-skill{border-color:var(--purple)}.c-script{border-color:var(--green)}.c-prompt{border-color:var(--grey)}
+.c-ok{border-color:var(--ok)}.c-mid{border-color:var(--mid)}.c-bad{border-color:var(--bad)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;font-size:21px;flex:0 0 34px}
+.takeaway{margin-top:16px;background:var(--navy);color:#fff;border-radius:10px;padding:12px 18px;font-size:26px;font-weight:700;text-align:center}
+.takeaway b{color:#9FD3EE}
+.note{font-size:19px;color:var(--grey);margin-top:10px}
+.ds ul{margin:4px 0 0 20px;padding:0}.ds li{margin:2px 0}
+.ds code{font-family:Inconsolata,monospace;color:#1A1A1A;background:#E8EDF2;padding:0 4px;border-radius:3px;font-size:.95em}
+.deck-link{font-size:18px;margin-top:12px;color:var(--grey)}
+.deck-link a{display:inline-block;background:#E6F3FA;border-radius:14px;padding:2px 10px;margin:2px 2px 0 0;text-decoration:none}
+.ok{color:var(--ok);font-weight:700}.mid{color:var(--mid);font-weight:700}.bad{color:var(--bad);font-weight:700}
+/* agenda */
+.agenda{display:flex;flex-direction:column;gap:8px;margin:6px 0 16px}
+.ag{display:grid;grid-template-columns:170px 1fr;align-items:center;background:var(--bg);border-radius:8px;padding:13px 18px;font-size:25px}
+.ag .time{font-weight:700;color:var(--grey);font-size:21px}
+.ag.here{background:var(--navy);color:#fff}.ag.here .time{color:#9FD3EE}.ag.here b{color:#fff}
+.ag.here .you{float:right;background:#E8833A;color:#fff;font-size:15px;font-weight:900;letter-spacing:.1em;padding:3px 9px;border-radius:3px}
+/* survey */
+.big-num{font-size:66px;font-weight:900;color:var(--navy);line-height:1;font-family:Lato,sans-serif}
+.bars{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+.bar-row{display:grid;grid-template-columns:420px 1fr 190px 230px;gap:10px;align-items:center;font-size:22px}
+.bar{height:26px;background:var(--blue);border-radius:4px;color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px}
+.bar-row .later{font-size:16px;text-align:left}
+.bar-row .later a{display:inline-block;background:#F3ECF3;color:#530153;border-radius:12px;padding:2px 10px;text-decoration:none;font-weight:600}
+.bar-head{font-size:15px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:.04em}
+.bar-row .where{font-size:18px;font-weight:700;color:var(--navy);background:#E6F3FA;border-radius:12px;padding:2px 10px;text-align:center}
+.sec-title{font-size:23px;font-weight:800;color:var(--navy);margin-top:16px}
+/* context window slide */
+.ctx{display:grid;grid-template-columns:1fr 40px 260px 40px 1fr;gap:10px;align-items:center}
+.ctx img{max-height:420px;margin:0!important}
+.ctx-col{display:flex;flex-direction:column;gap:9px}
+.ctx-h{font-size:16px;font-weight:900;letter-spacing:.1em;color:var(--grey);text-transform:uppercase}
+.mini{background:var(--bg);border-left:6px solid;border-radius:6px;padding:7px 11px;font-size:20px}
+.mini .tag{margin-bottom:3px}
+.arrow{font-size:37px;color:var(--blue);font-weight:900;text-align:center}
+/* ladder */
+.ladder{display:flex;flex-direction:column;gap:8px}
+.step{display:grid;grid-template-columns:420px 1fr;align-items:center;gap:14px;font-size:25px}
+.step .task{text-align:right;color:var(--grey);font-weight:700}
+.step .need{background:var(--bg);border-radius:8px;padding:9px 14px;display:flex;gap:10px;align-items:center;border-left:7px solid}
+.step:nth-child(1) .need{margin-right:320px}.step:nth-child(2) .need{margin-right:240px}.step:nth-child(3) .need{margin-right:160px}.step:nth-child(4) .need{margin-right:80px}
+/* examples */
+.ex-step{display:flex;gap:10px;align-items:flex-start;font-size:20px;line-height:1.35}
+.ex-step .tag{flex:0 0 130px;text-align:center;margin-top:2px}
+.ex-result{border-top:2px solid var(--line);padding-top:8px;font-size:20px}
+/* data table */
+.dt{display:grid;grid-template-columns:120px 1fr 1.25fr;font-size:22px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.dt>div{padding:9px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.dt .h{background:var(--navy);color:#fff;font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px}
+.dt .grp{font-weight:900;color:var(--navy);background:var(--bg)}
+.dt .tool{font-weight:700}
+/* tool game */
+.tool-game{max-width:960px;margin:20px auto 0;text-align:center;font-family:Lato,sans-serif}
+.tg-node{display:none}
+.tg-node.on{display:block;animation:tgIn .25s ease}
+@keyframes tgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tg-q{font-size:40px;font-weight:800;color:var(--navy);margin:10px 0 6px}
+.tg-hint{font-size:22px;color:var(--grey);margin-bottom:22px}
+.tg-btns{display:flex;gap:18px;justify-content:center}
+.tg-btn{font:inherit;font-size:26px;font-weight:700;padding:14px 30px;border-radius:8px;border:3px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.tg-btn:hover{background:var(--navy);color:#fff}
+.tg-result{border-radius:10px;padding:18px 24px;font-size:26px;text-align:left;margin-top:6px}
+.tg-result strong{display:block;font-size:35px;margin-bottom:6px}
+.tg-result.blue{background:#E6F3FA;border-left:10px solid var(--blue)}
+.tg-result.orange{background:#FDF0E6;border-left:10px solid var(--orange)}
+.tg-result.red{background:#FBEAEA;border-left:10px solid var(--bad)}
+.tg-path{font-size:19px;color:var(--grey);min-height:28px;margin-bottom:4px}
+.tg-path span{background:#EEF2F5;border-radius:12px;padding:3px 12px;margin:0 4px}
+.tg-reset{font:inherit;font-size:19px;margin-top:18px;background:none;border:none;color:var(--blue);cursor:pointer;text-decoration:underline}
+.warn{background:#FBEAEA;border-left:8px solid var(--bad);border-radius:8px;padding:10px 16px;font-size:21px;margin-top:22px}
+/* model tiers */
+.tiers{display:grid;grid-template-columns:1fr 1.15fr 1.3fr;gap:14px;align-items:end}
+.tier{border-radius:10px;background:var(--bg);border-top:8px solid var(--blue);padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:21px}
+.tier:nth-child(1){min-height:250px}.tier:nth-child(2){min-height:300px;border-top-color:var(--navy);background:#EEF3F8}.tier:nth-child(3){min-height:350px}
+.tier h3{margin:0!important;font-size:33px!important;color:var(--navy)}
+.tier .models{font-weight:800;color:var(--blue)}
+.tier .ex{font-size:19px;color:#333;border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+/* checklists and prompt */
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{background:var(--bg);border-radius:8px;padding:11px 14px;font-size:22px;display:flex;gap:10px;align-items:flex-start}
+.chk .box{flex:0 0 22px;height:22px;border:3px solid var(--navy);border-radius:4px;margin-top:2px}
+.prompt-box{background:var(--bg);border-left:8px solid #530153;padding:14px 18px;font-size:21px;line-height:1.45;border-radius:6px;font-family:Lato,sans-serif;text-align:left}
+.small-text{font-size:.75em}
+.small-table table{font-size:.72em}
+.small-table td,.small-table th{padding:.3em .5em !important}
+/* ===== Concept slides ===== */
+.kg{font-family:Lato,sans-serif;color:#1A1A1A;text-align:left;font-size:22px;line-height:1.3;display:grid;grid-template-columns:200px 1fr 330px;gap:0;border-radius:10px;overflow:hidden;border:1px solid #D5DDE5}
+.kg>div{padding:22px 18px;border-bottom:1px solid #D5DDE5;display:flex;align-items:center}
+.kg-term{flex-direction:column;align-items:flex-start!important;justify-content:center}
+.kg>.kg-h{background:#002A4F;color:#fff;font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px}
+.kg>div:nth-last-child(-n+3){border-bottom:none}
+.kg-term{font-weight:900;font-size:25px;border-left:8px solid}
+.kg-term small{font-weight:400;font-size:15px;color:#5B6B7A;font-style:italic}
+.kg-ex{background:#F5F8FA;font-size:19px}
+.kg-ex code{font-family:Inconsolata,monospace;font-size:19px;color:#1A1A1A;background:none}
+.kg b{color:#002A4F}
+.kg-model{border-color:#2599CD;color:#2599CD}
+.kg-agent{border-color:#002A4F;color:#002A4F}
+.kg-mem{border-color:#E8833A;color:#E8833A}
+.kg-skill{border-color:#7A4FA8;color:#7A4FA8}
+.kc{margin-top:18px;--navy:#002A4F;--blue:#2599CD;--green:#3F9C5A;--orange:#E8833A;font-family:Lato,sans-serif;color:#1A1A1A;text-align:left;font-size:22px;line-height:1.3}
+.kc b{color:var(--navy)}
+.kc-tag{display:inline-block;align-self:flex-start;font-size:16px;font-weight:900;letter-spacing:.12em;color:#fff;padding:2px 10px;border-radius:3px;margin-bottom:5px}
+.kc-lead{font-size:26px;margin:0 0 13px}
+.kc-folder{border:2px dashed #9AA8B5;border-radius:16px;padding:39px 18px 18px;position:relative;background:#FBFCFD}
+.kc-folder-label{white-space:nowrap;position:absolute;top:-17px;left:21px;background:#fff;padding:0 10px;font-weight:700;color:#5B6B7A;font-size:21px}
+.kc-row{display:flex;gap:18px;align-items:stretch}
+/* Agent = model + tools, working in a loop */
+.kc-agent{flex:1.75;display:flex;flex-direction:column;border:3px solid var(--navy);border-radius:13px;padding:13px 16px;background:#EEF3F8;transition:all .3s}
+.kc-agent .kc-tag{background:var(--navy)}
+.kc-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kc-head-ex{font-size:20px;color:#333}
+.kc-inner{flex:1;display:flex;gap:13px;align-items:stretch;margin:8px 0 10px}
+.kc-box{flex:1;display:flex;flex-direction:column;justify-content:center;background:#fff;border-radius:10px;padding:10px 13px;border-left:8px solid}
+.kc-model{border-color:var(--blue)}.kc-model .kc-tag{background:var(--blue)}
+.kc-tools{border-color:var(--green)}.kc-tools .kc-tag{background:var(--green)}
+.kc-plus{align-self:center;font-size:39px;font-weight:900;color:var(--navy)}
+.kc-big{font-size:25px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.kc-small{font-size:18px;color:#555;margin-top:5px}
+.kc-tools ul{margin:2px 0 0 23px;padding:0}.kc-tools li{margin:0}
+.kc-loop{text-align:center;font-size:21px;font-weight:700;color:var(--navy);background:#fff;border-radius:26px;padding:5px 13px}
+/* Files the agent reads */
+.kc-files{flex:1;display:flex;flex-direction:column;gap:16px}
+.kc-file{flex:1;position:relative;background:#fff;border:2px solid;border-radius:10px;padding:10px 13px 10px 16px}
+.kc-file .kc-fname{display:block;margin-bottom:2px;font-family:Inconsolata,monospace;font-size:21px;font-weight:700}
+.kc-file::before{content:"◀";position:absolute;left:-22px;top:42%;font-size:20px}
+.kc-mem{border-color:var(--orange)}.kc-mem .kc-tag{background:var(--orange)}.kc-mem::before{color:var(--orange)}
+.kc-skill{border-color:#7A4FA8}.kc-skill .kc-tag{background:#7A4FA8}.kc-skill::before{color:#7A4FA8}
+.kc-when{font-size:18px;font-weight:700;margin-top:5px}
+.kc-mem .kc-when{color:var(--orange)}.kc-skill .kc-when{color:#7A4FA8}
+.kc-ra{font-size:18px;font-style:italic;color:#5B6B7A;margin-top:3px}
+.kc-take{margin-top:16px;font-size:23px;text-align:center}
+/* Build-up: the agent frame appears around the model (works with fragments on or off) */
+.kc-agent.fragment.custom:not(.visible){border-color:transparent;background:transparent}
+.kc-agent.fragment.custom:not(.visible) .kc-hide{opacity:0}
+.kc-hide{transition:opacity .3s}
+.kx{font-family:Lato,sans-serif;color:#1A1A1A;text-align:left;font-size:21px;line-height:1.3;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.kx b{color:#002A4F}
+.kx-col{border-radius:12px;padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.kx-chat{background:#F5F8FA;border:2px solid #C9D3DC}
+.kx-agent{background:#EEF3F8;border:3px solid #002A4F}
+.kx-title{font-size:25px;font-weight:900;color:#002A4F}
+.kx-title small{display:block;font-size:15px;font-weight:400;color:#5B6B7A}
+.kx-step{display:flex;align-items:center;gap:10px;background:#fff;border-radius:8px;padding:11px 12px}
+.kx-who{flex:0 0 92px;font-size:13px;font-weight:900;letter-spacing:.08em;color:#fff;text-align:center;border-radius:4px;padding:3px 0}
+.kx-you{background:#5B6B7A}.kx-mod{background:#2599CD}.kx-ag{background:#002A4F}
+.kx-arrow{text-align:center;color:#9AA8B5;font-size:17px;line-height:.6}
+.kx-loop{border:2px dashed #2599CD;border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;gap:6px;position:relative}
+.kx-loop-label{font-size:14px;font-weight:700;color:#2599CD;text-align:right}
+.kx-bottom{margin-top:auto;font-size:20px;font-weight:700;padding:8px 12px;border-radius:8px;text-align:center}
+.kx-chat .kx-bottom{background:#E3E8ED;color:#3A4A5A}
+.kx-agent .kx-bottom{background:#002A4F;color:#fff}
+.kx-note{grid-column:1/3;font-size:19px;color:#5B6B7A;text-align:center;margin-top:-6px}
+</style>
+
+<div class="ds">
+<div class="agenda">
+  <div class="ag here"><span class="time">10:45 – 11:15</span><span><b>Best practices for AI agents in research</b> <span class="you">YOU ARE HERE</span></span></div>
+  <div class="ag"><span class="time">11:15 – 12:00</span><span>Hands-on 1: <b>Planning</b> in your group</span></div>
+  <div class="ag"><span class="time">12:45 – 14:00</span><span>Hands-on 2: <b>Building</b></span></div>
+  <div class="ag"><span class="time">14:00 – 14:20</span><span>Cost &amp; efficiency audit</span></div>
+  <div class="ag"><span class="time">14:20 – 15:15</span><span>Reflections · DECDI standards · Next steps</span></div>
+</div>
+<ul>
+  <li>A <b>reminder/introduction to a few key concepts</b>, based on what you told us in the intake form</li>
+  <li>Every slide links to a past session in the <a href="https://dime-worldbank.github.io/ai-research-training/">AI for Research series</a>, where you can go deeper</li>
+</ul>
+</div>
+```
+
+## What you told us
+
+```{=html}
+<div class="ds">
+<div class="cards cols-3" style="grid-auto-rows:auto">
+  <div class="card c-agent"><span class="big-num">64</span><h3>responses</h3>
+    <span class="sub">24 use chat assistants occasionally · 18 use AI in their coding workflow · 21 already use coding agents</span></div>
+  <div class="card c-mem"><span class="big-num">36</span><h3>have never written a memory file</h3>
+    <span class="sub">more than half · 10 don't know what one is</span></div>
+  <div class="card c-model"><span class="big-num">19</span><h3>said "an agent that…"</h3>
+    <span class="sub">when they described the task they want to automate</span></div>
+</div>
+<div class="sec-title">What's stopping you from using AI more?</div>
+<div class="bars">
+  <div class="bar-row bar-head"><span></span><span></span><span>Today</span><span>Links for later</span></div>
+  <div class="bar-row"><span>Not enough time to learn and set up</span><div class="bar" style="width:100%">23</div><span class="where">→ The rest of today</span><span class="later"><a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-skills-and-memory-files/">Memory files and skills</a></span></div>
+  <div class="bar-row"><span>I run out of tokens</span><div class="bar" style="width:96%">22</div><span class="where">→ Cost</span><span class="later"><a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/">Cost efficiency session</a></span></div>
+  <div class="bar-row"><span>Not sure where it helps for my tasks</span><div class="bar" style="width:78%">18</div><span class="where">→ Key concepts</span><span class="later"><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-agents-for-you/">AI agents for you</a></span></div>
+  <div class="bar-row"><span>Unsure what's allowed with confidential data</span><div class="bar" style="width:48%">11</div><span class="where">→ Data and tools</span><span class="later"><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-ethics/#/classify-every-file-before-you-share-it">AI ethics and safe use</a></span></div>
+  <div class="bar-row"><span>Tool access, licenses or installation</span><div class="bar" style="width:43%">10</div><span class="where">→ Data and tools</span><span class="later"><a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-claude-enterprise/">Claude Enterprise and WB tools</a></span></div>
+  <div class="bar-row"><span>Don't trust the output or know how to verify it</span><div class="bar" style="width:26%">6</div><span class="where">→ Planning: "how will you check it?"</span><span class="later"><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-ethics/#/validity-the-confident-wrong-answer">AI Ethics and safe use</a></span></div>
+</div>
+</div>
+```
+
+# Key concepts {background-color="#002A4F"}
+
+## Four words you'll hear all day
+
+```{=html}
+<div class="kg">
+  <div class="kg-h">Term</div><div class="kg-h">What it is</div><div class="kg-h">You'll see it as</div>
+
+  <div class="kg-term kg-model">Model<small>the brain</small></div>
+  <div><span>The AI that <b>reads text and writes text</b>. On its own it can't open your files or run code.</span></div>
+  <div class="kg-ex"><span>Claude Haiku · Sonnet · Opus<br>GPT · Gemini</span></div>
+
+  <div class="kg-term kg-agent">Agent<small>brain + hands</small></div>
+  <div><span>Software that gives a model <b>tools</b>: it reads and edits files in your project, runs code, checks the result and tries again.</span></div>
+  <div class="kg-ex"><span>Claude Code<br>GitHub Copilot (agent mode)</span></div>
+
+  <div class="kg-term kg-mem">Memory file<small>the project briefing</small></div>
+  <div><span><b>What's true about this project</b>: language, folders, data rules, key variables. Read at the start of <b>every</b> session.</span></div>
+  <div class="kg-ex"><span><code>CLAUDE.md</code><br><code>AGENTS.md</code></span></div>
+
+  <div class="kg-term kg-skill">Skill<small>the team's how-to</small></div>
+  <div><span><b>Automates a team protocol or workflow</b>: steps, checks, templates. Read <b>only</b> when a task needs it.</span></div>
+  <div class="kg-ex"><span><code>SKILL.md</code><br>e.g. "prepare a reproducibility package"</span></div>
+</div>
+<div class="ds"><div class="deck-link">Go deeper →
+<a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/intro-ai-agents/#/two-types-of-ai-models">Introduction to AI agents</a>
+<a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/onboarding-ai-agents/#/title-slide">Onboarding AI agents: memory files</a>
+<a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-agents-for-you/#/memory-files-vs.-skills">Memory files vs. skills</a>
+</div></div>
+```
+
+## How they fit together
+
+```{=html}
+<div class="kc">
+  <div class="kc-folder">
+    <div class="kc-folder-label">📁 Your project folder</div>
+    <div class="kc-row">
+
+      <div class="kc-agent fragment custom" data-fragment-index="1">
+        <div class="kc-head kc-hide">
+          <span class="kc-tag">AGENT</span>
+        </div>
+        <div class="kc-inner">
+          <div class="kc-box kc-model">
+            <span class="kc-tag">MODEL</span>
+            <div class="kc-big">The brain</div>
+            Reads text, writes text.<br>Claude, GPT, Gemini
+            <div class="kc-small">On its own it <b>can't</b> open your files or run code.</div>
+          </div>
+          <div class="kc-plus kc-hide">+</div>
+          <div class="kc-box kc-tools kc-hide">
+            <span class="kc-tag">TOOLS</span>
+            <div class="kc-big">The hands</div>
+            <ul><li>read &amp; edit files</li><li>run code</li><li>search</li></ul>
+          </div>
+        </div>
+        <div class="kc-loop kc-hide">↻ plan → act → check the result → fix → repeat</div>
+      </div>
+
+      <div class="kc-files">
+        <div class="kc-file kc-mem fragment" data-fragment-index="2">
+          <span class="kc-tag">MEMORY FILE</span> <span class="kc-fname">CLAUDE.md / AGENTS.md</span>
+          <div><b>What's true about this project:</b> language, folders, data rules, key variables.</div>
+          <div class="kc-when">Read every session → keep it short</div>
+        </div>
+        <div class="kc-file kc-skill fragment" data-fragment-index="3">
+          <span class="kc-tag">SKILL</span> <span class="kc-fname">SKILL.md</span>
+          <div><b>Automates a team protocol or workflow:</b> steps, checks, templates. Reusable across projects.</div>
+          <div class="kc-when">Read only when the task needs it</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="kc-take fragment" data-fragment-index="4">
+    Think of how a human would work: the <b>model</b> is our brain, the <b>agent</b> is us sitting at our computer,<br>
+    the <b>memory file</b> is the project briefing or meeting notes, and a <b>skill</b> is the team's how-to manual, dime wiki,
+    reproducibility resources.<br>
+  </div>
+</div>
+```
+
+## Chat vs. agent: same model, different reach
+
+```{=html}
+<div class="kx">
+  <div class="kx-col kx-chat">
+    <div class="kx-title">Chat<small>claude.ai, ChatGPT, mAI</small></div>
+    <div class="kx-step"><span class="kx-who kx-you">YOU</span>Copy &amp; paste your code or data into the chat</div>
+    <div class="kx-arrow">▼</div>
+    <div class="kx-step"><span class="kx-who kx-mod">MODEL</span>Writes an answer, only from what you pasted</div>
+    <div class="kx-arrow">▼</div>
+    <div class="kx-step"><span class="kx-who kx-you">YOU</span>Copy it back, run it, hit an error, paste the error…</div>
+    <div class="kx-arrow">▼</div>
+    <div class="kx-step"><span class="kx-who kx-you">YOU</span>…repeat until it works</div>
+    <div class="kx-bottom">You are the hands. It only sees what you paste.</div>
+  </div>
+
+  <div class="kx-col kx-agent">
+    <div class="kx-title">Agent<small>Claude Code, GitHub Copilot (agent mode)</small></div>
+    <div class="kx-step"><span class="kx-who kx-you">YOU</span>Describe the task in your project folder</div>
+    <div class="kx-arrow">▼</div>
+    <div class="kx-loop">
+      <div class="kx-step"><span class="kx-who kx-ag">AGENT</span>Opens the files it needs and makes a plan</div>
+      <div class="kx-step"><span class="kx-who kx-ag">AGENT</span>Edits the code, runs it, reads the error, fixes it</div>
+      <div class="kx-loop-label">↻ loops on its own</div>
+    </div>
+    <div class="kx-arrow">▼</div>
+    <div class="kx-step"><span class="kx-who kx-you">YOU</span>Review the changes and say yes, no or try again</div>
+    <div class="kx-bottom">The agent is the hands. You are the reviewer.</div>
+  </div>
+
+  <div class="kx-note">Same models in both (Haiku, Sonnet, Opus, GPT…). What changes is what the model can <b>see</b> and <b>do</b>.</div>
+</div>
+<div class="ds"><div class="deck-link">Go deeper →
+<a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/intro-ai-agents/#/agents">Agents</a>
+<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-claude-enterprise/#/three-ai-interfaces-available-with-claude-enterprise">Three Claude interfaces: web, desktop, Claude Code</a>
+</div></div>
+```
+
+## When to use what? Start simple.
+
+```{=html}
+<div class="ds">
+<div class="ladder">
+  <div class="step"><span class="task">A one-off task</span><div class="need" style="border-color:var(--grey)"><span class="tag t-prompt">Prompt</span> A good prompt, in plan mode</div></div>
+  <div class="step fragment"><span class="task">A project you'll come back to</span><div class="need" style="border-color:var(--orange)"><span class="tag t-mem">+ Memory file</span> What's true about the project</div></div>
+  <div class="step fragment"><span class="task">A procedure you repeat across projects</span><div class="need" style="border-color:var(--purple)"><span class="tag t-skill">+ Skill</span> How your team does it</div></div>
+  <div class="step fragment"><span class="task">Something you rerun on new data</span><div class="need" style="border-color:var(--green)"><span class="tag t-script">+ Script</span> The agent writes it once, you run it (cost only to create the script)</div></div> 
+  <div class="step fragment"><span class="task">Needs model judgment every time</span><div class="need" style="border-color:var(--navy)"><span class="tag t-agent">+ Scheduled agent</span> Or an API call. Rare.</div></div>
+</div>
+<div class="takeaway fragment">Most tasks need a <b>memory file</b>, a <b>skill</b> or a <b>script</b>, not a new agent.<br>
+<div class="deck-link">Go deeper →
+<a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-agents-for-you/#/when-should-prompts-become-memory-files-or-skills">When should prompts become memory files or skills?</a>
+</div>
+</div>
+```
+
+## Two examples from your answers
+
+```{=html}
+<div class="ds">
+<div class="cards cols-2" style="grid-auto-rows:auto">
+  <div class="card c-agent">
+    <h3>"An agent that writes high-frequency checks"</h3>
+    <div class="ex-step"><span class="tag t-mem">Memory file</span><span>For the survey project: folders, where the raw data and questionnaire live, ID variables, naming rules.</span></div>
+    <div class="ex-step"><span class="tag t-prompt">Prompt</span><span>In plan mode: "Write <code>hfc.do</code> with these checks: duplicates on <code>hhid</code>, income outliers, survey duration, enumerator productivity. Output to <code>Outputs/hfc/</code>."</span></div>
+    <div class="ex-step"><span class="tag t-agent">Agent</span><span>Works from the questionnaire and a <b>data inventory</b> or the data depending on the tool and data classifiation see slide 12.. You review the plan, then the code.</span></div>
+    <div class="ex-step"><span class="tag t-script">Script</span><span><b>You run it</b> every day on new data.</span></div>
+    <div class="ex-result"><b>You end up with:</b> a memory file + a script. The <b>script</b> runs the checks every day, with no AI and zero tokens. Checks on every survey? Turn the prompt into a <span class="tag t-skill">Skill</span>: it helps the agent <b>write</b> the next survey's script, it doesn't run the checks.</div>
+  </div>
+  <div class="card c-agent">
+    <h3>"Build the reproducibility package for my working paper"</h3>
+    <div class="ex-step"><span class="tag" style="background:var(--bad)">Check first</span><span><b>Has someone already automated this?</b> Here, yes: a skill exists. Look before you build.</span></div>
+    <div class="ex-step"><span class="tag t-skill">Skill</span><span>Install the <b>WB reproducibility skill</b>. It already knows the standard: folders, main do-file, README, data availability statement.</span></div>
+    <div class="ex-step"><span class="tag t-prompt">Prompt</span><span>Just: "Prepare a reproducibility package for this project." <b>No memory file needed</b>: the skill brings the standard, its audit learns your project.</span></div>
+    <div class="ex-step"><span class="tag t-agent">Agent</span><span>Asks how your data is classified first (confidential → it works from a data inventory, never the data). Then audit → outline → build, <b>stopping for your approval</b> after each.</span></div>
+    <div class="ex-step"><span class="tag t-script">Script</span><span>The main do-file it builds. <b>You run it</b> end to end and compare the outputs to the paper.</span></div>
+    <div class="ex-result"><b>You end up with:</b> a package that runs with one command. Someone already turned this procedure into a <span class="tag t-skill">Skill</span>: you just use it. 
+  </div>
+</div>
+</div>
+```
+
+# Data and tools {background-color="#002A4F"}
+
+## Which tools are cleared for which type of data?
+
+```{=html}
+<div class="ds">
+<div class="dt">
+  <div class="h"></div><div class="h">Tool</div><div class="h">Cleared for</div>
+  <div class="grp" style="grid-row:span 4">WBG</div>
+  <div class="tool">Claude Code / Claude Enterprise</div><div class="ok">WBG Confidential data</div>
+  <div class="tool">mAI · M365 Copilot</div><div class="ok">WBG Restricted Data and Personal Data, per AI@WBG guidance</div>
+  <div class="tool">Gemini (enterprise)</div><div class="ok">WBG content, including Strictly Confidential</div>
+  <div class="tool">GitHub Copilot</div><div class="mid">Official Use Only.</div>
+  <div class="grp" style="border-bottom:none">Personal</div>
+  <div class="tool" style="border-bottom:none">ChatGPT · Claude / Claude Code · Gemini</div><div class="bad" style="border-bottom:none">Public information only</div>
+</div>
+<ul style="margin-top:12px">
+  <li>The type applies to <b>every file</b>: code, documents, outputs and logs, not only datasets</li>
+  <li><b>Check your code for PII.</b> Names, phone numbers, GPS or IDs hard-coded in recodes, comments or logs make the code <b>Confidential data</b> too</li>
+  <li><b>A personal account with training switched off is still not an approved tool.</b> Check which account you're on: <code>/status</code> in Claude Code</li>
+  <li><b>An approved tool doesn't answer whether your data agreement allows this use</b></li>
+</ul>
+<div class="deck-link">Go deeper →
+<a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-ethics/#/which-tools-are-cleared-for-which-label">Which tools are cleared for which label? (training and retention terms)</a>
+<a href="https://ai.worldbankgroup.org/">AI@WBG approved tools</a>
+</div>
+</div>
+```
+
+## Which tool for my task? Play it
+
+```{=html}
+<div class="ds">
+<p style="margin:0 0 10px;font-size:22px">👉 <b>Click</b> the answer that fits your task.</p>
+<div class="tool-game" id="toolGame">
+  <div class="tg-path" id="tgPath"></div>
+
+  <div class="tg-node on" data-node="q1">
+    <div class="tg-q">Does the agent need to see the data itself?</div>
+    <div class="tg-hint">Or is the code + the data structure (variable names, a data inventory, a codebook) enough?</div>
+    <div class="tg-btns">
+      <button class="tg-btn" data-go="q2" data-say="Needs the data">Yes, it needs the data</button>
+      <button class="tg-btn" data-go="rCode" data-say="Code + structure">No, code + structure is enough</button>
+    </div>
+  </div>
+
+  <div class="tg-node" data-node="q2">
+    <div class="tg-q">Is the data public?</div>
+    <div class="tg-hint">Published reports, open data. Check the label on the file, not the tool you'd like to use.</div>
+    <div class="tg-btns">
+      <button class="tg-btn" data-go="rPublic" data-say="Public">Yes</button>
+      <button class="tg-btn" data-go="q3" data-say="Not public">No</button>
+    </div>
+  </div>
+
+  <div class="tg-node" data-node="q3">
+    <div class="tg-q">Is the data Official Use Only?</div>
+    <div class="tg-hint">Most daily work. Not Confidential or Strictly Confidential.</div>
+    <div class="tg-btns">
+      <button class="tg-btn" data-go="rCopilot" data-say="Official Use Only">Yes</button>
+      <button class="tg-btn" data-go="rClaude" data-say="Confidential / Strictly Confidential">No, it's Confidential or Strictly Confidential</button>
+    </div>
+  </div>
+
+  <div class="tg-node" data-node="rCode">
+    <div class="tg-result blue"><strong>Any tool on code only</strong>
+    GitHub Copilot first, <b>if the code has no PII</b> (names, IDs, GPS in recodes or comments). Otherwise the code is Confidential data. Keep the data out of the agent's folder: <a href="#/keep-the-data-away-1-data-outside-the-project">data inventory</a> (data outside the project) or a <a href="#/keep-the-data-away-2-data-inside-the-project">code-only copy</a> (data inside it).</div>
+  </div>
+  <div class="tg-node" data-node="rCopilot">
+    <div class="tg-result blue"><strong>GitHub Copilot first</strong>
+    Paid by ITS and cleared for Official Use Only. Use up these credits <b>before</b> moving to Claude Code Enterprise.</div>
+  </div>
+  <div class="tg-node" data-node="rClaude">
+    <div class="tg-result orange"><strong>Claude Code Enterprise</strong>
+    The only coding agent cleared for this data. Never GitHub Copilot or a personal license, even when credits run out.</div>
+  </div>
+  <div class="tg-node" data-node="rPublic">
+    <div class="tg-result blue"><strong>Any tool</strong>
+    Public data can go into any tool. Stay mindful of what else the agent can see in the folder, and anything your code prints.</div>
+  </div>
+
+  <button class="tg-reset" id="tgReset">↺ Start again</button>
+</div>
+<div class="warn"><b>Running out of credits is never a reason to move confidential data to a personal license or to GitHub Copilot.</b> Talk to your manager, book a meeting with Analytics to review your workflow and find efficiencies, then submit the <a href="https://worldbankgroup.service-now.com/wbg/en/productivity-software-license-request?id=wbg_sc_catalog&sys_id=ebfd4d6693065210a2f6fd647aba10d7">eServices request</a>.</div>
+<div class="deck-link">Go deeper →
+<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-claude-enterprise/#/pick-the-tool-by-task-and-data">Pick the tool by task and data</a>
+</div>
+</div>
+<script>
+(function () {
+  var game = document.getElementById('toolGame'), path = [];
+  function show(id) {
+    game.querySelectorAll('.tg-node').forEach(function (n) { n.classList.toggle('on', n.dataset.node === id); });
+    document.getElementById('tgPath').innerHTML = path.map(function (p) { return '<span>' + p + '</span>'; }).join('→');
+  }
+  game.querySelectorAll('.tg-btn').forEach(function (b) {
+    b.addEventListener('click', function (e) { e.stopPropagation(); path.push(b.dataset.say); show(b.dataset.go); });
+  });
+  document.getElementById('tgReset').addEventListener('click', function (e) { e.stopPropagation(); path = []; show('q1'); });
+})();
+</script>
+```
+
+## Keep the data away (1): data outside the project
+
+```{=html}
+<style>
+.kd{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;font-family:Lato,sans-serif;text-align:left}
+.kd-opt{background:var(--bg);border-radius:12px;padding:12px 16px;border-top:7px solid var(--blue);display:flex;flex-direction:column;gap:8px}
+.kd-opt.two{border-top-color:var(--grey)}
+.kd-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.kd-head h3{margin:0!important;font-size:27px!important;color:var(--navy);text-transform:none;font-weight:800}
+.kd-when{font-size:18px;color:var(--grey)}
+.kd-folders{display:grid;grid-template-columns:1fr 54px 1fr;align-items:stretch}
+.kd-folder{background:#fff;border:2px solid var(--line);border-radius:9px;padding:8px 11px;font-size:18px}
+.kd-folder.agent{border-color:var(--blue)}
+.kd-folder.locked{border:2px dashed var(--bad);background:#FDF6F6}
+.kd-ftitle{font-weight:900;font-size:16px;white-space:nowrap;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.kd-folder.agent .kd-ftitle{color:var(--blue)}
+.kd-folder.locked .kd-ftitle{color:var(--bad)}
+.kd-tree{font-family:Inconsolata,monospace;font-size:19px;line-height:1.35;white-space:pre;color:#1A1A1A}
+.kd-tree .hi{background:#FDF0E6;color:#9A4A0E;font-weight:700;border-radius:3px;padding:0 3px}
+.kd-tree .dim{color:#9AA5B1}
+.kd-bridge{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:var(--grey);text-align:center;line-height:1.15;font-weight:700}
+.kd-bridge .ar{font-size:30px;color:var(--navy)}
+.kd-steps{display:flex;flex-direction:column;gap:5px;font-size:19px;line-height:1.3}
+.kd-steps div{display:flex;gap:8px;align-items:flex-start}
+.kd-steps .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center}
+.kd-flow{display:flex;flex-direction:column;align-items:stretch;gap:2px}
+.kd-flow .down{text-align:center;font-size:24px;color:var(--navy);line-height:1}
+.kd-script{background:var(--navy);color:#fff;border-radius:8px;padding:7px 12px;font-size:18px;text-align:center}
+.kd-script code{background:transparent!important;color:#9FD3EE!important;font-weight:700}
+.kd-links{font-size:16px;margin-top:auto}
+.kd-links a{display:inline-block;background:#E6F3FA;border-radius:12px;padding:2px 9px;margin:2px 3px 0 0;text-decoration:none}
+.kd-rule{margin-top:12px;background:var(--navy);color:#fff;border-radius:10px;padding:9px 16px;font-size:22px;font-weight:700;text-align:center}
+.kd-rule b{color:#9FD3EE}
+.kd1{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:start;font-family:Lato,sans-serif;text-align:left}
+.kd-sub{font-size:22px;color:var(--grey);margin:0 0 12px;font-family:Lato,sans-serif;text-align:left}
+.kd-sub b{color:var(--navy)}
+.kd1 .kd-folders{grid-template-columns:1fr 64px 1fr}
+.kd1 .kd-tree{font-size:21px}
+.kd1 .kd-steps,.kd2 .kd-steps{font-size:21px;gap:12px}
+.kd1 .kd-steps .n,.kd2 .kd-steps .n{flex:0 0 30px;height:30px;font-size:18px}
+.kd2{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:center;font-family:Lato,sans-serif;text-align:left}
+.kd2 .kd-tree{font-size:20px}
+.kd2 .mid{display:flex;flex-direction:column;align-items:center;gap:6px}
+.kd-steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.kd-steps-row>div{display:flex;gap:10px;align-items:flex-start;font-size:20px;line-height:1.3;background:var(--bg);border-radius:8px;padding:10px 12px}
+.kd-steps-row .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
+</style>
+<div class="ds">
+<div class="kd-sub"><b>Data outside the repo:</b> code on GitHub, data on OneDrive. The DIME setup already does this.</div>
+<div class="kd1">
+  <div>
+    <div class="kd-folders">
+      <div class="kd-folder agent">
+        <div class="kd-ftitle">✓ GitHub repo · agent sees this</div>
+<div class="kd-tree">project/
+├─ main.do  <span class="dim">← data path</span>
+├─ code/
+│  └─ clean.do
+└─ <span class="hi">data_inventory.csv</span></div>
+      </div>
+      <div class="kd-bridge"><span class="ar">⇢</span>main<br>points<br>here</div>
+      <div class="kd-folder locked">
+        <div class="kd-ftitle">🔒 OneDrive · outside its folder</div>
+<div class="kd-tree">data/
+├─ raw/
+│  └─ survey.dta
+└─ clean/
+   └─ hh.dta</div>
+      </div>
+    </div>
+    <div class="kd-links" style="margin-top:12px">
+      <a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/data_inventory.do">data_inventory.do</a>
+      <a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/data_inventory.R">.R</a>
+      <a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/data_inventory.py">.py</a>
+      <a href="https://code.claude.com/docs/en/permissions">Deny rule (Claude Code)</a>
+    </div>
+  </div>
+  <div class="kd-steps">
+    <div><span class="n">1</span><span>Open <b>only the GitHub repo</b> in VS Code. That is where the agent works. It can still read other folders if a task leads it there, so to block the data folder for sure, add a <b>deny rule</b>.</span></div>
+    <div><span class="n">2</span><span>Run <b>data_inventory</b> (.do, .R or .py): data folder = OneDrive, output folder = your repo. It saves <code>data_inventory.csv</code>: every dataset and its variable names, no values. It's a plain script, <b>no AI involved</b>, so running it on the OneDrive data is safe.</span></div>
+    <div><span class="n">3</span><span>The agent writes code against that <b>structure</b>. Your main script (<code>main.do</code>, <code>main.R</code> or <code>main.py</code>) holds the data path, so the code runs on the real data when <b>you</b> run it.</span></div>
+  </div>
+</div>
+<div class="kd-rule">The agent needs the <b>structure</b> of your data, not the data. It sees everything in its folder, and <b>anything your code prints</b>.</div>
+</div>
+```
+
+## What the agent sees instead: a data inventory
+
+```{=html}
+<style>
+.inv{display:grid;grid-template-columns:330px 60px 1fr;align-items:center;font-family:Lato,sans-serif;text-align:left}
+.inv-sheet{border:1px solid #C8CDD2;border-radius:6px;overflow:hidden;font-family:Inconsolata,monospace;font-size:17px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.inv-bar{background:#217346;color:#fff;font-family:Lato,sans-serif;font-size:15px;font-weight:700;padding:5px 10px}
+.inv-sheet table{border-collapse:collapse;width:100%;margin:0!important}
+.inv-sheet th{background:#EEF1F4;color:#444;font-weight:700;border:1px solid #D5DDE5;padding:4px 7px!important;text-align:left}
+.inv-sheet td{border:1px solid #E1E6EB;padding:4px 7px!important;vertical-align:top;background:#fff}
+.inv-sheet td.v{font-size:15px;line-height:1.25}
+.inv-sheet .rn{background:#EEF1F4;color:#888;text-align:center;width:22px}
+</style>
+<div class="ds">
+<div class="kd-sub">The agent learns what exists and what it's called, and sees <b>no values</b>.</div>
+<div class="inv">
+  <div class="kd-folder locked">
+    <div class="kd-ftitle">🔒 Data folder · OneDrive</div>
+<div class="kd-tree">data/
+├─ raw/
+│  ├─ baseline_hh.csv
+│  └─ endline_hh.csv
+└─ clean/
+   └─ hh_panel.rds</div>
+  </div>
+  <div class="kd-bridge"><span class="ar">→</span>data_<br>inventory</div>
+  <div class="inv-sheet">
+    <div class="inv-bar">data_inventory.csv · in your repo</div>
+    <table>
+      <tr><th class="rn"></th><th>filename</th><th>path</th><th>n_vars</th><th>variables</th><th>sha256</th></tr>
+      <tr><td class="rn">2</td><td>baseline_hh.csv</td><td>raw/</td><td>12</td><td class="v">hhid village_id treatment hh_size head_female head_age head_educ_yrs consumption_pc food_insecure n_children_u5 livestock_tlu dist_market_km</td><td>d554c7…</td></tr>
+      <tr><td class="rn">3</td><td>endline_hh.csv</td><td>raw/</td><td>4</td><td class="v">hhid consumption_pc_el food_insecure_el child_haz_el</td><td>feeb5c…</td></tr>
+      <tr><td class="rn">4</td><td>hh_panel.rds</td><td>clean/</td><td></td><td class="v"><i style="color:#888">(.rds: hash and size only)</i></td><td>b637ed…</td></tr>
+    </table>
+  </div>
+</div>
+<div class="kd-steps-row">
+  <div><span class="n">1</span><span>Enough to write a merge: both files have <code>hhid</code>, endline variables end in <code>_el</code>.</span></div>
+  <div><span class="n">2</span><span>Enough to write a balance table: <code>treatment</code>, <code>village_id</code> and the baseline covariates.</span></div>
+  <div><span class="n">3</span><span>Not enough to leak anything: no rows, no values, no labels. <b>Review it</b> before you share it.</span></div>
+</div>
+<div class="kd-links" style="margin-top:10px"><a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/example/data_inventory.csv">Open the full example CSV</a>.</div>
+</div>
+```
+
+## Keep the data away (2): data inside the project
+
+```{=html}
+<div class="ds">
+<div class="kd-sub"><b>Code-only copy:</b> your data lives in the same folder as your code.</div>
+<div class="kd2">
+  <div class="kd-folder locked">
+    <div class="kd-ftitle">🔒 Your project · code + data</div>
+<div class="kd-tree">project/
+├─ main.do
+├─ code/
+└─ data/
+   ├─ survey.dta
+   └─ run.log</div>
+  </div>
+  <div class="kd-bridge"><span class="ar">→</span></div>
+  <div class="mid"><div class="kd-script">run<br><code>code_only_copy.py</code></div></div>
+  <div class="kd-bridge"><span class="ar">→</span></div>
+  <div class="kd-folder agent">
+    <div class="kd-ftitle">✓ Copy · agent sees this</div>
+<div class="kd-tree">project-code-only/
+├─ main.do
+├─ code/
+└─ <span class="hi">data_inventory.csv</span></div>
+  </div>
+</div>
+<div class="kd-steps-row">
+  <div><span class="n">1</span><span><code>python code_only_copy.py &lt;project&gt; &lt;new_folder&gt;</code>. No data, logs or notebook outputs.</span></div>
+  <div><span class="n">2</span><span>Open the <b>copy</b> in VS Code. Its <code>data_inventory.csv</code> lists every dataset left out, with its variables.</span></div>
+  <div><span class="n">3</span><span>Bring the agent's code back and run it in your <b>original project</b>, where the data is.</span></div>
+</div>
+<div class="kd-links" style="margin-top:12px"><a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/code_only_copy.py">code_only_copy.py</a> &nbsp;No Python? <a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-0/setup-python-r/#/installing-python---wb-computer">Install it (bootcamp)</a> &nbsp;Data git-ignored? A fresh <code>git clone</code> + <b>data_inventory</b> works too.</div>
+<div class="kd-rule">Better long term: move the data out of the project (option 1).</div>
+</div>
+```
+
+## Option 3: the agent needs the data itself
+
+```{=html}
+<div class="ds">
+<div class="kd-sub"><b>Code + data workspace</b>, a last resort: some tasks need the <b>values</b>, not just the structure.</div>
+<div class="kd1">
+  <div>
+    <div class="kd-folders">
+      <div class="kd-folder agent">
+        <div class="kd-ftitle">✓ GitHub repo</div>
+<div class="kd-tree">project/
+├─ main.do
+└─ code/
+   └─ clean.do</div>
+      </div>
+      <div class="kd-bridge"><span class="ar">+</span>one<br>workspace</div>
+      <div class="kd-folder agent" style="border-color:var(--orange)">
+        <div class="kd-ftitle" style="color:var(--orange)">⚠ Data · agent sees it</div>
+<div class="kd-tree">data/
+├─ raw/
+│  └─ survey.dta
+└─ clean/
+   └─ hh.dta</div>
+      </div>
+    </div>
+    <div class="sec-title" style="margin-top:14px">When it's worth it</div>
+    <ul style="margin:4px 0 0;font-size:20px">
+      <li>Exploring messy raw data: odd codes, free text, inconsistent formats</li>
+      <li>Debugging an error that only shows up with the real values</li>
+    </ul>
+  </div>
+  <div class="kd-steps">
+    <div><span class="n">1</span><span><b>Check the tool</b> is cleared for your data (play the game). Confidential data: <b>Claude Code Enterprise only</b>.</span></div>
+    <div><span class="n">2</span><span>In VS Code, make a <b>multi-root workspace</b>: <b>File → Add Folder to Workspace…</b>, add the data folder, save the <code>.code-workspace</code>. In Claude Code, <code>/add-dir &lt;data folder&gt;</code> does the same.</span></div>
+    <div><span class="n">3</span><span><b>Give it the least data you can:</b> one file, a sample or a de-identified copy.</span></div>
+    <div><span class="n">4</span><span>Values can end up in the chat, logs and outputs: <b>don't commit them</b>, and remove the folder when you're done.</span></div>
+  </div>
+</div>
+<div class="kd-links" style="margin-top:10px"><a href="https://github.com/dime-worldbank/coding-agents-hub/blob/main/guides/multi-root-VSCode-workspace-setup.md">Multi-root workspace setup guide</a></div>
+<div class="kd-rule">Start with options 1 or 2. Add the data only for the task that needs it.</div>
+</div>
+```
+
+# Cost {background-color="#002A4F"}
+
+## Running out of tokens? Four habits
+
+```{=html}
+<div class="ds">
+<div class="cards cols-4">
+  <div class="card c-model"><span class="tag t-model">Model</span><h3>Smallest model that's enough</h3>
+    <span>Start medium. Go down for mechanical tasks, up only when the smaller model fails.</span></div>
+  <div class="card c-mem"><span class="tag t-mem">Memory file</span><h3>Write a memory file</h3>
+    <span>The agent starts out knowing what always matters, instead of exploring your project again every time.</span></div>
+  <div class="card c-agent"><span class="tag t-agent">Session</span><h3>New session for each new task</h3>
+    <span>Every message re-sends the whole conversation so far.</span></div>
+  <div class="card c-script"><span class="tag t-script">Script</span><h3>Use scripts when you can</h3>
+    <span>Anything you rerun: the agent writes the script once, you run it. Zero tokens after that.</span></div>
+</div>
+<div class="deck-link">Go deeper →
+<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/#/title-slide">Using AI agents cost effectively</a>
+</div>
+</div>
+```
+
+## Which model? Cheat sheet
+
+```{=html}
+<div class="ds">
+<div class="tiers">
+  <div class="tier"><span class="tag t-model">Small</span><h3>Mechanical</h3><span class="models">Haiku · GPT Luna</span>
+    <span>Well-specified tasks with one right answer</span>
+    <span class="ex">Proofread an abstract, rename variables, reformat a table</span></div>
+  <div class="tier"><span class="tag t-agent">Medium · default</span><h3>Everyday work</h3><span class="models">Sonnet · GPT Terra</span>
+    <span>Most of what you do</span>
+    <span class="ex">Translate Stata to R, debug a regression script, compare two documents</span></div>
+  <div class="tier"><span class="tag t-model">Large</span><h3>Hard problems</h3><span class="models">Opus · GPT Sol</span>
+    <span>Many files, or ambiguous problems</span>
+    <span class="ex">Review a full reproducibility package, critique an identification strategy</span></div>
+</div>
+<div class="takeaway fragment"><b>Escalate, don't default.</b> If the small model gets it right, keep using it.</div>
+<div class="deck-link">Go deeper →
+<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/#/step-2-which-model-cheat-sheet">Which model? Cheat sheet</a>
+</div>
+</div>
+```
+
+
+## Cost in practice: same tasks, three ways of working
+
+```{=html}
+<div class="ds">
+<div class="kd-sub">We gave an agent three tasks on a small RCT project: <b>fix a broken balance table</b>, <b>proofread an abstract</b>, <b>write a README</b>. Same tasks, three ways of working:</div>
+<div class="dt" style="grid-template-columns:1.1fr 2.4fr .7fr .6fr;font-size:20px">
+  <div class="h">Workflow</div><div class="h">How it worked</div><div class="h">Tokens</div><div class="h">Cost</div>
+  <div class="tool">A: one long chat</div><div>All three tasks in one conversation, vague prompts, Opus for everything</div><div>675k</div><div class="bad">$0.65</div>
+  <div class="tool">B: new sessions</div><div>A fresh session per task, still vague prompts and Opus</div><div>333k</div><div class="mid">$0.43</div>
+  <div class="tool" style="border-bottom:none">C: all habits</div><div style="border-bottom:none">New sessions + a memory file + specific prompts + Sonnet to debug, Haiku to proofread and write</div><div style="border-bottom:none">191k</div><div class="ok" style="border-bottom:none">$0.05</div>
+</div>
+<div class="cards cols-3" style="grid-auto-rows:auto;margin-top:14px;font-size:20px">
+  <div class="card c-agent fragment"><h3 style="font-size:23px!important">New session</h3><span>The same proofreading prompt cost 229k tokens as task 2 of a long chat, 48k in a fresh one. Every message resends the whole conversation.</span></div>
+  <div class="card c-mem fragment"><h3 style="font-size:23px!important">Memory file</h3><span>Without it, the agent read the pre-analysis plan and field notes no task needed. With it, it opened 4 small files.</span></div>
+  <div class="card c-model fragment"><h3 style="font-size:23px!important">Smaller model</h3><span>Haiku proofread and wrote the README fine. And C's README was the best: the memory file asked for the data availability statement.</span></div>
+</div>
+<div class="takeaway fragment">Tasks done as well or better, <b>12x cheaper</b>.</div>
+<div class="deck-link">Go deeper →
+<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/#/three-workflows-three-costs">Three workflows, three costs (case study you can rerun)</a>
+</div>
+</div>
+```
+
+
+# Now: plan in your group {background-color="#002A4F"}
+
+## Session 1: Planning (11:15 – 12:00)
+
+```{=html}
+<div class="ds">
+<p style="margin:0 0 12px">In your group: <b>where would your project benefit most from automation?</b> Map it all, even what you can't build today. Then answer four questions:</p>
+<div class="cards cols-4" style="grid-auto-rows:auto">
+  <div class="card"><span class="num">1</span><h3>What will you build today?</h3><span>Pick one piece of that map: the smallest version you can finish today.</span></div>
+  <div class="card"><span class="num">2</span><h3>What does it need?</h3>
+    <span><span class="tag t-prompt">Prompt</span> <span class="tag t-mem">Memory file</span> <span class="tag t-skill">Skill</span> <span class="tag t-script">Script</span></span></div>
+  <div class="card"><span class="num">3</span><h3>Which tool, given your data?</h3><span>Play the game: Copilot, Enterprise, or code only?</span></div>
+  <div class="card"><span class="num">4</span><h3>How will you check it?</h3><span>What does "done" look like, and what would a mistake look like?</span></div>
+</div>
+<div class="deck-link">Want more structure? →
+<a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/planning-worksheet/worksheet.md" target="_blank">Planning worksheet</a>
+<a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/planning-worksheet/example.md" target="_blank">Filled-in example</a>
+</div>
+</div>
+```
+
+## Your group
+
+::: {.small-table}
+| Group | Instructor | Room |
+|---|---|---|
+| Analysis-ready datasets · Analysis | Ankriti | MC C2-370 |
+| Reproducibility | Mer | MC C2-370 |
+| Data quality · Dissemination | Roshni | MC C2-370 |
+| Data prep · Coordination / project management | Kris | MC 4-500 |
+| Admin data | Marina | MC C2-370 |
+| Advanced / misc | Jonas | MC 3-500 |
+:::
+
+# Group slides {background-color="#002A4F"}
+
+## Analysis-ready datasets · Analysis
+
+**Ankriti** · Room: MC C2-370
+
+```{=html}
+<div class="ds">
+<div class="cards cols-3" style="grid-auto-rows:auto">
+  <div class="card"><span class="num">1</span><h3>Where are you now?</h3><span>Which stage is your project at? Is it ready for an agent: code apart from data, PII apart, a main script, documents saved as files? If not, <b>reorganizing is step 0</b>.</span></div>
+  <div class="card"><span class="num">2</span><h3>Fill in the worksheet</h3><span>No AI yet. Your task, what exists, what you want at the end, decisions only you can make, and <b>roadblocks</b>. Check the skills library first.</span></div>
+  <div class="card"><span class="num">3</span><h3>Plan with the agent</h3><span>Plan mode. Paste the worksheet and your data inventory. Review the plan, answer its questions, <b>save the memory file</b>.</span></div>
+</div>
+<div class="takeaway">The agent needs your <b>structure</b> (inventory, questionnaire, PAP), not your data.</div>
+<div class="deck-link">Start here →
+<a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/planning-worksheet/worksheet.md" target="_blank">Planning worksheet</a>
+<a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/planning-worksheet/example.md" target="_blank">Filled-in example</a>
+<a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library" target="_blank">Skills library</a>
+</div>
+</div>
+```
+
+## Reproducibility {#repro}
+
+```{=html}
+<div class="ds">
+<p style="margin:0 0 12px;font-size:23px"><b>Mer</b> · Room: MC C2-370 · <b>First: has someone already automated it?</b> For this group, partly yes: the <b>reproducibility skill</b>. Useful for all three paths if you already have code.</p>
+<div class="deck-link" style="margin:0 0 12px">Everyone →
+<a href="https://github.com/worldbank/wb-reproducible-research-repository/releases/latest/download/reproducibility-skill.zip" target="_blank">Download the skill</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/#/hands-on-use-ai-to-create-a-reproducibility-package" target="_blank">Hands-on: step by step</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/" target="_blank">Skill slides</a>
+</div>
+<div class="cards cols-3" style="grid-auto-rows:auto">
+  <div class="card" style="border-top-color:var(--purple)">
+    <h3>Build the reproducibility package</h3>
+    <span><b>Already automated.</b> Install the skill and type <i>"Prepare a reproducibility package for this project."</i> It guides you and stops for your approval at each phase.</span>
+    <div class="deck-link" style="margin-top:auto"><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/#/code-only-mode-how-to-run-data_inventory" target="_blank">Confidential data</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/#/when-is-a-package-done" target="_blank">When is it done?</a></div>
+  </div>
+  <div class="card" style="border-top-color:var(--green)">
+    <h3>Check the draft against the code</h3>
+    <span><b>Plan it with the worksheet.</b> Tables vs. outputs, numbers in the text, table notes, references. The skill's audit already maps every table and figure to its script. What else needs a script, and what needs you?</span>
+    <div class="deck-link" style="margin-top:auto"><a href="https://github.com/dime-worldbank/rrr-package-agent/tree/main/.agents/skills/create-report" target="_blank">Reviewers' report skill</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/writing_and_reviewing_workingpapers/" target="_blank">Paper review skills</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-2/reproducible-exhibits/" target="_blank">Hand-made tables → code</a></div>
+  </div>
+  <div class="card" style="border-top-color:var(--orange)">
+    <h3>From codebase to working paper</h3>
+    <span><b>Plan it with the worksheet.</b> What is the paper's story, which outputs support it, what is missing? Set up for reproducibility from day one.</span>
+    <div class="deck-link" style="margin-top:auto"><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/writing_and_reviewing_workingpapers/" target="_blank">Paper writing skills</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/ai-skills-slides/" target="_blank">Slides skill</a></div>
+  </div>
+</div>
+<div class="takeaway" style="font-size:22px">Today's goal is <b>one step done and checked</b>. The agent finds problems; <b>you judge</b> them.</div>
+<div class="deck-link">For every path →
+<a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/planning-worksheet/worksheet.md" target="_blank">Planning worksheet</a><a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library" target="_blank">Skills library</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-0/setup-coding-agent/" target="_blank">Agent not set up?</a>
+</div>
+</div>
+```
+
+# Cost & efficiency audit (14:00 – 14:20) {background-color="#002A4F"}
+
+## Cheat sheet: 5 strategies to save tokens
+
+```{=html}
+<div class="ds">
+<div class="cards cols-3">
+  <div class="card c-model"><span class="tag t-model">Model</span><h3>1. The right model for each task</h3>
+    <span>Don't take a semi-truck to buy a gallon of milk. Start medium, go down for mechanical tasks.</span></div>
+  <div class="card c-mem"><span class="tag t-mem">Memory file</span><h3>2. A memory file</h3>
+    <span>A shopping list instead of buying the whole store: the agent reads what matters, not every file in the project.</span></div>
+  <div class="card c-agent"><span class="tag t-agent">Session</span><h3>3. A new session when the context isn't relevant</h3>
+    <span>Every message re-sends the whole conversation. Old tasks make new ones more expensive.</span></div>
+  <div class="card c-script"><span class="tag t-script">Script</span><h3>4. Scripts when you can</h3>
+    <span>Asking the same thing again on new data or new files? Ask for a script instead, and run that.</span></div>
+  <div class="card c-prompt"><span class="tag t-prompt">Inputs</span><h3>5. Machine-readable inputs</h3>
+    <span>Convert Word and PDF to Markdown or CSV once, instead of making the agent parse them every time.</span></div>
+</div>
+<div class="deck-link">Go deeper →
+<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/#/strategies-to-avoid-common-token-inefficiencies">Strategies to avoid common token inefficiencies</a>
+</div>
+</div>
+```
+
+## Cheat sheet: three questions before every task
+
+```{=html}
+<div class="ds">
+<div class="cards cols-3" style="grid-auto-rows:auto">
+  <div class="card c-agent"><span class="num">1</span><h3>Which tool?</h3>
+    <span>Decide by <b>data sensitivity first</b>, convenience second.</span></div>
+  <div class="card c-model"><span class="num">2</span><h3>Which model?</h3>
+    <span>Decide by task size: start medium, go down if the task is mechanical, go up only when the smaller model fails.</span></div>
+  <div class="card c-mem"><span class="num">3</span><h3>Which setting?</h3>
+    <span>How much context does the agent need from you?</span>
+    <div class="ex-step"><span class="tag t-prompt">Prompt</span><span>A one-off task: the file, the goal, what not to touch</span></div>
+    <div class="ex-step"><span class="tag t-mem">Memory file</span><span>Work you keep doing in the same project</span></div>
+    <div class="ex-step"><span class="tag t-skill">Skill</span><span>Instructions you reuse across projects, or have pasted three times</span></div>
+  </div>
+</div>
+<div class="deck-link">Go deeper →
+<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/#/three-questions-before-every-task">Three questions before every task</a>
+</div>
+</div>
+```
+
+## Audit step 1: self-audit (5 min, no AI needed)
+
+```{=html}
+<div class="ds">
+<p style="margin:0 0 12px">Look at <b>today's sessions</b> and your <b>last 10 chats</b> in Claude Code or GitHub Copilot. Count how many had:</p>
+<div class="checks">
+  <div class="chk"><span class="box"></span><span><b>A very long thread</b>: several tasks, or the same job repeated on file after file, in one chat</span></div>
+  <div class="chk"><span class="box"></span><span><b>Three or more corrections</b>, such as "no, I meant…", before you got what you wanted</span></div>
+  <div class="chk"><span class="box"></span><span><b>A large paste or attachment</b> when only one section mattered</span></div>
+  <div class="chk"><span class="box"></span><span><b>A vague first prompt</b> that the agent had to explore or ask about</span></div>
+  <div class="chk"><span class="box"></span><span><b>A large model</b> for a small task, such as proofreading or reformatting</span></div>
+  <div class="chk"><span class="box"></span><span><b>The same prompt</b> that you have typed or pasted before</span></div>
+</div>
+</div>
+```
+
+## Audit step 2: ask the AI
+
+```{=html}
+<div class="ds">
+<p style="margin:0 0 12px">In <b>Claude Code / Claude Enterprise</b> or <b>GitHub Copilot</b>, start a <b>new chat</b> with a <span class="tag t-model">Small</span> (Haiku) or <span class="tag t-agent">Medium</span> (Sonnet) model, and paste:</p>
+<div class="prompt-box">Review my recent chats and identify the ones that likely used the most tokens, and why: for example, long threads covering several tasks, repeated corrections, large pastes or attachments, vague first prompts, or a large model used for a simple task. For each one, suggest one specific change that would make it more efficient, such as starting a new chat, writing a clearer first prompt, using a smaller model, or turning a repeated prompt into a project or skill. Skip chats that were already short and focused. Return a table with the columns <b>Chat</b>, <b>Why it was expensive</b>, and <b>Suggested change</b>.</div>
+<div class="takeaway">Compare its table with your own count from step 1. Did it find something you missed?</div>
+</div>
+```
+
+## Audit step 3: think about it, share with your group
+
+```{=html}
+<div class="ds">
+<div class="cards cols-2" style="grid-auto-rows:auto">
+  <div class="card"><h3>What was your most common waste pattern?</h3><span>Today, and in your last chats</span></div>
+  <div class="card"><h3>Which one change would save you the most?</h3><span>Pick one, not five</span></div>
+  <div class="card c-mem"><span class="tag t-mem">Memory file</span><h3>What would you add to it?</h3><span>So the next session costs less</span></div>
+  <div class="card c-skill"><span><span class="tag t-skill">Skill</span> <span class="tag t-script">Script</span></span><h3>What showed up again and again?</h3><span>That's a skill or a script waiting to be written</span></div>
+</div>
+<div class="deck-link">Go deeper →
+<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/#/minute-homework-where-am-i-wasting-tokens">5-minute homework: where am I wasting tokens?</a>
+<a href="https://code.claude.com/docs/en/costs">Claude Code: manage costs</a>
+</div>
+</div>
+```
+
+# Reference slides {background-color="#002A4F"}
+
+## All the sessions in one place
+
+::: {.small-table}
+| Session | Series | Materials |
+|---|---|---|
+| Introduction to AI agents | Bootcamp, day 1 | [Slides](https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/intro-ai-agents/) |
+| Onboarding AI agents: memory files | Bootcamp, day 1 | [Slides](https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/onboarding-ai-agents/) |
+| Making AI agents work for you: good prompts and skills | Bootcamp, day 1 | [Slides](https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-agents-for-you/) |
+| Create a memory file and install a skill (hands-on) | Bootcamp, day 1 | [Slides](https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/create-a-memory-file/) |
+| AI onboarding: memory files and skills (exercises) | Onboarding | [Session page](https://dime-worldbank.github.io/ai-research-training/sessions/ai-skills-and-memory-files/) |
+| AI skills in action: from messy project to reproducibility package | Roadmap #1 · Bootcamp, day 3 | [Session page](https://dime-worldbank.github.io/ai-research-training/sessions/ai-skills-reproducibility/) · [Slides](https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/) |
+| AI skills in action: from research files to presentation-ready slides | Roadmap #2 · Bootcamp, day 3 | [Slides](https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/ai-skills-slides/) |
+| How we use AI matters: ethics, governance and safe use | Roadmap #3 | [Slides](https://dime-worldbank.github.io/ai-research-training/sessions/ai-ethics-governance/) · [Bootcamp version](https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-ethics/) |
+| Understand Claude Enterprise and other WB AI tools | Roadmap #4 | [Slides](https://dime-worldbank.github.io/ai-research-training/sessions/ai-claude-enterprise/) |
+| Using AI agents cost effectively | Roadmap #5 | [Slides](https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/) |
+:::
+
+::: {.small-text}
+Everything else: [AI for Research Roadmap](https://dime-worldbank.github.io/ai-research-training/roadmap/) · [AI-Enabled Research Bootcamp](https://dime-worldbank.github.io/ai-research-training/bootcamp/) · [FAQs](https://dime-worldbank.github.io/ai-research-training/faqs/)
+:::
+
+## Extra links
+
+::: {.small-table}
+| Resource | What it's for |
+|---|---|
+| [coding-agents-hub](https://github.com/dime-worldbank/coding-agents-hub) | Example memory files and skills to copy and adapt |
+| [Reproducibility skill](https://github.com/worldbank/wb-reproducible-research-repository/releases/latest/download/reproducibility-skill.zip) | Build and check a WB reproducibility package |
+| [Multi-root workspace guide](https://github.com/dime-worldbank/coding-agents-hub/blob/main/guides/multi-root-VSCode-workspace-setup.md) | Open code and data together in VS Code, when the agent needs the data (option 3) |
+| [data_inventory.do](https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/data_inventory.do) | Data outside the project: list every dataset and its variable names, no values (also .R and .py) |
+| [code_only_copy.py](https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/code_only_copy.py) | Data inside the project: a code-only copy, with `data_inventory.csv` included |
+| [AI@WBG approved tools](https://ai.worldbankgroup.org/) | Current list of cleared tools |
+| [eServices license request](https://worldbankgroup.service-now.com/wbg/en/productivity-software-license-request?id=wbg_sc_catalog&sys_id=ebfd4d6693065210a2f6fd647aba10d7) | Request a new limit when you run out of credits |
+| [Claude Code: manage costs](https://code.claude.com/docs/en/costs) | Track and reduce your token use |
+:::
