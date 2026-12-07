@@ -10,11 +10,11 @@ permalink: /sessions/ai-project-sprints/
 
 A hands-on day to make progress on **your own task** with the AI tools you already have (Claude Code Enterprise or GitHub Copilot), working in small groups with an instructor.
 
-**Main sprint:** Thursday, December 10, 2026 · **Makeup sprint:** Thursday, January 14, 2027
+**Main sprint:** Tuesday, December 8, 2026 · **Makeup sprint:** Thursday, January 14, 2027
 
 ## In this folder
 
-- [`slides/`](./slides/): **[view the opening deck](./slides/)**, *Best Practices for AI Agents in Research*: key concepts (model, agent, memory file, skill), which tool for which data, and cost-effective use. It also has the slides for each group and the cost & efficiency audit.
+- [`slides/`](./slides/): **[view the opening deck](./slides/)**, *Best Practices for AI Agents in Research*: key concepts (model, agent, memory file, skill), which tool for which data, and cost-effective use. It also has the group slides and the cost & efficiency audit.
 - [`materials/agent-safe-data/`](./materials/agent-safe-data/): scripts to give the agent the **structure** of your data without the data: `data_inventory.do` / `.R` / `.py` (data outside the project) and `code_only_copy.py` (data inside the project). Each writes a `data_inventory.csv` with dataset and variable names, no values.
 - [`materials/planning-worksheet/`](./materials/planning-worksheet/): for Hands-on 1. A [planning worksheet](./materials/planning-worksheet/worksheet.md) to fill in before opening the agent (task, inputs, outputs, data and tools, decisions, checks), the prompt that turns it into a plan in plan mode, and a [filled-in example](./materials/planning-worksheet/example.md).
 - this README: session overview
@@ -47,10 +47,6 @@ The copy leaves out data files (`.dta`, `.csv`, `.xlsx`, `.rds`, `.parquet` and 
 Run the agent's code in your original project, where the data is. Better long term: move the data out of the project and use option 1.
 
 It is not watertight: a `.txt` or `.md` file can still contain data, and output tables can contain unpublished results. Look through the copied files and `data_inventory.csv` before you give the copy to the agent.
-
-## Instructors
-
-Add your group's materials (examples, templates, starter prompts) to [`materials/`](./materials/) and link them on your group's slide and in this README.
 
 ## Go deeper
 

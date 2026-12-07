@@ -116,7 +116,6 @@ format:
 .chk{background:var(--bg);border-radius:8px;padding:11px 14px;font-size:22px;display:flex;gap:10px;align-items:flex-start}
 .chk .box{flex:0 0 22px;height:22px;border:3px solid var(--navy);border-radius:4px;margin-top:2px}
 .prompt-box{background:var(--bg);border-left:8px solid #530153;padding:14px 18px;font-size:21px;line-height:1.45;border-radius:6px;font-family:Lato,sans-serif;text-align:left}
-.placeholder{border:2px dashed #9AA5B1;border-radius:8px;padding:12px 16px;color:var(--grey);font-size:22px;text-align:left}
 .small-text{font-size:.75em}
 .small-table table{font-size:.72em}
 .small-table td,.small-table th{padding:.3em .5em !important}
@@ -816,7 +815,7 @@ format:
 
 ## Analysis-ready datasets · Analysis
 
-**Ankriti** · Room: [room]
+**Ankriti** · Room: MC C2-370
 
 ```{=html}
 <div class="ds">
@@ -838,7 +837,7 @@ format:
 
 ```{=html}
 <div class="ds">
-<p style="margin:0 0 12px;font-size:23px"><b>Mer</b> · Room: [room] · <b>First: has someone already automated it?</b> For this group, partly yes: the <b>reproducibility skill</b>. Useful for all three paths if you already have code.</p>
+<p style="margin:0 0 12px;font-size:23px"><b>Mer</b> · Room: MC C2-370 · <b>First: has someone already automated it?</b> For this group, partly yes: the <b>reproducibility skill</b>. Useful for all three paths if you already have code.</p>
 <div class="deck-link" style="margin:0 0 12px">Everyone →
 <a href="https://github.com/worldbank/wb-reproducible-research-repository/releases/latest/download/reproducibility-skill.zip" target="_blank">Download the skill</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/#/hands-on-use-ai-to-create-a-reproducibility-package" target="_blank">Hands-on: step by step</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/" target="_blank">Skill slides</a>
 </div>
@@ -865,42 +864,6 @@ format:
 </div>
 </div>
 ```
-
-## Data quality · Dissemination
-
-**Roshni** · Room: [room]
-
-::: {.placeholder}
-**[Placeholder for the instructor]**
-
-* Tasks in this group
-* Suggested starting point (prompt, memory file, skill or script)
-* Resources and examples
-:::
-
-## Data prep · Coordination / project management
-
-**Kris** · Room: MC 4-500
-
-::: {.placeholder}
-**[Placeholder for the instructor]**
-
-* Tasks in this group
-* Suggested starting point (prompt, memory file, skill or script)
-* Resources and examples
-:::
-
-## Advanced / misc
-
-**Jonas** · Room: MC 3-500
-
-::: {.placeholder}
-**[Placeholder for the instructor]**
-
-* Tasks in this group
-* Suggested starting point (prompt, memory file, skill or script)
-* Resources and examples
-:::
 
 # Cost & efficiency audit (14:00 – 14:20) {background-color="#002A4F"}
 
