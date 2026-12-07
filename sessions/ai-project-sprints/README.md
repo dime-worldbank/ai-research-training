@@ -26,7 +26,7 @@ A hands-on day to make progress on **your own task** with the AI tools you alrea
 | 11:15 – 12:00 | Hands-on 1: planning in your group |
 | 12:45 – 14:00 | Hands-on 2: building |
 | 14:00 – 14:20 | Cost & efficiency audit |
-| 14:20 – 15:30 | Reflections · DECDI standards · Next steps |
+| 14:20 – 15:15 | Reflections · DECDI standards · Next steps |
 
 ## Keep the data away from the agent
 
