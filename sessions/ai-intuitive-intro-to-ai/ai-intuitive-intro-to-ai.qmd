@@ -1,7 +1,7 @@
 ---
-title: "Best Practices for AI Agents in Research"
-subtitle: "Key concepts, data privacy and cost effective use"
-author: "Mer Reyes Retana"
+title: "Intuitive Intro to AI"
+subtitle: "Key concepts for confident AI-usage"
+author: "Kristoffer Bjärkefur"
 institute: "Impact Analytics, DECDI, The World Bank"
 date: 12-8-2026
 format:
@@ -208,876 +208,599 @@ format:
 
 * There are indeed a lot of AI-features with different names.
 * They are all combinations of two technologies. Two types of large language models.
-* By having an intuition for these two tools, you can understand most AI features quickly. As they are just different ways interacting with these technologies.
+* By having an intuition for these two tools, you can understand most AI features quickly. 
+* As these many features are just different ways interacting with these two types of technologies.
 
 # The two types of large language models
 
-* Embedding language models
-* Generative language models
-
-When you ask an AI to generate an image, it use a generative image model, so this is not an exhaustive list of AI models. But of for any task that only involves text, this is the only thing used.
-
-# Intuition for Embedding Models
-
-* A computer can only think in numbers
-* Color
-* Color RGB
-* Embedding:
-  * Text to vector
-  * Diagram of meaning next to rgb diagram
-  * Math on meaning
-  * Nearest neighbor to find result
-  * More than a word of a time
-
-# Intuition for Generative Models
-
-* Number series
-  * Predict next number
-  * Predict next color
-  * Predict next word
-  * Nearest neighbor to find result
-
-# Reasoning Models and Tools
-
-* The two models
-  * But you do not to remember this when using AI - as what the many different features does is to help you intereact with them correctly
-* Reasoning models help combine embeddings and generation
-  * Helps you improve your prompt
-* Context window
-* Example of tools
-  * Use the example of math
-  * Use a calculator and add result to context window - then the model only needs to form a sentence with the answer
-
-# Agents
-
-* Model = brain
-  * So far we only talked about models and how models are combined
-  * A model is a brain, or as we seen, a collection of different types of brains
-  * Its like an oracle we can go and ask questions - sometimes all we need, but what if we gave that brain hands?
-* Agents
-  * An agent is a software that use a combination of reasoning models and tools that give them access to your files and content (hands)
-  * The agents use its hands that has access to your files to make your prompt even better
-    * A reasoning model needs to use generic tools such as calculators, calendars, web searches. And agent can look directly at the files you have given it access to
-    * And agent is also not just answering like an oracle, it can also take actions on the files you have given it access to
-  * Which agent is best?
-    * Claude is the currently the best general agent - but an agent optimized for a certain task is often better than any general agent at that task.
-      * The intuition in this presentation has been the same since the first version of ChatGPT despite all new features we have, and by extension is likely to be the same for features in the foreseeable future.
-        * Focusing on developing this intuition, is a much better way in the long-term to adapt to the AI-revolution than learning a specific tool and its features as that tool is soon replaced by a newer tool
-
-* Onboarding agents
-
-* Overview
-  * The capital of france example
-    * The AI does not when it has the answer - hallucination!!
-  * 2x2 Matrix:
-    * generic vs optimized agents
-    * general vs specific tasks
-  * Decision tree
-    * If your task is general, use a general tool
-    * If your task is specific, and an optimized tool for that task exist, use it!
-    * Otherwise, you need to onboard a general agent to optimized for your task
-  * Memory files and skills - overview
-* Memory files
-  * Always specific to your project - but use other memory files as template
-* Skills
-  * Can be specific to a project, but also often reused across projects
-
-* Costing and Security - if time
-  
-
-
-
-
-# MER
-
-
-
-
-
-## What you told us
-
-```{=html}
-<div class="ds">
-<div class="cards cols-3" style="grid-auto-rows:auto">
-  <div class="card c-agent"><span class="big-num">64</span><h3>responses</h3>
-    <span class="sub">24 use chat assistants occasionally · 18 use AI in their coding workflow · 21 already use coding agents</span></div>
-  <div class="card c-mem"><span class="big-num">36</span><h3>have never written a memory file</h3>
-    <span class="sub">more than half · 10 don't know what one is</span></div>
-  <div class="card c-model"><span class="big-num">19</span><h3>said "an agent that…"</h3>
-    <span class="sub">when they described the task they want to automate</span></div>
-</div>
-<div class="sec-title">What's stopping you from using AI more?</div>
-<div class="bars">
-  <div class="bar-row bar-head"><span></span><span></span><span>Today</span><span>Links for later</span></div>
-  <div class="bar-row"><span>Not enough time to learn and set up</span><div class="bar" style="width:100%">23</div><span class="where">→ The rest of today</span><span class="later"><a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-skills-and-memory-files/">Memory files and skills</a></span></div>
-  <div class="bar-row"><span>I run out of tokens</span><div class="bar" style="width:96%">22</div><span class="where">→ Cost</span><span class="later"><a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/">Cost efficiency session</a></span></div>
-  <div class="bar-row"><span>Not sure where it helps for my tasks</span><div class="bar" style="width:78%">18</div><span class="where">→ Key concepts</span><span class="later"><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-agents-for-you/">AI agents for you</a></span></div>
-  <div class="bar-row"><span>Unsure what's allowed with confidential data</span><div class="bar" style="width:48%">11</div><span class="where">→ Data and tools</span><span class="later"><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-ethics/#/classify-every-file-before-you-share-it">AI ethics and safe use</a></span></div>
-  <div class="bar-row"><span>Tool access, licenses or installation</span><div class="bar" style="width:43%">10</div><span class="where">→ Data and tools</span><span class="later"><a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-claude-enterprise/">Claude Enterprise and WB tools</a></span></div>
-  <div class="bar-row"><span>Don't trust the output or know how to verify it</span><div class="bar" style="width:26%">6</div><span class="where">→ Planning: "how will you check it?"</span><span class="later"><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-ethics/#/validity-the-confident-wrong-answer">AI Ethics and safe use</a></span></div>
-</div>
-</div>
-```
-
-# Key concepts {background-color="#002A4F"}
-
-## Four words you'll hear all day
-
-```{=html}
-<div class="kg">
-  <div class="kg-h">Term</div><div class="kg-h">What it is</div><div class="kg-h">You'll see it as</div>
-
-  <div class="kg-term kg-model">Model<small>the brain</small></div>
-  <div><span>The AI that <b>reads text and writes text</b>. On its own it can't open your files or run code.</span></div>
-  <div class="kg-ex"><span>Claude Haiku · Sonnet · Opus<br>GPT · Gemini</span></div>
-
-  <div class="kg-term kg-agent">Agent<small>brain + hands</small></div>
-  <div><span>Software that gives a model <b>tools</b>: it reads and edits files in your project, runs code, checks the result and tries again.</span></div>
-  <div class="kg-ex"><span>Claude Code<br>GitHub Copilot (agent mode)</span></div>
-
-  <div class="kg-term kg-mem">Memory file<small>the project briefing</small></div>
-  <div><span><b>What's true about this project</b>: language, folders, data rules, key variables. Read at the start of <b>every</b> session.</span></div>
-  <div class="kg-ex"><span><code>CLAUDE.md</code><br><code>AGENTS.md</code></span></div>
-
-  <div class="kg-term kg-skill">Skill<small>the team's how-to</small></div>
-  <div><span><b>Automates a team protocol or workflow</b>: steps, checks, templates. Read <b>only</b> when a task needs it.</span></div>
-  <div class="kg-ex"><span><code>SKILL.md</code><br>e.g. "prepare a reproducibility package"</span></div>
-</div>
-<div class="ds"><div class="deck-link">Go deeper →
-<a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/intro-ai-agents/#/two-types-of-ai-models">Introduction to AI agents</a>
-<a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/onboarding-ai-agents/#/title-slide">Onboarding AI agents: memory files</a>
-<a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-agents-for-you/#/memory-files-vs.-skills">Memory files vs. skills</a>
-</div></div>
-```
-
-## How they fit together
-
-```{=html}
-<div class="kc">
-  <div class="kc-folder">
-    <div class="kc-folder-label">📁 Your project folder</div>
-    <div class="kc-row">
-
-      <div class="kc-agent fragment custom" data-fragment-index="1">
-        <div class="kc-head kc-hide">
-          <span class="kc-tag">AGENT</span>
-        </div>
-        <div class="kc-inner">
-          <div class="kc-box kc-model">
-            <span class="kc-tag">MODEL</span>
-            <div class="kc-big">The brain</div>
-            Reads text, writes text.<br>Claude, GPT, Gemini
-            <div class="kc-small">On its own it <b>can't</b> open your files or run code.</div>
-          </div>
-          <div class="kc-plus kc-hide">+</div>
-          <div class="kc-box kc-tools kc-hide">
-            <span class="kc-tag">TOOLS</span>
-            <div class="kc-big">The hands</div>
-            <ul><li>read &amp; edit files</li><li>run code</li><li>search</li></ul>
-          </div>
-        </div>
-        <div class="kc-loop kc-hide">↻ plan → act → check the result → fix → repeat</div>
-      </div>
-
-      <div class="kc-files">
-        <div class="kc-file kc-mem fragment" data-fragment-index="2">
-          <span class="kc-tag">MEMORY FILE</span> <span class="kc-fname">CLAUDE.md / AGENTS.md</span>
-          <div><b>What's true about this project:</b> language, folders, data rules, key variables.</div>
-          <div class="kc-when">Read every session → keep it short</div>
-        </div>
-        <div class="kc-file kc-skill fragment" data-fragment-index="3">
-          <span class="kc-tag">SKILL</span> <span class="kc-fname">SKILL.md</span>
-          <div><b>Automates a team protocol or workflow:</b> steps, checks, templates. Reusable across projects.</div>
-          <div class="kc-when">Read only when the task needs it</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-  <div class="kc-take fragment" data-fragment-index="4">
-    Think of how a human would work: the <b>model</b> is our brain, the <b>agent</b> is us sitting at our computer,<br>
-    the <b>memory file</b> is the project briefing or meeting notes, and a <b>skill</b> is the team's how-to manual, dime wiki,
-    reproducibility resources.<br>
-  </div>
-</div>
-```
-
-## Chat vs. agent: same model, different reach
-
-```{=html}
-<div class="kx">
-  <div class="kx-col kx-chat">
-    <div class="kx-title">Chat<small>claude.ai, ChatGPT, mAI</small></div>
-    <div class="kx-step"><span class="kx-who kx-you">YOU</span>Copy &amp; paste your code or data into the chat</div>
-    <div class="kx-arrow">▼</div>
-    <div class="kx-step"><span class="kx-who kx-mod">MODEL</span>Writes an answer, only from what you pasted</div>
-    <div class="kx-arrow">▼</div>
-    <div class="kx-step"><span class="kx-who kx-you">YOU</span>Copy it back, run it, hit an error, paste the error…</div>
-    <div class="kx-arrow">▼</div>
-    <div class="kx-step"><span class="kx-who kx-you">YOU</span>…repeat until it works</div>
-    <div class="kx-bottom">You are the hands. It only sees what you paste.</div>
-  </div>
-
-  <div class="kx-col kx-agent">
-    <div class="kx-title">Agent<small>Claude Code, GitHub Copilot (agent mode)</small></div>
-    <div class="kx-step"><span class="kx-who kx-you">YOU</span>Describe the task in your project folder</div>
-    <div class="kx-arrow">▼</div>
-    <div class="kx-loop">
-      <div class="kx-step"><span class="kx-who kx-ag">AGENT</span>Opens the files it needs and makes a plan</div>
-      <div class="kx-step"><span class="kx-who kx-ag">AGENT</span>Edits the code, runs it, reads the error, fixes it</div>
-      <div class="kx-loop-label">↻ loops on its own</div>
-    </div>
-    <div class="kx-arrow">▼</div>
-    <div class="kx-step"><span class="kx-who kx-you">YOU</span>Review the changes and say yes, no or try again</div>
-    <div class="kx-bottom">The agent is the hands. You are the reviewer.</div>
-  </div>
-
-  <div class="kx-note">Same models in both (Haiku, Sonnet, Opus, GPT…). What changes is what the model can <b>see</b> and <b>do</b>.</div>
-</div>
-<div class="ds"><div class="deck-link">Go deeper →
-<a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/intro-ai-agents/#/agents">Agents</a>
-<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-claude-enterprise/#/three-ai-interfaces-available-with-claude-enterprise">Three Claude interfaces: web, desktop, Claude Code</a>
-</div></div>
-```
-
-## When to use what? Start simple.
-
-```{=html}
-<div class="ds">
-<div class="ladder">
-  <div class="step"><span class="task">A one-off task</span><div class="need" style="border-color:var(--grey)"><span class="tag t-prompt">Prompt</span> A good prompt, in plan mode</div></div>
-  <div class="step fragment"><span class="task">A project you'll come back to</span><div class="need" style="border-color:var(--orange)"><span class="tag t-mem">+ Memory file</span> What's true about the project</div></div>
-  <div class="step fragment"><span class="task">A procedure you repeat across projects</span><div class="need" style="border-color:var(--purple)"><span class="tag t-skill">+ Skill</span> How your team does it</div></div>
-  <div class="step fragment"><span class="task">Something you rerun on new data</span><div class="need" style="border-color:var(--green)"><span class="tag t-script">+ Script</span> The agent writes it once, you run it (cost only to create the script)</div></div> 
-  <div class="step fragment"><span class="task">Needs model judgment every time</span><div class="need" style="border-color:var(--navy)"><span class="tag t-agent">+ Scheduled agent</span> Or an API call. Rare.</div></div>
-</div>
-<div class="takeaway fragment">Most tasks need a <b>memory file</b>, a <b>skill</b> or a <b>script</b>, not a new agent.<br>
-<div class="deck-link">Go deeper →
-<a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-agents-for-you/#/when-should-prompts-become-memory-files-or-skills">When should prompts become memory files or skills?</a>
-</div>
-</div>
-```
-
-## Two examples from your answers
-
 ```{=html}
 <div class="ds">
 <div class="cards cols-2" style="grid-auto-rows:auto">
-  <div class="card c-agent">
-    <h3>"An agent that writes high-frequency checks"</h3>
-    <div class="ex-step"><span class="tag t-mem">Memory file</span><span>For the survey project: folders, where the raw data and questionnaire live, ID variables, naming rules.</span></div>
-    <div class="ex-step"><span class="tag t-prompt">Prompt</span><span>In plan mode: "Write <code>hfc.do</code> with these checks: duplicates on <code>hhid</code>, income outliers, survey duration, enumerator productivity. Output to <code>Outputs/hfc/</code>."</span></div>
-    <div class="ex-step"><span class="tag t-agent">Agent</span><span>Works from the questionnaire and a <b>data inventory</b> or the data depending on the tool and data classifiation see slide 12.. You review the plan, then the code.</span></div>
-    <div class="ex-step"><span class="tag t-script">Script</span><span><b>You run it</b> every day on new data.</span></div>
-    <div class="ex-result"><b>You end up with:</b> a memory file + a script. The <b>script</b> runs the checks every day, with no AI and zero tokens. Checks on every survey? Turn the prompt into a <span class="tag t-skill">Skill</span>: it helps the agent <b>write</b> the next survey's script, it doesn't run the checks.</div>
-  </div>
-  <div class="card c-agent">
-    <h3>"Build the reproducibility package for my working paper"</h3>
-    <div class="ex-step"><span class="tag" style="background:var(--bad)">Check first</span><span><b>Has someone already automated this?</b> Here, yes: a skill exists. Look before you build.</span></div>
-    <div class="ex-step"><span class="tag t-skill">Skill</span><span>Install the <b>WB reproducibility skill</b>. It already knows the standard: folders, main do-file, README, data availability statement.</span></div>
-    <div class="ex-step"><span class="tag t-prompt">Prompt</span><span>Just: "Prepare a reproducibility package for this project." <b>No memory file needed</b>: the skill brings the standard, its audit learns your project.</span></div>
-    <div class="ex-step"><span class="tag t-agent">Agent</span><span>Asks how your data is classified first (confidential → it works from a data inventory, never the data). Then audit → outline → build, <b>stopping for your approval</b> after each.</span></div>
-    <div class="ex-step"><span class="tag t-script">Script</span><span>The main do-file it builds. <b>You run it</b> end to end and compare the outputs to the paper.</span></div>
-    <div class="ex-result"><b>You end up with:</b> a package that runs with one command. Someone already turned this procedure into a <span class="tag t-skill">Skill</span>: you just use it. 
-  </div>
-</div>
-</div>
-```
-
-# Data and tools {background-color="#002A4F"}
-
-## Which tools are cleared for which type of data?
-
-```{=html}
-<div class="ds">
-<div class="dt">
-  <div class="h"></div><div class="h">Tool</div><div class="h">Cleared for</div>
-  <div class="grp" style="grid-row:span 4">WBG</div>
-  <div class="tool">Claude Code / Claude Enterprise</div><div class="ok">WBG Confidential data</div>
-  <div class="tool">mAI · M365 Copilot</div><div class="ok">WBG Restricted Data and Personal Data, per AI@WBG guidance</div>
-  <div class="tool">Gemini (enterprise)</div><div class="ok">WBG content, including Strictly Confidential</div>
-  <div class="tool">GitHub Copilot</div><div class="mid">Official Use Only.</div>
-  <div class="grp" style="border-bottom:none">Personal</div>
-  <div class="tool" style="border-bottom:none">ChatGPT · Claude / Claude Code · Gemini</div><div class="bad" style="border-bottom:none">Public information only</div>
-</div>
-<ul style="margin-top:12px">
-  <li>The type applies to <b>every file</b>: code, documents, outputs and logs, not only datasets</li>
-  <li><b>Check your code for PII.</b> Names, phone numbers, GPS or IDs hard-coded in recodes, comments or logs make the code <b>Confidential data</b> too</li>
-  <li><b>A personal account with training switched off is still not an approved tool.</b> Check which account you're on: <code>/status</code> in Claude Code</li>
-  <li><b>An approved tool doesn't answer whether your data agreement allows this use</b></li>
-</ul>
-<div class="deck-link">Go deeper →
-<a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-ethics/#/which-tools-are-cleared-for-which-label">Which tools are cleared for which label? (training and retention terms)</a>
-<a href="https://ai.worldbankgroup.org/">AI@WBG approved tools</a>
-</div>
-</div>
-```
-
-## Which tool for my task? Play it
-
-```{=html}
-<div class="ds">
-<p style="margin:0 0 10px;font-size:22px">👉 <b>Click</b> the answer that fits your task.</p>
-<div class="tool-game" id="toolGame">
-  <div class="tg-path" id="tgPath"></div>
-
-  <div class="tg-node on" data-node="q1">
-    <div class="tg-q">Does the agent need to see the data itself?</div>
-    <div class="tg-hint">Or is the code + the data structure (variable names, a data inventory, a codebook) enough?</div>
-    <div class="tg-btns">
-      <button class="tg-btn" data-go="q2" data-say="Needs the data">Yes, it needs the data</button>
-      <button class="tg-btn" data-go="rCode" data-say="Code + structure">No, code + structure is enough</button>
-    </div>
-  </div>
-
-  <div class="tg-node" data-node="q2">
-    <div class="tg-q">Is the data public?</div>
-    <div class="tg-hint">Published reports, open data. Check the label on the file, not the tool you'd like to use.</div>
-    <div class="tg-btns">
-      <button class="tg-btn" data-go="rPublic" data-say="Public">Yes</button>
-      <button class="tg-btn" data-go="q3" data-say="Not public">No</button>
-    </div>
-  </div>
-
-  <div class="tg-node" data-node="q3">
-    <div class="tg-q">Is the data Official Use Only?</div>
-    <div class="tg-hint">Most daily work. Not Confidential or Strictly Confidential.</div>
-    <div class="tg-btns">
-      <button class="tg-btn" data-go="rCopilot" data-say="Official Use Only">Yes</button>
-      <button class="tg-btn" data-go="rClaude" data-say="Confidential / Strictly Confidential">No, it's Confidential or Strictly Confidential</button>
-    </div>
-  </div>
-
-  <div class="tg-node" data-node="rCode">
-    <div class="tg-result blue"><strong>Any tool on code only</strong>
-    GitHub Copilot first, <b>if the code has no PII</b> (names, IDs, GPS in recodes or comments). Otherwise the code is Confidential data. Keep the data out of the agent's folder: <a href="#/keep-the-data-away-1-data-outside-the-project">data inventory</a> (data outside the project) or a <a href="#/keep-the-data-away-2-data-inside-the-project">code-only copy</a> (data inside it).</div>
-  </div>
-  <div class="tg-node" data-node="rCopilot">
-    <div class="tg-result blue"><strong>GitHub Copilot first</strong>
-    Paid by ITS and cleared for Official Use Only. Use up these credits <b>before</b> moving to Claude Code Enterprise.</div>
-  </div>
-  <div class="tg-node" data-node="rClaude">
-    <div class="tg-result orange"><strong>Claude Code Enterprise</strong>
-    The only coding agent cleared for this data. Never GitHub Copilot or a personal license, even when credits run out.</div>
-  </div>
-  <div class="tg-node" data-node="rPublic">
-    <div class="tg-result blue"><strong>Any tool</strong>
-    Public data can go into any tool. Stay mindful of what else the agent can see in the folder, and anything your code prints.</div>
-  </div>
-
-  <button class="tg-reset" id="tgReset">↺ Start again</button>
-</div>
-<div class="warn"><b>Running out of credits is never a reason to move confidential data to a personal license or to GitHub Copilot.</b> Talk to your manager, book a meeting with Analytics to review your workflow and find efficiencies, then submit the <a href="https://worldbankgroup.service-now.com/wbg/en/productivity-software-license-request?id=wbg_sc_catalog&sys_id=ebfd4d6693065210a2f6fd647aba10d7">eServices request</a>.</div>
-<div class="deck-link">Go deeper →
-<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-claude-enterprise/#/pick-the-tool-by-task-and-data">Pick the tool by task and data</a>
-</div>
-</div>
-<script>
-(function () {
-  var game = document.getElementById('toolGame'), path = [];
-  function show(id) {
-    game.querySelectorAll('.tg-node').forEach(function (n) { n.classList.toggle('on', n.dataset.node === id); });
-    document.getElementById('tgPath').innerHTML = path.map(function (p) { return '<span>' + p + '</span>'; }).join('→');
-  }
-  game.querySelectorAll('.tg-btn').forEach(function (b) {
-    b.addEventListener('click', function (e) { e.stopPropagation(); path.push(b.dataset.say); show(b.dataset.go); });
-  });
-  document.getElementById('tgReset').addEventListener('click', function (e) { e.stopPropagation(); path = []; show('q1'); });
-})();
-</script>
-```
-
-## Keep the data away (1): data outside the project
-
-```{=html}
-<style>
-.kd{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;font-family:Lato,sans-serif;text-align:left}
-.kd-opt{background:var(--bg);border-radius:12px;padding:12px 16px;border-top:7px solid var(--blue);display:flex;flex-direction:column;gap:8px}
-.kd-opt.two{border-top-color:var(--grey)}
-.kd-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.kd-head h3{margin:0!important;font-size:27px!important;color:var(--navy);text-transform:none;font-weight:800}
-.kd-when{font-size:18px;color:var(--grey)}
-.kd-folders{display:grid;grid-template-columns:1fr 54px 1fr;align-items:stretch}
-.kd-folder{background:#fff;border:2px solid var(--line);border-radius:9px;padding:8px 11px;font-size:18px}
-.kd-folder.agent{border-color:var(--blue)}
-.kd-folder.locked{border:2px dashed var(--bad);background:#FDF6F6}
-.kd-ftitle{font-weight:900;font-size:16px;white-space:nowrap;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
-.kd-folder.agent .kd-ftitle{color:var(--blue)}
-.kd-folder.locked .kd-ftitle{color:var(--bad)}
-.kd-tree{font-family:Inconsolata,monospace;font-size:19px;line-height:1.35;white-space:pre;color:#1A1A1A}
-.kd-tree .hi{background:#FDF0E6;color:#9A4A0E;font-weight:700;border-radius:3px;padding:0 3px}
-.kd-tree .dim{color:#9AA5B1}
-.kd-bridge{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:var(--grey);text-align:center;line-height:1.15;font-weight:700}
-.kd-bridge .ar{font-size:30px;color:var(--navy)}
-.kd-steps{display:flex;flex-direction:column;gap:5px;font-size:19px;line-height:1.3}
-.kd-steps div{display:flex;gap:8px;align-items:flex-start}
-.kd-steps .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center}
-.kd-flow{display:flex;flex-direction:column;align-items:stretch;gap:2px}
-.kd-flow .down{text-align:center;font-size:24px;color:var(--navy);line-height:1}
-.kd-script{background:var(--navy);color:#fff;border-radius:8px;padding:7px 12px;font-size:18px;text-align:center}
-.kd-script code{background:transparent!important;color:#9FD3EE!important;font-weight:700}
-.kd-links{font-size:16px;margin-top:auto}
-.kd-links a{display:inline-block;background:#E6F3FA;border-radius:12px;padding:2px 9px;margin:2px 3px 0 0;text-decoration:none}
-.kd-rule{margin-top:12px;background:var(--navy);color:#fff;border-radius:10px;padding:9px 16px;font-size:22px;font-weight:700;text-align:center}
-.kd-rule b{color:#9FD3EE}
-.kd1{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:start;font-family:Lato,sans-serif;text-align:left}
-.kd-sub{font-size:22px;color:var(--grey);margin:0 0 12px;font-family:Lato,sans-serif;text-align:left}
-.kd-sub b{color:var(--navy)}
-.kd1 .kd-folders{grid-template-columns:1fr 64px 1fr}
-.kd1 .kd-tree{font-size:21px}
-.kd1 .kd-steps,.kd2 .kd-steps{font-size:21px;gap:12px}
-.kd1 .kd-steps .n,.kd2 .kd-steps .n{flex:0 0 30px;height:30px;font-size:18px}
-.kd2{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:center;font-family:Lato,sans-serif;text-align:left}
-.kd2 .kd-tree{font-size:20px}
-.kd2 .mid{display:flex;flex-direction:column;align-items:center;gap:6px}
-.kd-steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
-.kd-steps-row>div{display:flex;gap:10px;align-items:flex-start;font-size:20px;line-height:1.3;background:var(--bg);border-radius:8px;padding:10px 12px}
-.kd-steps-row .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
-</style>
-<div class="ds">
-<div class="kd-sub"><b>Data outside the repo:</b> code on GitHub, data on OneDrive. The DIME setup already does this.</div>
-<div class="kd1">
-  <div>
-    <div class="kd-folders">
-      <div class="kd-folder agent">
-        <div class="kd-ftitle">✓ GitHub repo · agent sees this</div>
-<div class="kd-tree">project/
-├─ main.do  <span class="dim">← data path</span>
-├─ code/
-│  └─ clean.do
-└─ <span class="hi">data_inventory.csv</span></div>
-      </div>
-      <div class="kd-bridge"><span class="ar">⇢</span>main<br>points<br>here</div>
-      <div class="kd-folder locked">
-        <div class="kd-ftitle">🔒 OneDrive · outside its folder</div>
-<div class="kd-tree">data/
-├─ raw/
-│  └─ survey.dta
-└─ clean/
-   └─ hh.dta</div>
-      </div>
-    </div>
-    <div class="kd-links" style="margin-top:12px">
-      <a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/data_inventory.do">data_inventory.do</a>
-      <a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/data_inventory.R">.R</a>
-      <a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/data_inventory.py">.py</a>
-      <a href="https://code.claude.com/docs/en/permissions">Deny rule (Claude Code)</a>
-    </div>
-  </div>
-  <div class="kd-steps">
-    <div><span class="n">1</span><span>Open <b>only the GitHub repo</b> in VS Code. That is where the agent works. It can still read other folders if a task leads it there, so to block the data folder for sure, add a <b>deny rule</b>.</span></div>
-    <div><span class="n">2</span><span>Run <b>data_inventory</b> (.do, .R or .py): data folder = OneDrive, output folder = your repo. It saves <code>data_inventory.csv</code>: every dataset and its variable names, no values. It's a plain script, <b>no AI involved</b>, so running it on the OneDrive data is safe.</span></div>
-    <div><span class="n">3</span><span>The agent writes code against that <b>structure</b>. Your main script (<code>main.do</code>, <code>main.R</code> or <code>main.py</code>) holds the data path, so the code runs on the real data when <b>you</b> run it.</span></div>
-  </div>
-</div>
-<div class="kd-rule">The agent needs the <b>structure</b> of your data, not the data. It sees everything in its folder, and <b>anything your code prints</b>.</div>
-</div>
-```
-
-## What the agent sees instead: a data inventory
-
-```{=html}
-<style>
-.inv{display:grid;grid-template-columns:330px 60px 1fr;align-items:center;font-family:Lato,sans-serif;text-align:left}
-.inv-sheet{border:1px solid #C8CDD2;border-radius:6px;overflow:hidden;font-family:Inconsolata,monospace;font-size:17px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
-.inv-bar{background:#217346;color:#fff;font-family:Lato,sans-serif;font-size:15px;font-weight:700;padding:5px 10px}
-.inv-sheet table{border-collapse:collapse;width:100%;margin:0!important}
-.inv-sheet th{background:#EEF1F4;color:#444;font-weight:700;border:1px solid #D5DDE5;padding:4px 7px!important;text-align:left}
-.inv-sheet td{border:1px solid #E1E6EB;padding:4px 7px!important;vertical-align:top;background:#fff}
-.inv-sheet td.v{font-size:15px;line-height:1.25}
-.inv-sheet .rn{background:#EEF1F4;color:#888;text-align:center;width:22px}
-</style>
-<div class="ds">
-<div class="kd-sub">The agent learns what exists and what it's called, and sees <b>no values</b>.</div>
-<div class="inv">
-  <div class="kd-folder locked">
-    <div class="kd-ftitle">🔒 Data folder · OneDrive</div>
-<div class="kd-tree">data/
-├─ raw/
-│  ├─ baseline_hh.csv
-│  └─ endline_hh.csv
-└─ clean/
-   └─ hh_panel.rds</div>
-  </div>
-  <div class="kd-bridge"><span class="ar">→</span>data_<br>inventory</div>
-  <div class="inv-sheet">
-    <div class="inv-bar">data_inventory.csv · in your repo</div>
-    <table>
-      <tr><th class="rn"></th><th>filename</th><th>path</th><th>n_vars</th><th>variables</th><th>sha256</th></tr>
-      <tr><td class="rn">2</td><td>baseline_hh.csv</td><td>raw/</td><td>12</td><td class="v">hhid village_id treatment hh_size head_female head_age head_educ_yrs consumption_pc food_insecure n_children_u5 livestock_tlu dist_market_km</td><td>d554c7…</td></tr>
-      <tr><td class="rn">3</td><td>endline_hh.csv</td><td>raw/</td><td>4</td><td class="v">hhid consumption_pc_el food_insecure_el child_haz_el</td><td>feeb5c…</td></tr>
-      <tr><td class="rn">4</td><td>hh_panel.rds</td><td>clean/</td><td></td><td class="v"><i style="color:#888">(.rds: hash and size only)</i></td><td>b637ed…</td></tr>
-    </table>
-  </div>
-</div>
-<div class="kd-steps-row">
-  <div><span class="n">1</span><span>Enough to write a merge: both files have <code>hhid</code>, endline variables end in <code>_el</code>.</span></div>
-  <div><span class="n">2</span><span>Enough to write a balance table: <code>treatment</code>, <code>village_id</code> and the baseline covariates.</span></div>
-  <div><span class="n">3</span><span>Not enough to leak anything: no rows, no values, no labels. <b>Review it</b> before you share it.</span></div>
-</div>
-<div class="kd-links" style="margin-top:10px"><a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/example/data_inventory.csv">Open the full example CSV</a>.</div>
-</div>
-```
-
-## Keep the data away (2): data inside the project
-
-```{=html}
-<div class="ds">
-<div class="kd-sub"><b>Code-only copy:</b> your data lives in the same folder as your code.</div>
-<div class="kd2">
-  <div class="kd-folder locked">
-    <div class="kd-ftitle">🔒 Your project · code + data</div>
-<div class="kd-tree">project/
-├─ main.do
-├─ code/
-└─ data/
-   ├─ survey.dta
-   └─ run.log</div>
-  </div>
-  <div class="kd-bridge"><span class="ar">→</span></div>
-  <div class="mid"><div class="kd-script">run<br><code>code_only_copy.py</code></div></div>
-  <div class="kd-bridge"><span class="ar">→</span></div>
-  <div class="kd-folder agent">
-    <div class="kd-ftitle">✓ Copy · agent sees this</div>
-<div class="kd-tree">project-code-only/
-├─ main.do
-├─ code/
-└─ <span class="hi">data_inventory.csv</span></div>
-  </div>
-</div>
-<div class="kd-steps-row">
-  <div><span class="n">1</span><span><code>python code_only_copy.py &lt;project&gt; &lt;new_folder&gt;</code>. No data, logs or notebook outputs.</span></div>
-  <div><span class="n">2</span><span>Open the <b>copy</b> in VS Code. Its <code>data_inventory.csv</code> lists every dataset left out, with its variables.</span></div>
-  <div><span class="n">3</span><span>Bring the agent's code back and run it in your <b>original project</b>, where the data is.</span></div>
-</div>
-<div class="kd-links" style="margin-top:12px"><a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/code_only_copy.py">code_only_copy.py</a> &nbsp;No Python? <a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-0/setup-python-r/#/installing-python---wb-computer">Install it (bootcamp)</a> &nbsp;Data git-ignored? A fresh <code>git clone</code> + <b>data_inventory</b> works too.</div>
-<div class="kd-rule">Better long term: move the data out of the project (option 1).</div>
-</div>
-```
-
-## Option 3: the agent needs the data itself
-
-```{=html}
-<div class="ds">
-<div class="kd-sub"><b>Code + data workspace</b>, a last resort: some tasks need the <b>values</b>, not just the structure.</div>
-<div class="kd1">
-  <div>
-    <div class="kd-folders">
-      <div class="kd-folder agent">
-        <div class="kd-ftitle">✓ GitHub repo</div>
-<div class="kd-tree">project/
-├─ main.do
-└─ code/
-   └─ clean.do</div>
-      </div>
-      <div class="kd-bridge"><span class="ar">+</span>one<br>workspace</div>
-      <div class="kd-folder agent" style="border-color:var(--orange)">
-        <div class="kd-ftitle" style="color:var(--orange)">⚠ Data · agent sees it</div>
-<div class="kd-tree">data/
-├─ raw/
-│  └─ survey.dta
-└─ clean/
-   └─ hh.dta</div>
-      </div>
-    </div>
-    <div class="sec-title" style="margin-top:14px">When it's worth it</div>
-    <ul style="margin:4px 0 0;font-size:20px">
-      <li>Exploring messy raw data: odd codes, free text, inconsistent formats</li>
-      <li>Debugging an error that only shows up with the real values</li>
+  <div class="card" style="border-top-color:var(--blue)">
+    <span class="tag t-model">MODEL</span>
+    <h3>Embedding Models</h3>
+    <ul>
+      <li>Represent the <b>meaning of text as numbers</b>, which is useful for comparing text for similarity, finding facts in a text, and identifying missing information</li>
+      <li>Do not generate text by themselves</li>
     </ul>
   </div>
-  <div class="kd-steps">
-    <div><span class="n">1</span><span><b>Check the tool</b> is cleared for your data (play the game). Confidential data: <b>Claude Code Enterprise only</b>.</span></div>
-    <div><span class="n">2</span><span>In VS Code, make a <b>multi-root workspace</b>: <b>File → Add Folder to Workspace…</b>, add the data folder, save the <code>.code-workspace</code>. In Claude Code, <code>/add-dir &lt;data folder&gt;</code> does the same.</span></div>
-    <div><span class="n">3</span><span><b>Give it the least data you can:</b> one file, a sample or a de-identified copy.</span></div>
-    <div><span class="n">4</span><span>Values can end up in the chat, logs and outputs: <b>don't commit them</b>, and remove the folder when you're done.</span></div>
+  <div class="card" style="border-top-color:var(--green)">
+    <span class="tag t-model" style="background:var(--green)">MODEL</span>
+    <h3>Generative Models</h3>
+    <ul>
+      <li>Generate text <b>one word at a time</b>, predicting the likely next word</li>
+      <li>Draw on patterns learned during training</li>
+      <li>Can perform common language tasks</li>
+    </ul>
   </div>
 </div>
-<div class="kd-links" style="margin-top:10px"><a href="https://github.com/dime-worldbank/coding-agents-hub/blob/main/guides/multi-root-VSCode-workspace-setup.md">Multi-root workspace setup guide</a></div>
-<div class="kd-rule">Start with options 1 or 2. Add the data only for the task that needs it.</div>
+<p class="note" style="margin-top:12px">When you ask an AI to generate an image, it uses a generative image model &mdash; so this is not an exhaustive list of AI models. But for any task that only involves text, this is all that's used.</p>
 </div>
 ```
 
-# Cost {background-color="#002A4F"}
+# Intuition for Embedding Models {background-color="#002A4F"}
 
-## Running out of tokens? Four habits
+## A computer can only think in numbers
 
 ```{=html}
-<div class="ds">
-<div class="cards cols-4">
-  <div class="card c-model"><span class="tag t-model">Model</span><h3>Smallest model that's enough</h3>
-    <span>Start medium. Go down for mechanical tasks, up only when the smaller model fails.</span></div>
-  <div class="card c-mem"><span class="tag t-mem">Memory file</span><h3>Write a memory file</h3>
-    <span>The agent starts out knowing what always matters, instead of exploring your project again every time.</span></div>
-  <div class="card c-agent"><span class="tag t-agent">Session</span><h3>New session for each new task</h3>
-    <span>Every message re-sends the whole conversation so far.</span></div>
-  <div class="card c-script"><span class="tag t-script">Script</span><h3>Use scripts when you can</h3>
-    <span>Anything you rerun: the agent writes the script once, you run it. Zero tokens after that.</span></div>
+<style>
+.im-wrap{font-family:Lato,sans-serif;color:#1A1A1A;text-align:left;font-size:23px;line-height:1.35}
+.im-wrap b{color:var(--navy)}
+.im-wrap code{font-family:Inconsolata,monospace;background:#E8EDF2;padding:0 4px;border-radius:3px;font-size:.85em}
+.im-2col{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.im-lesson{margin-top:16px;background:var(--navy);color:#fff;border-radius:10px;padding:10px 18px;font-size:23px;font-weight:700;text-align:center}
+.im-lesson b{color:#9FD3EE}
+.im-table{display:grid;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:20px;margin-top:6px}
+.im-table>div{padding:7px 10px;border-bottom:1px solid var(--line);background:#fff;text-align:center;display:flex;align-items:center;justify-content:center;min-height:30px}
+.im-table.tall>div{min-height:45px}
+.im-table .h{background:var(--navy);color:#fff;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+.im-table .ans{background:#FDF0E6;font-weight:800;color:#9A4A0E}
+.im-swatch{width:100%;max-width:220px;height:140px;border-radius:10px;margin:0 auto;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.im-flow{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:14px}
+.im-flow .box{background:var(--bg);border-radius:10px;padding:12px 16px;font-size:19px;text-align:center;border-top:6px solid var(--blue);min-width:120px}
+.im-flow .arrow{font-size:28px;color:var(--navy);font-weight:900}
+.im-icon{display:block;font-size:40px;line-height:1.4;margin-bottom:2px}
+.im-vec{font-family:Inconsolata,monospace;font-size:13px;color:#333;background:#EEF1F4;border-radius:5px;padding:6px 8px;word-break:break-all}
+.im-scatter{position:relative;width:100%;max-width:380px;height:340px;margin:0 auto}
+.im-scatter::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--navy)}
+.im-scatter::after{content:"";position:absolute;top:50%;left:0;right:0;height:2px;background:var(--navy)}
+.im-scatter .pt{position:absolute;font-size:17px;font-weight:800;color:var(--navy);transform:translate(-50%,-50%);white-space:nowrap}
+.im-scatter .axis-lbl{position:absolute;font-size:14px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:.05em}
+.im-scatter .tick{position:absolute;font-size:12px;font-weight:700;color:var(--grey)}
+.im-scatter .arrow-tip{position:absolute;font-size:14px;color:var(--navy);line-height:1}
+.im-eq{font-size:42px;font-weight:900;color:var(--navy);text-align:center;margin:24px 0}
+.im-eq .op{color:var(--grey);margin:0 8px}
+.im-bars{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.im-bar-row{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;font-size:19px}
+.im-bar{height:22px;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:13px;font-weight:800}
+.im-bar.top{background:#C8A415}
+.im-bar.rest{background:var(--blue)}
+</style>
+<div class="im-wrap">
+<div class="im-2col">
+<div>
+<p><b>Numerical concepts</b> &mdash; blood sugar, income, age &mdash; a computer can use as they are.</p>
+<p><b>Binary concepts</b> &mdash; "born in Sweden", "lives in a city", "vaccinated" &mdash; have no natural number. We use a general trick: <b>dummy variables</b>, 1 or 0.</p>
 </div>
-<div class="deck-link">Go deeper →
-<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/#/title-slide">Using AI agents cost effectively</a>
+<div class="im-table" style="grid-template-columns:repeat(4,1fr)">
+<div class="h">Age</div><div class="h">Income</div><div class="h">Lives in a city</div><div class="h">Vaccinated</div>
+<div>25</div><div>25000</div><div>1</div><div>0</div>
+<div>42</div><div>45200</div><div>1</div><div>1</div>
+<div>31</div><div>33000</div><div>0</div><div>1</div>
+<div>38</div><div>37800</div><div>0</div><div>0</div>
+<div>29</div><div>30400</div><div>1</div><div>1</div>
 </div>
 </div>
+
+<p>But computers can work with much more than numbers. It can also handle colors, letters, etc. We just need a way to represent them numerically.</p>
+</div>
+
 ```
 
-## Which model? Cheat sheet
+## How do we express a color numerically?
 
 ```{=html}
-<div class="ds">
-<div class="tiers">
-  <div class="tier"><span class="tag t-model">Small</span><h3>Mechanical</h3><span class="models">Haiku · GPT Luna</span>
-    <span>Well-specified tasks with one right answer</span>
-    <span class="ex">Proofread an abstract, rename variables, reformat a table</span></div>
-  <div class="tier"><span class="tag t-agent">Medium · default</span><h3>Everyday work</h3><span class="models">Sonnet · GPT Terra</span>
-    <span>Most of what you do</span>
-    <span class="ex">Translate Stata to R, debug a regression script, compare two documents</span></div>
-  <div class="tier"><span class="tag t-model">Large</span><h3>Hard problems</h3><span class="models">Opus · GPT Sol</span>
-    <span>Many files, or ambiguous problems</span>
-    <span class="ex">Review a full reproducibility package, critique an identification strategy</span></div>
+<div class="im-wrap v-center-container">
+<div class="im-2col">
+<div>
+<p>When we see this color, we get an idea of it &mdash; but can we express it <b>numerically</b>? We humans might not even agree on what exactly to call this specific shade of blue.</p>
+<p>But all computers will show the color on the slide regardless of what we humans would call this.</p>
+<p>As we know from kindergarten, every color is made of proportions of <b>red</b>, <b>green</b> and <b>blue</b>. <i>Proportion</i> is a naturally numerical concept.</p>
 </div>
-<div class="takeaway fragment"><b>Escalate, don't default.</b> If the small model gets it right, keep using it.</div>
-<div class="deck-link">Go deeper →
-<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/#/step-2-which-model-cheat-sheet">Which model? Cheat sheet</a>
+<div><div class="im-swatch" style="background:#3C6E96;max-width:none;width:100%;height:340px"></div></div>
 </div>
 </div>
 ```
 
-
-## Cost in practice: same tasks, three ways of working
+## RGB: colors as vectors
 
 ```{=html}
-<div class="ds">
-<div class="kd-sub">We gave an agent three tasks on a small RCT project: <b>fix a broken balance table</b>, <b>proofread an abstract</b>, <b>write a README</b>. Same tasks, three ways of working:</div>
-<div class="dt" style="grid-template-columns:1.1fr 2.4fr .7fr .6fr;font-size:20px">
-  <div class="h">Workflow</div><div class="h">How it worked</div><div class="h">Tokens</div><div class="h">Cost</div>
-  <div class="tool">A: one long chat</div><div>All three tasks in one conversation, vague prompts, Opus for everything</div><div>675k</div><div class="bad">$0.65</div>
-  <div class="tool">B: new sessions</div><div>A fresh session per task, still vague prompts and Opus</div><div>333k</div><div class="mid">$0.43</div>
-  <div class="tool" style="border-bottom:none">C: all habits</div><div style="border-bottom:none">New sessions + a memory file + specific prompts + Sonnet to debug, Haiku to proofread and write</div><div style="border-bottom:none">191k</div><div class="ok" style="border-bottom:none">$0.05</div>
+<div class="im-wrap">
+<div class="im-2col">
+<div>
+<p>With 3 dimensions and values from 0 to 255, RGB can express 256&sup3; &asymp; <b>16.8 million colors</b> as vectors.</p>
+<p>The fourth color is 1/6 red, 2/6 green and 3/6 blue &mdash; this color was calculated by deciding on these proportions when preparing the presentation.</p>
+<p>Even though it was hard to see those exact proportions when looking only at the color, the proportions make intuitive sense to us when looking at the color itself.</p>
+
 </div>
-<div class="cards cols-3" style="grid-auto-rows:auto;margin-top:14px;font-size:20px">
-  <div class="card c-agent fragment"><h3 style="font-size:23px!important">New session</h3><span>The same proofreading prompt cost 229k tokens as task 2 of a long chat, 48k in a fresh one. Every message resends the whole conversation.</span></div>
-  <div class="card c-mem fragment"><h3 style="font-size:23px!important">Memory file</h3><span>Without it, the agent read the pre-analysis plan and field notes no task needed. With it, it opened 4 small files.</span></div>
-  <div class="card c-model fragment"><h3 style="font-size:23px!important">Smaller model</h3><span>Haiku proofread and wrote the README fine. And C's README was the best: the memory file asked for the data availability statement.</span></div>
+<div class="im-table tall" style="grid-template-columns:70px 70px 70px 1fr">
+<div class="h">Red</div><div class="h">Green</div><div class="h">Blue</div><div class="h">Result</div>
+<div>255</div><div>0</div><div>0</div><div style="background:rgb(255,0,0)"></div>
+<div>0</div><div>255</div><div>0</div><div style="background:rgb(0,255,0)"></div>
+<div>0</div><div>0</div><div>255</div><div style="background:rgb(0,0,255)"></div>
+<div>50</div><div>100</div><div>150</div><div style="background:rgb(50,100,150)"></div>
 </div>
-<div class="takeaway fragment">Tasks done as well or better, <b>12x cheaper</b>.</div>
-<div class="deck-link">Go deeper →
-<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/#/three-workflows-three-costs">Three workflows, three costs (case study you can rerun)</a>
 </div>
+<div class="im-lesson">Lesson 1: Non-numerical concepts can be represented with <b>vectors</b> that humans can intuitively accept, even when humans can't predict the vectors exactly.</div>
 </div>
 ```
 
-
-# Now: plan in your group {background-color="#002A4F"}
-
-## Session 1: Planning (11:15 – 12:00)
+## Embedding models: vectors for meaning
 
 ```{=html}
-<div class="ds">
-<p style="margin:0 0 12px">In your group: <b>where would your project benefit most from automation?</b> Map it all, even what you can't build today. Then answer four questions:</p>
-<div class="cards cols-4" style="grid-auto-rows:auto">
-  <div class="card"><span class="num">1</span><h3>What will you build today?</h3><span>Pick one piece of that map: the smallest version you can finish today.</span></div>
-  <div class="card"><span class="num">2</span><h3>What does it need?</h3>
-    <span><span class="tag t-prompt">Prompt</span> <span class="tag t-mem">Memory file</span> <span class="tag t-skill">Skill</span> <span class="tag t-script">Script</span></span></div>
-  <div class="card"><span class="num">3</span><h3>Which tool, given your data?</h3><span>Play the game: Copilot, Enterprise, or code only?</span></div>
-  <div class="card"><span class="num">4</span><h3>How will you check it?</h3><span>What does "done" look like, and what would a mistake look like?</span></div>
-</div>
-<div class="deck-link">Want more structure? →
-<a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/planning-worksheet/worksheet.md" target="_blank">Planning worksheet</a>
-<a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/planning-worksheet/example.md" target="_blank">Filled-in example</a>
+<div class="im-wrap">
+<p style="font-size:27px;font-weight:800;color:var(--navy)">"Embedding models are to semantics what RGB colors are to color."</p>
+<p>They sit at the core of language models: an embedding model turns a word, sentence or document into a <b>vector</b> representing its meaning &mdash; the same way RGB vectors represent a color.</p>
+<div class="im-flow">
+<div class="box"><span class="im-icon">📄 📊 📁</span>text / documents</div>
+<div class="arrow">→</div>
+<div class="box">embedding<br>model</div>
+<div class="arrow">→</div>
+<div class="box im-vec">0.00146, 0.00340,<br>-0.01302, -0.03340, …</div>
 </div>
 </div>
 ```
 
-## Your group
+## Meaning has many dimensions
 
-::: {.small-table}
-| Group | Instructor | Room |
-|---|---|---|
-| Analysis-ready datasets · Analysis | Ankriti | MC C2-370 |
-| Reproducibility | Mer | MC C2-370 |
-| Data quality · Dissemination | Roshni | MC C2-370 |
-| Data prep · Coordination / project management | Kris | MC 4-500 |
-| Admin data | Marina | MC C2-370 |
-| Advanced / misc | Jonas | MC 3-500 |
+```{=html}
+<div class="im-wrap">
+<div class="im-2col" style="align-items:stretch">
+<div style="display:flex;flex-direction:column;justify-content:space-around;gap:18px">
+<div style="text-align:center">
+<img src="img/rbg-diagram.png" style="max-height:150px;margin:0!important">
+<div class="note">RGB: 3 numeric dimensions of color</div>
+</div>
+<div class="im-scatter" style="max-width:260px;height:230px;margin:40px auto 0">
+<div class="axis-lbl" style="top:-29px;left:50%;transform:translateX(-50%)">Domestic ↑</div>
+<div class="axis-lbl" style="bottom:calc(46% + 14px);right:-66px">Animal →</div>
+<div class="arrow-tip" style="left:50%;top:-14px;transform:translateX(-50%)">▲</div>
+<div class="arrow-tip" style="left:100%;top:50%;transform:translate(-30%,-50%)">▶</div>
+<div class="tick" style="left:calc(50% - 20px);top:0;transform:translateY(-50%)">1</div>
+<div class="tick" style="left:calc(50% - 26px);top:100%;transform:translateY(-50%)">-1</div>
+<div class="tick" style="left:0;top:calc(50% + 10px)">-1</div>
+<div class="tick" style="left:100%;top:calc(50% + 10px);transform:translateX(-100%)">1</div>
+<div class="pt" style="left:95%;top:5%">Dog</div>
+<div class="pt" style="left:25%;top:2.5%">Bed</div>
+<div class="pt" style="left:0%;top:47.5%">Aluminium</div>
+<div class="pt" style="left:20%;top:67.5%">Philosophy</div>
+<div class="pt" style="left:92.5%;top:65%">Tiger</div>
+<div class="pt" style="left:95%;top:92.5%">Whale</div>
+<div class="pt" style="left:22.5%;top:92.5%">Machine</div>
+</div>
+</div>
+<div>
+<p>We can easily intuitively understand vectors of thee three RGB colors. While harder to understand, vectors produced by embeddings work similarly.</p>
+<p>Generative models such as, GPT-5, Claude Opus etc. tend to be more well knows than embedding models - but all generative models use embeddings internally to understand your prompt before generating an answer.</p>
+<p> There are many embedding models. A common one is <code>text-embedding-ada-002</code>. It has <b>1536 dimensions</b> so we will use that in our examples.<p/>
+<p>Each dimension is a direction of meaning. Values act like correlations: 1 = exactly this meaning, -1 = the opposite, 0 = no relation.</p>
+<p>With 15 decimals, there are about (10<sup>15</sup>)<sup>1536</sup> possible vectors &mdash; vastly more than RGB's ~17 million colors.</p>
+</div>
+</div>
+</div>
+```
+
+## Math on meaning: king &minus; man + woman = ?
+
+```{=html}
+<div class="im-wrap">
+<p>If we embed "king", "man" and "woman" and plug their vectors into this equation, what does V<sub>?</sub> represent?</p>
+<div class="im-eq">V<sub>king</sub> <span class="op">&minus;</span> V<sub>man</sub> <span class="op">+</span> V<sub>woman</sub> <span class="op">=</span> V<sub>?</sub></div>
+<p class="fragment" style="font-size:25px">The answer is <b>nothing</b> &mdash; with (10<sup>15</sup>)<sup>1536</sup> possible vectors and only ~200,000 English words, it's like picking a random point in the universe and expecting a solar system to sit exactly there.</p>
+<div class="im-lesson fragment">Lesson 3: Every word corresponds to a vector, but very few of the possible vectors represent an actual word.</div>
+</div>
+```
+
+## Finding the nearest word
+
+```{=html}
+<div class="im-wrap">
+<p>We can embed all 200,000 English words and find the one closest to V<sub>?</sub> &mdash; which solar system did we land closest to?</p>
+<div class="im-bars">
+<div class="im-bar-row"><span>queen</span><div class="im-bar top" style="width:96%">0.72</div></div>
+<div class="im-bar-row"><span>monarch</span><div class="im-bar rest" style="width:85%">0.64</div></div>
+<div class="im-bar-row"><span>princess</span><div class="im-bar rest" style="width:83%">0.62</div></div>
+<div class="im-bar-row"><span>prince</span><div class="im-bar rest" style="width:77%">0.58</div></div>
+<div class="im-bar-row"><span>kings</span><div class="im-bar rest" style="width:75%">0.56</div></div>
+<div class="im-bar-row"><span>sultan</span><div class="im-bar rest" style="width:71%">0.53</div></div>
+</div>
+<p>In practice, we often embed many words, such as a sentence or a text, at the time, but the principle is exactly the same.</p>
+<div class="im-lesson">Lesson 4: Even a vector that matches no specific word can be used to find <b>semantically similar</b> words.</div>
+</div>
+```
+
+# Intuition for Generative Models {background-color="#002A4F"}
+
+## Predict the next number
+
+```{=html}
+<div class="im-wrap">
+<p>Can we predict the next value in a sequence of naturally numerical values?</p>
+<div class="im-table" style="grid-template-columns:50px repeat(7,1fr)">
+<div class="h">A</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div class="ans fragment">7</div>
+<div class="h">B</div><div>2</div><div>3</div><div>5</div><div>7</div><div>11</div><div>13</div><div class="ans fragment">17</div>
+<div class="h">C</div><div>1</div><div>1</div><div>2</div><div>3</div><div>5</div><div>8</div><div class="ans fragment">13</div>
+</div>
+</div>
+```
+
+## Predict the next color
+
+```{=html}
+<div class="im-wrap">
+<p>Can we predict the next <b>vector</b> in a sequence representing something non-numeric?</p>
+<div class="im-table" style="grid-template-columns:50px repeat(7,1fr)">
+<div class="h">R</div><div>0</div><div>25</div><div>50</div><div>75</div><div>100</div><div>125</div><div class="ans fragment">150</div>
+<div class="h">G</div><div>200</div><div>200</div><div>200</div><div>200</div><div>200</div><div>200</div><div class="ans fragment">200</div>
+<div class="h">B</div><div>255</div><div>128</div><div>64</div><div>32</div><div>16</div><div>8</div><div class="ans fragment">4</div>
+<div class="h">Color</div>
+<div style="background:rgb(0,200,255)"></div><div style="background:rgb(25,200,128)"></div><div style="background:rgb(50,200,64)"></div>
+<div style="background:rgb(75,200,32)"></div><div style="background:rgb(100,200,16)"></div><div style="background:rgb(125,200,8)"></div>
+<div class="fragment" style="background:rgb(150,200,4)"></div>
+</div>
+</div>
+
+```
+
+
+::: {.fragment}
+```{=html}
+<div class="im-lesson">Lesson 5: We have seen that we can enumerate the meaning of words, and that we can predict the next <b>vector</b> of non-numeric colors in a sequence. But can we combine these two to predict words?</div>
+```
 :::
 
-# Group slides {background-color="#002A4F"}
 
-## Analysis-ready datasets · Analysis
-
-**Ankriti** · Room: MC C2-370
+## Predict the next word
 
 ```{=html}
-<div class="ds">
-<div class="cards cols-3" style="grid-auto-rows:auto">
-  <div class="card"><span class="num">1</span><h3>Where are you now?</h3><span>Which stage is your project at? Is it ready for an agent: code apart from data, PII apart, a main script, documents saved as files? If not, <b>reorganizing is step 0</b>.</span></div>
-  <div class="card"><span class="num">2</span><h3>Fill in the worksheet</h3><span>No AI yet. Your task, what exists, what you want at the end, decisions only you can make, and <b>roadblocks</b>. Check the skills library first.</span></div>
-  <div class="card"><span class="num">3</span><h3>Plan with the agent</h3><span>Plan mode. Paste the worksheet and your data inventory. Review the plan, answer its questions, <b>save the memory file</b>.</span></div>
+<div class="im-wrap">
+<p style="font-size:26px;font-weight:800;color:var(--navy)">"The capital of France is &hellip;"</p>
+<p>Can we predict the next <b>semantic</b> vector, now in 1536 dimensions instead of 3?</p>
+<div class="im-table" style="grid-template-columns:60px repeat(4,1fr)">
+<div class="h"></div><div class="h">The capital</div><div class="h">of</div><div class="h">France</div><div class="h">is</div>
+<div>1</div><div class="im-vec">0.00146&hellip;</div><div class="im-vec">0.00340&hellip;</div><div class="im-vec">-0.01302&hellip;</div><div class="im-vec">-0.03934&hellip;</div>
+<div>2</div><div class="im-vec">-0.00949&hellip;</div><div class="im-vec">0.00349&hellip;</div><div class="im-vec">-0.01546&hellip;</div><div class="im-vec">0.00192&hellip;</div>
+<div>&vellip;</div><div>&vellip;</div><div>&vellip;</div><div>&vellip;</div><div>&vellip;</div>
+<div>1536</div><div class="im-vec">-0.00298&hellip;</div><div class="im-vec">0.83989&hellip;</div><div class="im-vec">0.21037&hellip;</div><div class="im-vec">0.42346&hellip;</div>
 </div>
-<div class="takeaway">The agent needs your <b>structure</b> (inventory, questionnaire, PAP), not your data.</div>
-<div class="deck-link">Start here →
-<a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/planning-worksheet/worksheet.md" target="_blank">Planning worksheet</a>
-<a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/planning-worksheet/example.md" target="_blank">Filled-in example</a>
-<a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library" target="_blank">Skills library</a>
-</div>
+<p class="fragment" style="margin-top:14px">Same task as the color sequence &mdash; just far more dimensions. The nearest word to the predicted vector: <b>"Paris."</b></p>
 </div>
 ```
 
-## Reproducibility {#repro}
+# Reasoning Models and Tools {background-color="#002A4F"}
 
-```{=html}
-<div class="ds">
-<p style="margin:0 0 12px;font-size:23px"><b>Mer</b> · Room: MC C2-370 · <b>First: has someone already automated it?</b> For this group, partly yes: the <b>reproducibility skill</b>. Useful for all three paths if you already have code.</p>
-<div class="deck-link" style="margin:0 0 12px">Everyone →
-<a href="https://github.com/worldbank/wb-reproducible-research-repository/releases/latest/download/reproducibility-skill.zip" target="_blank">Download the skill</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/#/hands-on-use-ai-to-create-a-reproducibility-package" target="_blank">Hands-on: step by step</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/" target="_blank">Skill slides</a>
-</div>
-<div class="cards cols-3" style="grid-auto-rows:auto">
-  <div class="card" style="border-top-color:var(--purple)">
-    <h3>Build the reproducibility package</h3>
-    <span><b>Already automated.</b> Install the skill and type <i>"Prepare a reproducibility package for this project."</i> It guides you and stops for your approval at each phase.</span>
-    <div class="deck-link" style="margin-top:auto"><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/#/code-only-mode-how-to-run-data_inventory" target="_blank">Confidential data</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/#/when-is-a-package-done" target="_blank">When is it done?</a></div>
-  </div>
-  <div class="card" style="border-top-color:var(--green)">
-    <h3>Check the draft against the code</h3>
-    <span><b>Plan it with the worksheet.</b> Tables vs. outputs, numbers in the text, table notes, references. The skill's audit already maps every table and figure to its script. What else needs a script, and what needs you?</span>
-    <div class="deck-link" style="margin-top:auto"><a href="https://github.com/dime-worldbank/rrr-package-agent/tree/main/.agents/skills/create-report" target="_blank">Reviewers' report skill</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/writing_and_reviewing_workingpapers/" target="_blank">Paper review skills</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-2/reproducible-exhibits/" target="_blank">Hand-made tables → code</a></div>
-  </div>
-  <div class="card" style="border-top-color:var(--orange)">
-    <h3>From codebase to working paper</h3>
-    <span><b>Plan it with the worksheet.</b> What is the paper's story, which outputs support it, what is missing? Set up for reproducibility from day one.</span>
-    <div class="deck-link" style="margin-top:auto"><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/writing_and_reviewing_workingpapers/" target="_blank">Paper writing skills</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/ai-skills-slides/" target="_blank">Slides skill</a></div>
-  </div>
-</div>
-<div class="takeaway" style="font-size:22px">Today's goal is <b>one step done and checked</b>. The agent finds problems; <b>you judge</b> them.</div>
-<div class="deck-link">For every path →
-<a href="https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/planning-worksheet/worksheet.md" target="_blank">Planning worksheet</a><a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library" target="_blank">Skills library</a><a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-0/setup-coding-agent/" target="_blank">Agent not set up?</a>
-</div>
-</div>
-```
+## Two Types of AI Models
 
-# Cost & efficiency audit (14:00 – 14:20) {background-color="#002A4F"}
-
-## Cheat sheet: 5 strategies to save tokens
-
-```{=html}
-<div class="ds">
-<div class="cards cols-3">
-  <div class="card c-model"><span class="tag t-model">Model</span><h3>1. The right model for each task</h3>
-    <span>Don't take a semi-truck to buy a gallon of milk. Start medium, go down for mechanical tasks.</span></div>
-  <div class="card c-mem"><span class="tag t-mem">Memory file</span><h3>2. A memory file</h3>
-    <span>A shopping list instead of buying the whole store: the agent reads what matters, not every file in the project.</span></div>
-  <div class="card c-agent"><span class="tag t-agent">Session</span><h3>3. A new session when the context isn't relevant</h3>
-    <span>Every message re-sends the whole conversation. Old tasks make new ones more expensive.</span></div>
-  <div class="card c-script"><span class="tag t-script">Script</span><h3>4. Scripts when you can</h3>
-    <span>Asking the same thing again on new data or new files? Ask for a script instead, and run that.</span></div>
-  <div class="card c-prompt"><span class="tag t-prompt">Inputs</span><h3>5. Machine-readable inputs</h3>
-    <span>Convert Word and PDF to Markdown or CSV once, instead of making the agent parse them every time.</span></div>
-</div>
-<div class="deck-link">Go deeper →
-<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/#/strategies-to-avoid-common-token-inefficiencies">Strategies to avoid common token inefficiencies</a>
-</div>
-</div>
-```
-
-## Cheat sheet: three questions before every task
-
-```{=html}
-<div class="ds">
-<div class="cards cols-3" style="grid-auto-rows:auto">
-  <div class="card c-agent"><span class="num">1</span><h3>Which tool?</h3>
-    <span>Decide by <b>data sensitivity first</b>, convenience second.</span></div>
-  <div class="card c-model"><span class="num">2</span><h3>Which model?</h3>
-    <span>Decide by task size: start medium, go down if the task is mechanical, go up only when the smaller model fails.</span></div>
-  <div class="card c-mem"><span class="num">3</span><h3>Which setting?</h3>
-    <span>How much context does the agent need from you?</span>
-    <div class="ex-step"><span class="tag t-prompt">Prompt</span><span>A one-off task: the file, the goal, what not to touch</span></div>
-    <div class="ex-step"><span class="tag t-mem">Memory file</span><span>Work you keep doing in the same project</span></div>
-    <div class="ex-step"><span class="tag t-skill">Skill</span><span>Instructions you reuse across projects, or have pasted three times</span></div>
-  </div>
-</div>
-<div class="deck-link">Go deeper →
-<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/#/three-questions-before-every-task">Three questions before every task</a>
-</div>
-</div>
-```
-
-## Audit step 1: self-audit (5 min, no AI needed)
-
-```{=html}
-<div class="ds">
-<p style="margin:0 0 12px">Look at <b>today's sessions</b> and your <b>last 10 chats</b> in Claude Code or GitHub Copilot. Count how many had:</p>
-<div class="checks">
-  <div class="chk"><span class="box"></span><span><b>A very long thread</b>: several tasks, or the same job repeated on file after file, in one chat</span></div>
-  <div class="chk"><span class="box"></span><span><b>Three or more corrections</b>, such as "no, I meant…", before you got what you wanted</span></div>
-  <div class="chk"><span class="box"></span><span><b>A large paste or attachment</b> when only one section mattered</span></div>
-  <div class="chk"><span class="box"></span><span><b>A vague first prompt</b> that the agent had to explore or ask about</span></div>
-  <div class="chk"><span class="box"></span><span><b>A large model</b> for a small task, such as proofreading or reformatting</span></div>
-  <div class="chk"><span class="box"></span><span><b>The same prompt</b> that you have typed or pasted before</span></div>
-</div>
-</div>
-```
-
-## Audit step 2: ask the AI
-
-```{=html}
-<div class="ds">
-<p style="margin:0 0 12px">In <b>Claude Code / Claude Enterprise</b> or <b>GitHub Copilot</b>, start a <b>new chat</b> with a <span class="tag t-model">Small</span> (Haiku) or <span class="tag t-agent">Medium</span> (Sonnet) model, and paste:</p>
-<div class="prompt-box">Review my recent chats and identify the ones that likely used the most tokens, and why: for example, long threads covering several tasks, repeated corrections, large pastes or attachments, vague first prompts, or a large model used for a simple task. For each one, suggest one specific change that would make it more efficient, such as starting a new chat, writing a clearer first prompt, using a smaller model, or turning a repeated prompt into a project or skill. Skip chats that were already short and focused. Return a table with the columns <b>Chat</b>, <b>Why it was expensive</b>, and <b>Suggested change</b>.</div>
-<div class="takeaway">Compare its table with your own count from step 1. Did it find something you missed?</div>
-</div>
-```
-
-## Audit step 3: think about it, share with your group
+No matter how amazed we are by new AI capabilities, the Large Language Models (LLMs) behind every text-based AI feature can only do these two things &mdash; and that hasn't changed since the first release of ChatGPT.
 
 ```{=html}
 <div class="ds">
 <div class="cards cols-2" style="grid-auto-rows:auto">
-  <div class="card"><h3>What was your most common waste pattern?</h3><span>Today, and in your last chats</span></div>
-  <div class="card"><h3>Which one change would save you the most?</h3><span>Pick one, not five</span></div>
-  <div class="card c-mem"><span class="tag t-mem">Memory file</span><h3>What would you add to it?</h3><span>So the next session costs less</span></div>
-  <div class="card c-skill"><span><span class="tag t-skill">Skill</span> <span class="tag t-script">Script</span></span><h3>What showed up again and again?</h3><span>That's a skill or a script waiting to be written</span></div>
+  <div class="card" style="border-top-color:var(--blue)">
+    <span class="tag t-model">MODEL</span>
+    <h3>Embedding Models</h3>
+    <ul>
+      <li>Represent the <b>meaning of text as numbers</b>, which is useful for comparing text for similarity, finding facts in a text, and identifying missing information</li>
+      <li>Do not generate text by themselves</li>
+    </ul>
+  </div>
+  <div class="card" style="border-top-color:var(--green)">
+    <span class="tag t-model" style="background:var(--green)">MODEL</span>
+    <h3>Generative Models</h3>
+    <ul>
+      <li>Generate text <b>one word at a time</b>, predicting the likely next word</li>
+      <li>Draw on patterns learned during training</li>
+      <li>Can perform common language tasks</li>
+    </ul>
+  </div>
 </div>
-<div class="deck-link">Go deeper →
-<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/#/minute-homework-where-am-i-wasting-tokens">5-minute homework: where am I wasting tokens?</a>
-<a href="https://code.claude.com/docs/en/costs">Claude Code: manage costs</a>
+<div class="takeaway">You don't need to remember this to use AI &mdash; the many different <b>features</b> out there just help you interact with these two tools correctly.</div>
+</div>
+```
+
+## But What About Reasoning Models?
+
+:::: {.columns .v-center-container}
+
+::: {.column width="50%" }
+
+{{< include ./img/reasoning-models.qmd >}}
+
+:::
+::: {.column width="50%" }
+
+```{=html}
+<div class="ds">
+<span class="tag t-model">MODEL</span>
+<h3 style="margin:8px 0 4px!important;font-size:27px!important;color:var(--navy)">Reasoning Models</h3>
+<ul>
+<li>Breaks a task into steps and reviews its own progress</li>
+<li>When connected to tools, it can gather additional information that improves its response</li>
+<li>The process is not necessarily linear &mdash; it may jump back and forth between steps</li>
+</ul>
+<div class="takeaway">Helps you improve your prompt</div>
+</div>
+```
+
+:::
+::::
+
+## What Does a Reasoning Model Prepare? The Context Window
+
+```{=html}
+<div class="ds im-2col" style="grid-template-columns:1.4fr 1fr">
+<div>
+<ul>
+<li>In most AI requests, much more information relevant for the task is gathered in addition to what the user provides.</li>
+<li>This is central to why AI performs so much better today than three years ago.</li>
+<li>Everything sent to the generative model is part of the <b>context window</b> &mdash; the human prompt is often only a small part of it.</li>
+<li>It may include the full content of project files, code outputs, and web searches. Managing the context window is central to productive and cost-effective AI use.</li>
+</ul>
+</div>
+<div><img src="./img/context-window.png" style="max-width:60%"></div>
+</div>
+```
+
+## Language Models Cannot Do Math
+
+### What is "3 x 7"?
+
+::: {.fragment}
+How many of you found the answer by:
+
+- Adding 7 three times: 7 + 7 = 14, and 14 + 7 = 21
+- Fetching the answer from memory
+:::
+
+::: {.fragment}
+
+### Language models fetch patterns from training
+LLMs can often answer "3 x 7" because the answer appears in many multiplication tables in their training data.
+
+However, the exact calculation "35 x 22" is unlikely to appear in the training data, so LLMs alone may produce an incorrect answer.
+
+How can AI platforms like ChatGPT still solve 35 x 22?
+:::
+
+## But How Can AI Platforms Do Math?
+
+AI products like ChatGPT or mAI are more than just language models. They can connect a model to tools and provide instructions on when to use them.
+
+::: {.fragment}
+
+The model recognizes the prompt as a math question, extracts the numbers and operator, and sends them to a calculator. The calculator's answer is added to the context. The updated context window (prompt + tool responses) becomes:
+
+```{=html}
+<pre style="background:#F5F8FA;border:1px solid #D5DDE5;border-radius:8px;padding:14px 18px;font-family:Inconsolata,monospace;font-size:19px;line-height:1.5;overflow-x:auto;white-space:pre;margin:10px 0 0">{
+  "human_prompt": "What is 35 x 22?",
+  "calculator_tool_answer": 770
+}</pre>
+```
+
+With the calculator's answer in context, the model can respond without doing the calculation itself: "35 times 22 is equal to 770."
+:::
+
+::: {.fragment}
+### Have you ever helped a child with math homework?
+
+Bob, Alice, and Tom each have 7 apples. How many apples do they have altogether?
+:::
+
+
+# Agents {background-color="#002A4F"}
+
+## So far we only talked about models
+
+```{=html}
+<div class="ds v-center-container">
+<ul>
+<li>A model alone is like a brain &mdash; or, as we've seen, a collection of brains</li>
+<li>Like an oracle you can visit to get an answer to a question, but you yourself need to know what to do with that answer</li>
+</ul>
+<div class="takeaway">What if we could give that brain <b>hands</b> to act on the world?</div>
+</div>
+```
+
+## Agents
+
+:::: {.columns .v-center-container}
+
+::: {.column width="50%" }
+
+```{=html}
+<div class="ds">
+<span class="tag t-agent">AGENT</span>
+<ul style="margin-top:8px">
+<li>An agent is also software that combines LLMs and tools.</li>
+<li>It uses reasoning models to review a request and decide which tools to use.</li>
+<li>But an agent typically has been given access to read and modify your data &mdash; such as the files in your project folder &mdash; and granted autonomy to use them.</li>
+<li>For example, a coding agent can read code files in the project folder and add relevant content to the context.</li>
+<li>Once the model has enough context, the agent generates a response or, for coding tasks, writes code in the project folder.</li>
+</ul>
+</div>
+```
+
+:::
+
+::: {.column width="50%" }
+
+{{< include ./img/reasoning-models.qmd >}}
+
+:::
+::::
+
+## Which agent is best?
+
+```{=html}
+<div class="ds">
+<p>A reasoning model needs generic tools &mdash; calculators, calendars, web search. An agent goes further: it combines reasoning models with tools that give them access to your files and content (hands), and uses that access to make your prompt even better.</p>
+<div style="display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;align-items:stretch;margin-top:10px">
+  <div></div>
+  <div class="sec-title" style="text-align:center;margin-top:0">General task</div>
+  <div class="sec-title" style="text-align:center;margin-top:0">Specific task</div>
+
+  <div class="sec-title" style="margin-top:0;display:flex;align-items:center;justify-content:center;text-align:center">Generic agent</div>
+  <div class="card" style="border-top-color:var(--navy)"><span class="sub">Proofreading text, summarizing text etc.</span></div>
+  <div class="card" style="border-top-color:var(--mid)"><span class="sub">Hallucinations!!</span></div>
+
+  <div class="sec-title" style="margin-top:0;display:flex;align-items:center;justify-content:center;text-align:center">Optimized agent</div>
+  <div class="card" style="border-top-color:var(--mid)"><span class="sub">Unnecessary if agent is expensive to run, but not wrong </span></div>
+  <div class="card" style="border-top-color:var(--ok)"><span class="sub">Coding agent for programming tasks, Microsoft Copilot for formatting Word documents, etc.</span></div>
+</div>
+
+<div class="kd-steps" style="margin-top:18px;font-size:22px">
+<div><span class="n">1</span><span>Task is <b>general</b>? &rarr; use a <b>generic agent</b>.</span></div>
+<div><span class="n">2</span><span>Task is <b>specific</b>, and an <b>optimized agent</b> for it already exists? &rarr; use that one.</span></div>
+<div><span class="n">3</span><span>Task is specific but no optimized agent exists? &rarr; onboard a generic agent to your task instead.</span></div>
+</div>
+
+<div class="takeaway">Claude is currently the best <b>generic</b> agent &mdash; but an agent optimized for a specific task is often better than any generic agent at that task.</div>
+<p class="note">This intuition has been the same since the first version of ChatGPT, despite every new feature since &mdash; and is likely to stay the same for new features too. Building this intuition is a better long-term investment than learning any one tool's features, since that tool will soon be replaced by a newer one.</p>
+</div>
+```
+
+# Onboarding agents {background-color="#002A4F"}
+
+## Memory Files and Skills: Overview
+
+```{=html}
+<div class="ds">
+<p>If memory files are concise prefixes added to every prompt sent to an agent, skills are detailed instructions the agent loads only when it judges them relevant.</p>
+<div class="dt" style="grid-template-columns:170px 1fr 1fr">
+  <div class="h"></div><div class="h">Memory file</div><div class="h">Skill</div>
+  <div class="tool">Analogy</div><div>The project briefing</div><div>The team's how-to manual</div>
+  <div class="tool">Scope</div><div>Specific to this project</div><div>Often reusable across other projects</div>
+  <div class="tool">When it's read</div><div>Every new chat, automatically</div><div>Only when the agent judges it relevant</div>
+  <div class="tool">What it holds</div><div>What's true about the project: language, folders, data rules, key variables</div><div>Step-by-step instructions for a recurring task or team protocol</div>
+  <div class="tool">Getting started</div><div>Write your own &mdash; but borrow structure from other projects' memory files as a template</div><div>Check whether your team or DECDI already published one before writing it from scratch</div>
+  <div class="tool" style="border-bottom:none">Typical file</div><div style="border-bottom:none"><code>CLAUDE.md</code> / <code>AGENTS.md</code></div><div style="border-bottom:none"><code>SKILL.md</code></div>
 </div>
 </div>
 ```
 
-# Reference slides {background-color="#002A4F"}
 
-## All the sessions in one place
 
-::: {.small-table}
-| Session | Series | Materials |
-|---|---|---|
-| Introduction to AI agents | Bootcamp, day 1 | [Slides](https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/intro-ai-agents/) |
-| Onboarding AI agents: memory files | Bootcamp, day 1 | [Slides](https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/onboarding-ai-agents/) |
-| Making AI agents work for you: good prompts and skills | Bootcamp, day 1 | [Slides](https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-agents-for-you/) |
-| Create a memory file and install a skill (hands-on) | Bootcamp, day 1 | [Slides](https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/create-a-memory-file/) |
-| AI onboarding: memory files and skills (exercises) | Onboarding | [Session page](https://dime-worldbank.github.io/ai-research-training/sessions/ai-skills-and-memory-files/) |
-| AI skills in action: from messy project to reproducibility package | Roadmap #1 · Bootcamp, day 3 | [Session page](https://dime-worldbank.github.io/ai-research-training/sessions/ai-skills-reproducibility/) · [Slides](https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/reproducibility-skill/) |
-| AI skills in action: from research files to presentation-ready slides | Roadmap #2 · Bootcamp, day 3 | [Slides](https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-3/ai-skills-slides/) |
-| How we use AI matters: ethics, governance and safe use | Roadmap #3 | [Slides](https://dime-worldbank.github.io/ai-research-training/sessions/ai-ethics-governance/) · [Bootcamp version](https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/ai-ethics/) |
-| Understand Claude Enterprise and other WB AI tools | Roadmap #4 | [Slides](https://dime-worldbank.github.io/ai-research-training/sessions/ai-claude-enterprise/) |
-| Using AI agents cost effectively | Roadmap #5 | [Slides](https://dime-worldbank.github.io/ai-research-training/sessions/ai-cost-efficiency/) |
+## What Do Language Models Know?
+
+```{=html}
+<div class="ds">
+<ul>
+<li>LLMs do not store facts in their neural-network memory; they only generate text by predicting likely sequences of words.</li>
+<li>They can produce factually correct answers when facts are statistically very common in their training data.</li>
+<li>Research questions typically lack universally valid correct answers that are commonly repeated online.</li>
+</ul>
+<div class="cards cols-2" style="grid-auto-rows:auto;margin-top:12px">
+  <div class="card c-prompt">
+    <span class="tag t-prompt">FACTUAL</span>
+    <h3 style="font-size:23px!important">General Factual Question</h3>
+    <div class="foot"><i>Prompt:</i> What is the capital of France?<br><i>AI answer:</i> The capital of France is &hellip;</div>
+  </div>
+  <div class="card c-prompt">
+    <span class="tag t-prompt">RESEARCH</span>
+    <h3 style="font-size:23px!important">Specific Research Question</h3>
+    <div class="foot"><i>Prompt:</i> What control variables are needed to make my regression valid?<br><i>AI answer:</i> You need to control for &hellip;</div>
+  </div>
+</div>
+<p class="note" style="margin-top:12px">It's very similar to asking what an AI can do versus an intern or an RA.</p>
+</div>
+```
+
+## Populating the Context Window
+
+```{=html}
+<div class="ds im-2col" style="grid-template-columns:1.6fr 1fr">
+<div>
+<ul>
+<li>The agent is new to your project every request &mdash; it doesn't know the language, where files live, or anything else until it gathers that context.</li>
+<li>It can search and gather that context itself, but doing so every time is <b>token-expensive</b>, <b>non-deterministic</b> (it may gather different context each time), and still <b>incomplete</b> (not everything relevant lives in the project files).</li>
+</ul>
+<div class="takeaway">Agents have features for humans to provide context in an efficient and predictable way. We should use them.</div>
+</div>
+<div><img src="./img/context-window-no-memory.png" style="max-width:100%"></div>
+</div>
+```
+
+## Memory Files - What to Put in Them?
+
+```{=html}
+<div class="ds im-2col" style="grid-template-columns:1.6fr 1fr">
+<div>
+<ul>
+<li>Think of the memory file as project-specific context that can be added to each new request.</li>
+<li>The agent will gather more context when relevant, while the memory file reduces the need to rediscover recurring information.</li>
+<li>A good memory file provides both: what the agent otherwise gathers for each request, and project-specific context that is not available in the project files.</li>
+</ul>
+</div>
+<div><img src="./img/context-window-memory.png" style="max-width:100%"></div>
+</div>
+```
+
+## Progressive Disclosure
+
+```{=html}
+<div class="ds">
+<ul>
+<li>Instructions can be loaded only when the agent deems them relevant.</li>
+<li>This is called <b>progressive disclosure</b>. It is central to skills, but not unique to them.</li>
+<li>We could write instuctions in the memory file for where the agent can find more information about something. For example, we by pointing to codebooks in the memory file. </li>
+<li>The agent will look into those files if it decides it needs that context for the current request. </li>
+</ul>
+</div>
+```
+
+```markdown
+### Input Datasets
+- `data/raw/census_2011.csv`:
+  - household demographics. Main variables: household ID and income.
+  - Full codebook: `data/raw/census_2011_codebook.csv`.
+```
+
+## Skills Format - Technical Requirements
+
+:::: {.columns .v-center-container}
+
+::: {.column width="65%" }
+
+```{=html}
+<div class="ds">
+<ul>
+<li>Skills are also files with natural-language content, similar to prompts and memory files.</li>
+<li>A skill requires "<i>frontmatter</i>" with at least a name and a description.</li>
+<li>The description should not include how the skill solves a task.</li>
+<li>The description's purpose is only to tell the agent when to use it and when not to use it.</li>
+<li>The content (everything but the frontmatter) contains the actual instructions and details for the skill.</li>
+</ul>
+</div>
+```
+
+```markdown
+---
+name: new-shiny-dash
+description: Use when setting up a new dashboard - use when Shiny or no specific
+  dashboard tool is specified
+---
+# New Shiny Dashboard Skill
+Always start from the templates in `templates/` and build toward one of the
+`examples/`. If not sure which example is the best fit, ask the user.
+Then populate it by [...]
+```
+
 :::
 
-::: {.small-text}
-Everything else: [AI for Research Roadmap](https://dime-worldbank.github.io/ai-research-training/roadmap/) · [AI-Enabled Research Bootcamp](https://dime-worldbank.github.io/ai-research-training/bootcamp/) · [FAQs](https://dime-worldbank.github.io/ai-research-training/faqs/)
+::: {.column width="35%" }
+![](./img/context-windows-skills.png)
 :::
 
-## Extra links
+::::
 
-::: {.small-table}
-| Resource | What it's for |
-|---|---|
-| [coding-agents-hub](https://github.com/dime-worldbank/coding-agents-hub) | Example memory files and skills to copy and adapt |
-| [Reproducibility skill](https://github.com/worldbank/wb-reproducible-research-repository/releases/latest/download/reproducibility-skill.zip) | Build and check a WB reproducibility package |
-| [Multi-root workspace guide](https://github.com/dime-worldbank/coding-agents-hub/blob/main/guides/multi-root-VSCode-workspace-setup.md) | Open code and data together in VS Code, when the agent needs the data (option 3) |
-| [data_inventory.do](https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/data_inventory.do) | Data outside the project: list every dataset and its variable names, no values (also .R and .py) |
-| [code_only_copy.py](https://github.com/dime-worldbank/ai-research-training/blob/main/sessions/ai-project-sprints/materials/agent-safe-data/code_only_copy.py) | Data inside the project: a code-only copy, with `data_inventory.csv` included |
-| [AI@WBG approved tools](https://ai.worldbankgroup.org/) | Current list of cleared tools |
-| [eServices license request](https://worldbankgroup.service-now.com/wbg/en/productivity-software-license-request?id=wbg_sc_catalog&sys_id=ebfd4d6693065210a2f6fd647aba10d7) | Request a new limit when you run out of credits |
-| [Claude Code: manage costs](https://code.claude.com/docs/en/costs) | Track and reduce your token use |
-:::
+# Thank You! Questions? {background-color="#002A4F"}
