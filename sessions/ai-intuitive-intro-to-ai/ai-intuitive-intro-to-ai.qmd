@@ -1,0 +1,815 @@
+---
+title: "Intuitive Intro to AI"
+subtitle: "Key concepts for confident AI-usage"
+author: "Kristoffer Bjärkefur"
+institute: "Impact Analytics, DECDI, The World Bank"
+date: 12-8-2026
+format:
+  decdi-revealjs:
+    output-file: index.html
+    footer: "AI Project Sprints · DECDI"
+    self-contained: true
+    slide-number: true
+    toc: false
+    logo: "_extensions/decdi/logos/COLOR_WB_DEC.png"
+    width: 1245
+    height: 700
+---
+
+## Where this fits in today
+
+```{=html}
+<style>
+/* ===== Design system: one color per concept, used on every slide =====
+   model = blue · agent = navy · memory file = orange · skill = purple · script/tools = green */
+.reveal{--navy:#002A4F;--blue:#2599CD;--green:#3F9C5A;--orange:#E8833A;--purple:#7A4FA8;--grey:#5B6B7A;--bg:#F5F8FA;--line:#D5DDE5;--ok:#1E7B4A;--mid:#B9651B;--bad:#C0392B}
+.ds{font-family:Lato,sans-serif;color:#1A1A1A;text-align:left;font-size:25px;line-height:1.35}
+.ds b,.ds strong{color:var(--navy)}
+.tag{display:inline-block;font-family:Lato,sans-serif;font-size:15px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:3px 9px;border-radius:3px;line-height:1.3;vertical-align:middle;background:var(--grey)}
+.t-model{background:var(--blue)}.t-agent{background:var(--navy)}.t-mem{background:var(--orange)}.t-skill{background:var(--purple)}.t-script{background:var(--green)}.t-prompt{background:var(--grey)}
+.cards{display:grid;gap:14px;grid-auto-rows:1fr}
+.cols-2{grid-template-columns:repeat(2,1fr)}.cols-3{grid-template-columns:repeat(3,1fr)}.cols-4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--bg);border-radius:10px;padding:16px 18px;border-top:6px solid var(--navy);display:flex;flex-direction:column;gap:6px}
+.card h3{font-family:Lato,sans-serif;margin:0!important;font-size:27px!important;font-weight:800;color:var(--navy);line-height:1.2;text-transform:none}
+.card .sub{font-size:20px;color:var(--grey)}
+.card>.tag,.tier>.tag{align-self:flex-start}
+.card .foot{margin-top:auto;font-size:19px}
+.c-model{border-color:var(--blue)}.c-agent{border-color:var(--navy)}.c-mem{border-color:var(--orange)}.c-skill{border-color:var(--purple)}.c-script{border-color:var(--green)}.c-prompt{border-color:var(--grey)}
+.c-ok{border-color:var(--ok)}.c-mid{border-color:var(--mid)}.c-bad{border-color:var(--bad)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;font-size:21px;flex:0 0 34px}
+.takeaway{margin-top:16px;background:var(--navy);color:#fff;border-radius:10px;padding:12px 18px;font-size:26px;font-weight:700;text-align:center}
+.takeaway b{color:#9FD3EE}
+.note{font-size:19px;color:var(--grey);margin-top:10px}
+.ds ul{margin:4px 0 0 20px;padding:0}.ds li{margin:2px 0}
+.ds code{font-family:Inconsolata,monospace;color:#1A1A1A;background:#E8EDF2;padding:0 4px;border-radius:3px;font-size:.95em}
+.deck-link{font-size:18px;margin-top:12px;color:var(--grey)}
+.deck-link a{display:inline-block;background:#E6F3FA;border-radius:14px;padding:2px 10px;margin:2px 2px 0 0;text-decoration:none}
+.ok{color:var(--ok);font-weight:700}.mid{color:var(--mid);font-weight:700}.bad{color:var(--bad);font-weight:700}
+/* agenda */
+.agenda{display:flex;flex-direction:column;gap:8px;margin:6px 0 16px}
+.ag{display:grid;grid-template-columns:170px 1fr;align-items:center;background:var(--bg);border-radius:8px;padding:13px 18px;font-size:25px}
+.ag .time{font-weight:700;color:var(--grey);font-size:21px}
+.ag.here{background:var(--navy);color:#fff}.ag.here .time{color:#9FD3EE}.ag.here b{color:#fff}
+.ag.here .you{float:right;background:#E8833A;color:#fff;font-size:15px;font-weight:900;letter-spacing:.1em;padding:3px 9px;border-radius:3px}
+/* survey */
+.big-num{font-size:66px;font-weight:900;color:var(--navy);line-height:1;font-family:Lato,sans-serif}
+.bars{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+.bar-row{display:grid;grid-template-columns:420px 1fr 190px 230px;gap:10px;align-items:center;font-size:22px}
+.bar{height:26px;background:var(--blue);border-radius:4px;color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px}
+.bar-row .later{font-size:16px;text-align:left}
+.bar-row .later a{display:inline-block;background:#F3ECF3;color:#530153;border-radius:12px;padding:2px 10px;text-decoration:none;font-weight:600}
+.bar-head{font-size:15px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:.04em}
+.bar-row .where{font-size:18px;font-weight:700;color:var(--navy);background:#E6F3FA;border-radius:12px;padding:2px 10px;text-align:center}
+.sec-title{font-size:23px;font-weight:800;color:var(--navy);margin-top:16px}
+/* context window slide */
+.ctx{display:grid;grid-template-columns:1fr 40px 260px 40px 1fr;gap:10px;align-items:center}
+.ctx img{max-height:420px;margin:0!important}
+.ctx-col{display:flex;flex-direction:column;gap:9px}
+.ctx-h{font-size:16px;font-weight:900;letter-spacing:.1em;color:var(--grey);text-transform:uppercase}
+.mini{background:var(--bg);border-left:6px solid;border-radius:6px;padding:7px 11px;font-size:20px}
+.mini .tag{margin-bottom:3px}
+.arrow{font-size:37px;color:var(--blue);font-weight:900;text-align:center}
+/* ladder */
+.ladder{display:flex;flex-direction:column;gap:8px}
+.step{display:grid;grid-template-columns:420px 1fr;align-items:center;gap:14px;font-size:25px}
+.step .task{text-align:right;color:var(--grey);font-weight:700}
+.step .need{background:var(--bg);border-radius:8px;padding:9px 14px;display:flex;gap:10px;align-items:center;border-left:7px solid}
+.step:nth-child(1) .need{margin-right:320px}.step:nth-child(2) .need{margin-right:240px}.step:nth-child(3) .need{margin-right:160px}.step:nth-child(4) .need{margin-right:80px}
+/* examples */
+.ex-step{display:flex;gap:10px;align-items:flex-start;font-size:20px;line-height:1.35}
+.ex-step .tag{flex:0 0 130px;text-align:center;margin-top:2px}
+.ex-result{border-top:2px solid var(--line);padding-top:8px;font-size:20px}
+/* data table */
+.dt{display:grid;grid-template-columns:120px 1fr 1.25fr;font-size:22px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.dt>div{padding:9px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.dt .h{background:var(--navy);color:#fff;font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px}
+.dt .grp{font-weight:900;color:var(--navy);background:var(--bg)}
+.dt .tool{font-weight:700}
+/* tool game */
+.tool-game{max-width:960px;margin:20px auto 0;text-align:center;font-family:Lato,sans-serif}
+.tg-node{display:none}
+.tg-node.on{display:block;animation:tgIn .25s ease}
+@keyframes tgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tg-q{font-size:40px;font-weight:800;color:var(--navy);margin:10px 0 6px}
+.tg-hint{font-size:22px;color:var(--grey);margin-bottom:22px}
+.tg-btns{display:flex;gap:18px;justify-content:center}
+.tg-btn{font:inherit;font-size:26px;font-weight:700;padding:14px 30px;border-radius:8px;border:3px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.tg-btn:hover{background:var(--navy);color:#fff}
+.tg-result{border-radius:10px;padding:18px 24px;font-size:26px;text-align:left;margin-top:6px}
+.tg-result strong{display:block;font-size:35px;margin-bottom:6px}
+.tg-result.blue{background:#E6F3FA;border-left:10px solid var(--blue)}
+.tg-result.orange{background:#FDF0E6;border-left:10px solid var(--orange)}
+.tg-result.red{background:#FBEAEA;border-left:10px solid var(--bad)}
+.tg-path{font-size:19px;color:var(--grey);min-height:28px;margin-bottom:4px}
+.tg-path span{background:#EEF2F5;border-radius:12px;padding:3px 12px;margin:0 4px}
+.tg-reset{font:inherit;font-size:19px;margin-top:18px;background:none;border:none;color:var(--blue);cursor:pointer;text-decoration:underline}
+.warn{background:#FBEAEA;border-left:8px solid var(--bad);border-radius:8px;padding:10px 16px;font-size:21px;margin-top:22px}
+/* model tiers */
+.tiers{display:grid;grid-template-columns:1fr 1.15fr 1.3fr;gap:14px;align-items:end}
+.tier{border-radius:10px;background:var(--bg);border-top:8px solid var(--blue);padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:21px}
+.tier:nth-child(1){min-height:250px}.tier:nth-child(2){min-height:300px;border-top-color:var(--navy);background:#EEF3F8}.tier:nth-child(3){min-height:350px}
+.tier h3{margin:0!important;font-size:33px!important;color:var(--navy)}
+.tier .models{font-weight:800;color:var(--blue)}
+.tier .ex{font-size:19px;color:#333;border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+/* checklists and prompt */
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{background:var(--bg);border-radius:8px;padding:11px 14px;font-size:22px;display:flex;gap:10px;align-items:flex-start}
+.chk .box{flex:0 0 22px;height:22px;border:3px solid var(--navy);border-radius:4px;margin-top:2px}
+.prompt-box{background:var(--bg);border-left:8px solid #530153;padding:14px 18px;font-size:21px;line-height:1.45;border-radius:6px;font-family:Lato,sans-serif;text-align:left}
+.small-text{font-size:.75em}
+.small-table table{font-size:.72em}
+.small-table td,.small-table th{padding:.3em .5em !important}
+/* ===== Concept slides ===== */
+.kg{font-family:Lato,sans-serif;color:#1A1A1A;text-align:left;font-size:22px;line-height:1.3;display:grid;grid-template-columns:200px 1fr 330px;gap:0;border-radius:10px;overflow:hidden;border:1px solid #D5DDE5}
+.kg>div{padding:22px 18px;border-bottom:1px solid #D5DDE5;display:flex;align-items:center}
+.kg-term{flex-direction:column;align-items:flex-start!important;justify-content:center}
+.kg>.kg-h{background:#002A4F;color:#fff;font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px}
+.kg>div:nth-last-child(-n+3){border-bottom:none}
+.kg-term{font-weight:900;font-size:25px;border-left:8px solid}
+.kg-term small{font-weight:400;font-size:15px;color:#5B6B7A;font-style:italic}
+.kg-ex{background:#F5F8FA;font-size:19px}
+.kg-ex code{font-family:Inconsolata,monospace;font-size:19px;color:#1A1A1A;background:none}
+.kg b{color:#002A4F}
+.kg-model{border-color:#2599CD;color:#2599CD}
+.kg-agent{border-color:#002A4F;color:#002A4F}
+.kg-mem{border-color:#E8833A;color:#E8833A}
+.kg-skill{border-color:#7A4FA8;color:#7A4FA8}
+.kc{margin-top:18px;--navy:#002A4F;--blue:#2599CD;--green:#3F9C5A;--orange:#E8833A;font-family:Lato,sans-serif;color:#1A1A1A;text-align:left;font-size:22px;line-height:1.3}
+.kc b{color:var(--navy)}
+.kc-tag{display:inline-block;align-self:flex-start;font-size:16px;font-weight:900;letter-spacing:.12em;color:#fff;padding:2px 10px;border-radius:3px;margin-bottom:5px}
+.kc-lead{font-size:26px;margin:0 0 13px}
+.kc-folder{border:2px dashed #9AA8B5;border-radius:16px;padding:39px 18px 18px;position:relative;background:#FBFCFD}
+.kc-folder-label{white-space:nowrap;position:absolute;top:-17px;left:21px;background:#fff;padding:0 10px;font-weight:700;color:#5B6B7A;font-size:21px}
+.kc-row{display:flex;gap:18px;align-items:stretch}
+/* Agent = model + tools, working in a loop */
+.kc-agent{flex:1.75;display:flex;flex-direction:column;border:3px solid var(--navy);border-radius:13px;padding:13px 16px;background:#EEF3F8;transition:all .3s}
+.kc-agent .kc-tag{background:var(--navy)}
+.kc-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kc-head-ex{font-size:20px;color:#333}
+.kc-inner{flex:1;display:flex;gap:13px;align-items:stretch;margin:8px 0 10px}
+.kc-box{flex:1;display:flex;flex-direction:column;justify-content:center;background:#fff;border-radius:10px;padding:10px 13px;border-left:8px solid}
+.kc-model{border-color:var(--blue)}.kc-model .kc-tag{background:var(--blue)}
+.kc-tools{border-color:var(--green)}.kc-tools .kc-tag{background:var(--green)}
+.kc-plus{align-self:center;font-size:39px;font-weight:900;color:var(--navy)}
+.kc-big{font-size:25px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.kc-small{font-size:18px;color:#555;margin-top:5px}
+.kc-tools ul{margin:2px 0 0 23px;padding:0}.kc-tools li{margin:0}
+.kc-loop{text-align:center;font-size:21px;font-weight:700;color:var(--navy);background:#fff;border-radius:26px;padding:5px 13px}
+/* Files the agent reads */
+.kc-files{flex:1;display:flex;flex-direction:column;gap:16px}
+.kc-file{flex:1;position:relative;background:#fff;border:2px solid;border-radius:10px;padding:10px 13px 10px 16px}
+.kc-file .kc-fname{display:block;margin-bottom:2px;font-family:Inconsolata,monospace;font-size:21px;font-weight:700}
+.kc-file::before{content:"◀";position:absolute;left:-22px;top:42%;font-size:20px}
+.kc-mem{border-color:var(--orange)}.kc-mem .kc-tag{background:var(--orange)}.kc-mem::before{color:var(--orange)}
+.kc-skill{border-color:#7A4FA8}.kc-skill .kc-tag{background:#7A4FA8}.kc-skill::before{color:#7A4FA8}
+.kc-when{font-size:18px;font-weight:700;margin-top:5px}
+.kc-mem .kc-when{color:var(--orange)}.kc-skill .kc-when{color:#7A4FA8}
+.kc-ra{font-size:18px;font-style:italic;color:#5B6B7A;margin-top:3px}
+.kc-take{margin-top:16px;font-size:23px;text-align:center}
+/* Build-up: the agent frame appears around the model (works with fragments on or off) */
+.kc-agent.fragment.custom:not(.visible){border-color:transparent;background:transparent}
+.kc-agent.fragment.custom:not(.visible) .kc-hide{opacity:0}
+.kc-hide{transition:opacity .3s}
+.kx{font-family:Lato,sans-serif;color:#1A1A1A;text-align:left;font-size:21px;line-height:1.3;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.kx b{color:#002A4F}
+.kx-col{border-radius:12px;padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.kx-chat{background:#F5F8FA;border:2px solid #C9D3DC}
+.kx-agent{background:#EEF3F8;border:3px solid #002A4F}
+.kx-title{font-size:25px;font-weight:900;color:#002A4F}
+.kx-title small{display:block;font-size:15px;font-weight:400;color:#5B6B7A}
+.kx-step{display:flex;align-items:center;gap:10px;background:#fff;border-radius:8px;padding:11px 12px}
+.kx-who{flex:0 0 92px;font-size:13px;font-weight:900;letter-spacing:.08em;color:#fff;text-align:center;border-radius:4px;padding:3px 0}
+.kx-you{background:#5B6B7A}.kx-mod{background:#2599CD}.kx-ag{background:#002A4F}
+.kx-arrow{text-align:center;color:#9AA8B5;font-size:17px;line-height:.6}
+.kx-loop{border:2px dashed #2599CD;border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;gap:6px;position:relative}
+.kx-loop-label{font-size:14px;font-weight:700;color:#2599CD;text-align:right}
+.kx-bottom{margin-top:auto;font-size:20px;font-weight:700;padding:8px 12px;border-radius:8px;text-align:center}
+.kx-chat .kx-bottom{background:#E3E8ED;color:#3A4A5A}
+.kx-agent .kx-bottom{background:#002A4F;color:#fff}
+.kx-note{grid-column:1/3;font-size:19px;color:#5B6B7A;text-align:center;margin-top:-6px}
+</style>
+
+<div class="ds">
+<div class="agenda">
+  <div class="ag here"><span class="time">10:45 – 11:15</span><span><b>Intuitive introduction to AI</b> <span class="you">YOU ARE HERE</span></span></div>
+  <div class="ag"><span class="time">11:15 – 12:00</span><span>Hands-on 1: <b>Planning</b> in your group</span></div>
+  <div class="ag"><span class="time">12:45 – 14:00</span><span>Hands-on 2: <b>Building</b></span></div>
+  <div class="ag"><span class="time">14:00 – 14:20</span><span>Cost &amp; efficiency audit</span></div>
+  <div class="ag"><span class="time">14:20 – 15:15</span><span>Reflections · DECDI standards · Next steps</span></div>
+</div>
+<ul>
+  <li>A <b>reminder/introduction to a few key concepts</b>, based on what you told us in the intake form</li>
+  <li>To go deeper, see past sessions in the <a href="https://dime-worldbank.github.io/ai-research-training/roadmap/">AI for Research Roadmap</a> and the <a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/">AI-Enabled Research Bootcamp</a></li>
+</ul>
+</div>
+```
+
+# So many tools! How can I ever learn them all?
+
+* There are indeed a lot of AI-features with different names.
+* They are all combinations of two technologies. Two types of large language models.
+* By having an intuition for these two tools, you can understand most AI features quickly. 
+* As these many features are just different ways of interacting with these two types of technologies.
+
+# The two types of large language models
+
+```{=html}
+<div class="ds">
+<div class="cards cols-2" style="grid-auto-rows:auto">
+  <div class="card" style="border-top-color:var(--blue)">
+    <span class="tag t-model">MODEL</span>
+    <h3>Embedding Models</h3>
+    <ul>
+      <li>Represent the <b>meaning of text as numbers</b>, which is useful for comparing text for similarity, finding facts in a text, and identifying missing information</li>
+      <li>Do not generate text by themselves</li>
+    </ul>
+  </div>
+  <div class="card" style="border-top-color:var(--green)">
+    <span class="tag t-model" style="background:var(--green)">MODEL</span>
+    <h3>Generative Models</h3>
+    <ul>
+      <li>Generate text <b>one word at a time</b>, predicting the likely next word</li>
+      <li>Draw on patterns learned during training</li>
+      <li>Can perform common language tasks</li>
+    </ul>
+  </div>
+</div>
+<p class="note" style="margin-top:12px">When you ask an AI to generate an image, it uses a generative image model &mdash; so this is not an exhaustive list of AI models. But for any task that only involves text, this is all that's used.</p>
+</div>
+```
+
+# Intuition for Embedding Models {background-color="#002A4F"}
+
+## A computer can only think in numbers
+
+```{=html}
+<style>
+.im-wrap{font-family:Lato,sans-serif;color:#1A1A1A;text-align:left;font-size:23px;line-height:1.35}
+.im-wrap b{color:var(--navy)}
+.im-wrap code{font-family:Inconsolata,monospace;background:#E8EDF2;padding:0 4px;border-radius:3px;font-size:.85em}
+.im-2col{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.im-lesson{margin-top:16px;background:var(--navy);color:#fff;border-radius:10px;padding:10px 18px;font-size:23px;font-weight:700;text-align:center}
+.im-lesson b{color:#9FD3EE}
+.im-table{display:grid;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:20px;margin-top:6px}
+.im-table>div{padding:7px 10px;border-bottom:1px solid var(--line);background:#fff;text-align:center;display:flex;align-items:center;justify-content:center;min-height:30px}
+.im-table.tall>div{min-height:45px}
+.im-table .h{background:var(--navy);color:#fff;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+.im-table .ans{background:#FDF0E6;font-weight:800;color:#9A4A0E}
+.im-swatch{width:100%;max-width:220px;height:140px;border-radius:10px;margin:0 auto;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.im-flow{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:14px}
+.im-flow .box{background:var(--bg);border-radius:10px;padding:12px 16px;font-size:19px;text-align:center;border-top:6px solid var(--blue);min-width:120px}
+.im-flow .arrow{font-size:28px;color:var(--navy);font-weight:900}
+.im-icon{display:block;font-size:40px;line-height:1.4;margin-bottom:2px}
+.im-vec{font-family:Inconsolata,monospace;font-size:13px;color:#333;background:#EEF1F4;border-radius:5px;padding:6px 8px;word-break:break-all}
+.im-scatter{position:relative;width:100%;max-width:380px;height:340px;margin:0 auto}
+.im-scatter::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--navy)}
+.im-scatter::after{content:"";position:absolute;top:50%;left:0;right:0;height:2px;background:var(--navy)}
+.im-scatter .pt{position:absolute;font-size:17px;font-weight:800;color:var(--navy);transform:translate(-50%,-50%);white-space:nowrap}
+.im-scatter .axis-lbl{position:absolute;font-size:14px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:.05em}
+.im-scatter .tick{position:absolute;font-size:12px;font-weight:700;color:var(--grey)}
+.im-scatter .arrow-tip{position:absolute;font-size:14px;color:var(--navy);line-height:1}
+.im-eq{font-size:42px;font-weight:900;color:var(--navy);text-align:center;margin:24px 0}
+.im-eq .op{color:var(--grey);margin:0 8px}
+.im-bars{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.im-bar-row{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;font-size:19px}
+.im-bar{height:22px;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:13px;font-weight:800}
+.im-bar.top{background:#C8A415}
+.im-bar.rest{background:var(--blue)}
+</style>
+<div class="im-wrap">
+<div class="im-2col">
+<div>
+<p><b>Numerical concepts</b> &mdash; blood sugar, income, age &mdash; a computer can use as they are.</p>
+<p><b>Binary concepts</b> &mdash; "born in Sweden", "lives in a city", "vaccinated" &mdash; have no natural number. We use a general trick: <b>dummy variables</b>, 1 or 0.</p>
+</div>
+<div class="im-table" style="grid-template-columns:repeat(4,1fr)">
+<div class="h">Age</div><div class="h">Income</div><div class="h">Lives in a city</div><div class="h">Vaccinated</div>
+<div>25</div><div>25000</div><div>1</div><div>0</div>
+<div>42</div><div>45200</div><div>1</div><div>1</div>
+<div>31</div><div>33000</div><div>0</div><div>1</div>
+<div>38</div><div>37800</div><div>0</div><div>0</div>
+<div>29</div><div>30400</div><div>1</div><div>1</div>
+</div>
+</div>
+
+<p>But computers can work with much more than numbers. It can also handle colors, letters, etc. We just need a way to represent them numerically.</p>
+</div>
+
+```
+
+## How do we express a color numerically?
+
+```{=html}
+<div class="im-wrap v-center-container">
+<div class="im-2col">
+<div>
+<p>When we see this color, we get an idea of it &mdash; but can we express it <b>numerically</b>? We humans might not even agree on what exactly to call this specific shade of blue.</p>
+<p>But all computers will show the color on the slide regardless of what we humans would call this.</p>
+<p>As we know from kindergarten, every color is made of proportions of <b>red</b>, <b>green</b> and <b>blue</b>. <i>Proportion</i> is a naturally numerical concept.</p>
+</div>
+<div><div class="im-swatch" style="background:#3C6E96;max-width:none;width:100%;height:340px"></div></div>
+</div>
+</div>
+```
+
+## RGB: colors as vectors
+
+```{=html}
+<div class="im-wrap">
+<div class="im-2col">
+<div>
+<p>With 3 dimensions and values from 0 to 255, RGB can express 256&sup3; &asymp; <b>16.8 million colors</b> as vectors.</p>
+<p>The fourth color is 1/6 red, 2/6 green and 3/6 blue &mdash; this color was calculated by deciding on these proportions when preparing the presentation.</p>
+<p>Even though it was hard to see those exact proportions when looking only at the color, the proportions make intuitive sense to us when looking at the color itself.</p>
+
+</div>
+<div class="im-table tall" style="grid-template-columns:70px 70px 70px 1fr">
+<div class="h">Red</div><div class="h">Green</div><div class="h">Blue</div><div class="h">Result</div>
+<div>255</div><div>0</div><div>0</div><div style="background:rgb(255,0,0)"></div>
+<div>0</div><div>255</div><div>0</div><div style="background:rgb(0,255,0)"></div>
+<div>0</div><div>0</div><div>255</div><div style="background:rgb(0,0,255)"></div>
+<div>50</div><div>100</div><div>150</div><div style="background:rgb(50,100,150)"></div>
+</div>
+</div>
+<div class="im-lesson">Lesson 1: Non-numerical concepts can be represented with <b>vectors</b> that humans can intuitively accept, even when humans can't predict the vectors exactly.</div>
+</div>
+```
+
+## Embedding models: vectors for meaning
+
+```{=html}
+<div class="im-wrap">
+<p style="font-size:27px;font-weight:800;color:var(--navy)">"Embedding models are to semantics what RGB colors are to color."</p>
+<p>They sit at the core of language models: an embedding model turns a word, sentence or document into a <b>vector</b> representing its meaning &mdash; the same way RGB vectors represent a color.</p>
+<div class="im-flow">
+<div class="box"><span class="im-icon">📄 📊 📁</span>text / documents</div>
+<div class="arrow">→</div>
+<div class="box">embedding<br>model</div>
+<div class="arrow">→</div>
+<div class="box im-vec">0.00146, 0.00340,<br>-0.01302, -0.03340, …</div>
+</div>
+</div>
+```
+
+## Meaning has many dimensions
+
+```{=html}
+<div class="im-wrap">
+<div class="im-2col" style="align-items:stretch">
+<div style="display:flex;flex-direction:column;justify-content:space-around;gap:18px">
+<div style="text-align:center">
+<img src="img/rbg-diagram.png" style="max-height:150px;margin:0!important">
+<div class="note">RGB: 3 numeric dimensions of color</div>
+</div>
+<div class="im-scatter" style="max-width:260px;height:230px;margin:40px auto 0">
+<div class="axis-lbl" style="top:-29px;left:50%;transform:translateX(-50%)">Domestic ↑</div>
+<div class="axis-lbl" style="bottom:calc(46% + 14px);right:-66px">Animal →</div>
+<div class="arrow-tip" style="left:50%;top:-14px;transform:translateX(-50%)">▲</div>
+<div class="arrow-tip" style="left:100%;top:50%;transform:translate(-30%,-50%)">▶</div>
+<div class="tick" style="left:calc(50% - 20px);top:0;transform:translateY(-50%)">1</div>
+<div class="tick" style="left:calc(50% - 26px);top:100%;transform:translateY(-50%)">-1</div>
+<div class="tick" style="left:0;top:calc(50% + 10px)">-1</div>
+<div class="tick" style="left:100%;top:calc(50% + 10px);transform:translateX(-100%)">1</div>
+<div class="pt" style="left:95%;top:5%">Dog</div>
+<div class="pt" style="left:25%;top:2.5%">Bed</div>
+<div class="pt" style="left:0%;top:47.5%">Aluminium</div>
+<div class="pt" style="left:20%;top:67.5%">Philosophy</div>
+<div class="pt" style="left:92.5%;top:65%">Tiger</div>
+<div class="pt" style="left:95%;top:92.5%">Whale</div>
+<div class="pt" style="left:22.5%;top:92.5%">Machine</div>
+</div>
+</div>
+<div>
+<p>We can easily intuitively understand vectors of the three RGB colors. While harder to understand, vectors produced by embeddings work similarly.</p>
+<p>Generative models such as GPT-5, Claude Opus etc. tend to be more well known than embedding models - but all generative models use embeddings internally to understand your prompt before generating an answer.</p>
+<p> There are many embedding models. A common one is <code>text-embedding-ada-002</code>. It has <b>1536 dimensions</b> so we will use that in our examples.<p/>
+<p>Each dimension is a direction of meaning. Values act like correlations: 1 = exactly this meaning, -1 = the opposite, 0 = no relation.</p>
+<p>With 15 decimals, there are about (10<sup>15</sup>)<sup>1536</sup> possible vectors &mdash; vastly more than RGB's ~17 million colors.</p>
+</div>
+</div>
+</div>
+```
+
+## Math on meaning: king &minus; man + woman = ?
+
+```{=html}
+<div class="im-wrap">
+<p>If we embed "king", "man" and "woman" and plug their vectors into this equation, what does V<sub>?</sub> represent?</p>
+<div class="im-eq">V<sub>king</sub> <span class="op">&minus;</span> V<sub>man</sub> <span class="op">+</span> V<sub>woman</sub> <span class="op">=</span> V<sub>?</sub></div>
+<p class="fragment" style="font-size:25px">The answer is <b>nothing</b> &mdash; with (10<sup>15</sup>)<sup>1536</sup> possible vectors and only ~200,000 English words, it's like picking a random point in the universe and expecting a solar system to sit exactly there.</p>
+<div class="im-lesson fragment">Lesson 2: Every word corresponds to a vector, but very few of the possible vectors represent an actual word.</div>
+</div>
+```
+
+## Finding the nearest word
+
+```{=html}
+<div class="im-wrap">
+<p>We can embed all 200,000 English words and find the one closest to V<sub>?</sub> &mdash; which solar system did we land closest to?</p>
+<div class="im-bars">
+<div class="im-bar-row"><span>queen</span><div class="im-bar top" style="width:96%">0.72</div></div>
+<div class="im-bar-row"><span>monarch</span><div class="im-bar rest" style="width:85%">0.64</div></div>
+<div class="im-bar-row"><span>princess</span><div class="im-bar rest" style="width:83%">0.62</div></div>
+<div class="im-bar-row"><span>prince</span><div class="im-bar rest" style="width:77%">0.58</div></div>
+<div class="im-bar-row"><span>kings</span><div class="im-bar rest" style="width:75%">0.56</div></div>
+<div class="im-bar-row"><span>sultan</span><div class="im-bar rest" style="width:71%">0.53</div></div>
+</div>
+<p>In practice, we often embed many words, such as a sentence or a text, at the time, but the principle is exactly the same.</p>
+<div class="im-lesson">Lesson 3: Even a vector that matches no specific word can be used to find <b>semantically similar</b> words.</div>
+</div>
+```
+
+# Intuition for Generative Models {background-color="#002A4F"}
+
+## Predict the next number
+
+```{=html}
+<div class="im-wrap">
+<p>Can we predict the next value in a sequence of naturally numerical values?</p>
+<div class="im-table" style="grid-template-columns:50px repeat(7,1fr)">
+<div class="h">A</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div class="ans fragment">7</div>
+<div class="h">B</div><div>2</div><div>3</div><div>5</div><div>7</div><div>11</div><div>13</div><div class="ans fragment">17</div>
+<div class="h">C</div><div>1</div><div>1</div><div>2</div><div>3</div><div>5</div><div>8</div><div class="ans fragment">13</div>
+</div>
+</div>
+```
+
+## Predict the next color
+
+```{=html}
+<div class="im-wrap">
+<p>Can we predict the next <b>vector</b> in a sequence representing something non-numeric?</p>
+<div class="im-table" style="grid-template-columns:50px repeat(7,1fr)">
+<div class="h">R</div><div>0</div><div>25</div><div>50</div><div>75</div><div>100</div><div>125</div><div class="ans fragment">150</div>
+<div class="h">G</div><div>200</div><div>200</div><div>200</div><div>200</div><div>200</div><div>200</div><div class="ans fragment">200</div>
+<div class="h">B</div><div>255</div><div>128</div><div>64</div><div>32</div><div>16</div><div>8</div><div class="ans fragment">4</div>
+<div class="h">Color</div>
+<div style="background:rgb(0,200,255)"></div><div style="background:rgb(25,200,128)"></div><div style="background:rgb(50,200,64)"></div>
+<div style="background:rgb(75,200,32)"></div><div style="background:rgb(100,200,16)"></div><div style="background:rgb(125,200,8)"></div>
+<div class="fragment" style="background:rgb(150,200,4)"></div>
+</div>
+</div>
+
+```
+
+
+::: {.fragment}
+```{=html}
+<div class="im-lesson">Lesson 4: We have seen that we can enumerate the meaning of words, and that we can predict the next <b>vector</b> of non-numeric colors in a sequence. But can we combine these two to predict words?</div>
+```
+:::
+
+
+## Predict the next word
+
+```{=html}
+<div class="im-wrap">
+<p style="font-size:26px;font-weight:800;color:var(--navy)">"The capital of France is &hellip;"</p>
+<p>Can we predict the next <b>semantic</b> vector, now in 1536 dimensions instead of 3?</p>
+<div class="im-table" style="grid-template-columns:60px repeat(4,1fr)">
+<div class="h"></div><div class="h">The capital</div><div class="h">of</div><div class="h">France</div><div class="h">is</div>
+<div>1</div><div class="im-vec">0.00146&hellip;</div><div class="im-vec">0.00340&hellip;</div><div class="im-vec">-0.01302&hellip;</div><div class="im-vec">-0.03934&hellip;</div>
+<div>2</div><div class="im-vec">-0.00949&hellip;</div><div class="im-vec">0.00349&hellip;</div><div class="im-vec">-0.01546&hellip;</div><div class="im-vec">0.00192&hellip;</div>
+<div>&vellip;</div><div>&vellip;</div><div>&vellip;</div><div>&vellip;</div><div>&vellip;</div>
+<div>1536</div><div class="im-vec">-0.00298&hellip;</div><div class="im-vec">0.83989&hellip;</div><div class="im-vec">0.21037&hellip;</div><div class="im-vec">0.42346&hellip;</div>
+</div>
+<p class="fragment" style="margin-top:14px">Same task as the color sequence &mdash; just far more dimensions. The nearest word to the predicted vector: <b>"Paris."</b></p>
+</div>
+```
+
+# Reasoning Models and Tools {background-color="#002A4F"}
+
+## Two Types of AI Models
+
+No matter how amazed we are by new AI capabilities, the Large Language Models (LLMs) behind every text-based AI feature can only do these two things &mdash; and that hasn't changed since the first release of ChatGPT.
+
+```{=html}
+<div class="ds">
+<div class="cards cols-2" style="grid-auto-rows:auto">
+  <div class="card" style="border-top-color:var(--blue)">
+    <span class="tag t-model">MODEL</span>
+    <h3>Embedding Models</h3>
+    <ul>
+      <li>Represent the <b>meaning of text as numbers</b>, which is useful for comparing text for similarity, finding facts in a text, and identifying missing information</li>
+      <li>Do not generate text by themselves</li>
+    </ul>
+  </div>
+  <div class="card" style="border-top-color:var(--green)">
+    <span class="tag t-model" style="background:var(--green)">MODEL</span>
+    <h3>Generative Models</h3>
+    <ul>
+      <li>Generate text <b>one word at a time</b>, predicting the likely next word</li>
+      <li>Draw on patterns learned during training</li>
+      <li>Can perform common language tasks</li>
+    </ul>
+  </div>
+</div>
+<div class="takeaway">You don't need to remember this to use AI &mdash; the many different <b>features</b> out there just help you interact with these two tools correctly.</div>
+</div>
+```
+
+## But What About Reasoning Models?
+
+:::: {.columns .v-center-container}
+
+::: {.column width="50%" }
+
+{{< include ./img/reasoning-models.qmd >}}
+
+:::
+::: {.column width="50%" }
+
+```{=html}
+<div class="ds">
+<span class="tag t-model">MODEL</span>
+<h3 style="margin:8px 0 4px!important;font-size:27px!important;color:var(--navy)">Reasoning Models</h3>
+<ul>
+<li>Breaks a task into steps and reviews its own progress</li>
+<li>When connected to tools, it can gather additional information that improves its response</li>
+<li>The process is not necessarily linear &mdash; it may jump back and forth between steps</li>
+</ul>
+<div class="takeaway">Helps you improve your prompt</div>
+</div>
+```
+
+:::
+::::
+
+## What Does a Reasoning Model Prepare? The Context Window
+
+```{=html}
+<div class="ds im-2col" style="grid-template-columns:1.4fr 1fr">
+<div>
+<ul>
+<li>In most AI requests, much more information relevant for the task is gathered in addition to what the user provides.</li>
+<li>This is central to why AI performs so much better today than three years ago.</li>
+<li>Everything sent to the generative model is part of the <b>context window</b> &mdash; the human prompt is often only a small part of it.</li>
+<li>It may include the full content of project files, code outputs, and web searches. Managing the context window is central to productive and cost-effective AI use.</li>
+</ul>
+</div>
+<div><img src="./img/context-window.png" style="max-width:60%"></div>
+</div>
+```
+
+## Language Models Cannot Do Math
+
+### What is "3 x 7"?
+
+::: {.fragment}
+How many of you found the answer by:
+
+- Adding 7 three times: 7 + 7 = 14, and 14 + 7 = 21
+- Fetching the answer from memory
+:::
+
+::: {.fragment}
+
+### Language models fetch patterns from training
+LLMs can often answer "3 x 7" because the answer appears in many multiplication tables in their training data.
+
+However, the exact calculation "35 x 22" is unlikely to appear in the training data, so LLMs alone may produce an incorrect answer.
+
+How can AI platforms like ChatGPT still solve 35 x 22?
+:::
+
+## But How Can AI Platforms Do Math?
+
+AI products like ChatGPT or mAI are more than just language models. They can connect a model to tools and provide instructions on when to use them.
+
+::: {.fragment}
+
+The model recognizes the prompt as a math question, extracts the numbers and operator, and sends them to a calculator. The calculator's answer is added to the context. The updated context window (prompt + tool responses) becomes:
+
+```{=html}
+<pre style="background:#F5F8FA;border:1px solid #D5DDE5;border-radius:8px;padding:14px 18px;font-family:Inconsolata,monospace;font-size:19px;line-height:1.5;overflow-x:auto;white-space:pre;margin:10px 0 0">{
+  "human_prompt": "What is 35 x 22?",
+  "calculator_tool_answer": 770
+}</pre>
+```
+
+With the calculator's answer in context, the model can respond without doing the calculation itself: "35 times 22 is equal to 770."
+:::
+
+::: {.fragment}
+### Have you ever helped a child with math homework?
+
+Bob, Alice, and Tom each have 7 apples. How many apples do they have altogether?
+:::
+
+
+# Agents {background-color="#002A4F"}
+
+## So far we only talked about models
+
+```{=html}
+<div class="ds v-center-container">
+<ul>
+<li>A model alone is like a brain &mdash; or, as we've seen, a collection of brains</li>
+<li>Like an oracle you can visit to get an answer to a question, but you yourself need to know what to do with that answer</li>
+</ul>
+<div class="takeaway">What if we could give that brain <b>hands</b> to act on the world?</div>
+</div>
+```
+
+## Agents
+
+:::: {.columns .v-center-container}
+
+::: {.column width="50%" }
+
+```{=html}
+<div class="ds">
+<span class="tag t-agent">AGENT</span>
+<ul style="margin-top:8px">
+<li>An agent is also software that combines LLMs and tools.</li>
+<li>It uses reasoning models to review a request and decide which tools to use.</li>
+<li>But an agent typically has been given access to read and modify your data &mdash; such as the files in your project folder &mdash; and granted autonomy to use them.</li>
+<li>For example, a coding agent can read code files in the project folder and add relevant content to the context.</li>
+<li>Once the model has enough context, the agent generates a response or, for coding tasks, writes code in the project folder.</li>
+</ul>
+</div>
+```
+
+:::
+
+::: {.column width="50%" }
+
+{{< include ./img/reasoning-models.qmd >}}
+
+:::
+::::
+
+## Which agent is best?
+
+```{=html}
+<div class="ds">
+<p>A reasoning model needs generic tools &mdash; calculators, calendars, web search. An agent goes further: it combines reasoning models with tools that give them access to your files and content (hands), and uses that access to make your prompt even better.</p>
+<div style="display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;align-items:stretch;margin-top:10px">
+  <div></div>
+  <div class="sec-title" style="text-align:center;margin-top:0">General task</div>
+  <div class="sec-title" style="text-align:center;margin-top:0">Specific task</div>
+
+  <div class="sec-title" style="margin-top:0;display:flex;align-items:center;justify-content:center;text-align:center">Generic agent</div>
+  <div class="card" style="border-top-color:var(--navy)"><span class="sub">Proofreading text, summarizing text etc.</span></div>
+  <div class="card" style="border-top-color:var(--mid)"><span class="sub">Hallucinations!!</span></div>
+
+  <div class="sec-title" style="margin-top:0;display:flex;align-items:center;justify-content:center;text-align:center">Optimized agent</div>
+  <div class="card" style="border-top-color:var(--mid)"><span class="sub">Unnecessary if agent is expensive to run, but not wrong </span></div>
+  <div class="card" style="border-top-color:var(--ok)"><span class="sub">Coding agent for programming tasks, Microsoft Copilot for formatting Word documents, etc.</span></div>
+</div>
+
+<div class="kd-steps" style="margin-top:18px;font-size:22px">
+<div><span class="n">1</span><span>Task is <b>general</b>? &rarr; use a <b>generic agent</b>.</span></div>
+<div><span class="n">2</span><span>Task is <b>specific</b>, and an <b>optimized agent</b> for it already exists? &rarr; use that one.</span></div>
+<div><span class="n">3</span><span>Task is specific but no optimized agent exists? &rarr; onboard a generic agent to your task instead.</span></div>
+</div>
+
+<div class="takeaway">Claude is currently the best <b>generic</b> agent &mdash; but an agent optimized for a specific task is often better than any generic agent at that task.</div>
+<p class="note">This intuition has been the same since the first version of ChatGPT, despite every new feature since &mdash; and is likely to stay the same for new features too. Building this intuition is a better long-term investment than learning any one tool's features, since that tool will soon be replaced by a newer one.</p>
+</div>
+```
+
+# Onboarding agents {background-color="#002A4F"}
+
+## Memory Files and Skills: Overview
+
+```{=html}
+<div class="ds">
+<p>If memory files are concise prefixes added to every prompt sent to an agent, skills are detailed instructions the agent loads only when it judges them relevant.</p>
+<div class="dt" style="grid-template-columns:170px 1fr 1fr">
+  <div class="h"></div><div class="h">Memory file</div><div class="h">Skill</div>
+  <div class="tool">Analogy</div><div>The project briefing</div><div>The team's how-to manual</div>
+  <div class="tool">Scope</div><div>Specific to this project</div><div>Often reusable across other projects</div>
+  <div class="tool">When it's read</div><div>Every new chat, automatically</div><div>Only when the agent judges it relevant</div>
+  <div class="tool">What it holds</div><div>What's true about the project: language, folders, data rules, key variables</div><div>Step-by-step instructions for a recurring task or team protocol</div>
+  <div class="tool">Getting started</div><div>Write your own &mdash; but borrow structure from other projects' memory files as a template</div><div>Check whether your team or DECDI already published one before writing it from scratch</div>
+  <div class="tool" style="border-bottom:none">Typical file</div><div style="border-bottom:none"><code>CLAUDE.md</code> / <code>AGENTS.md</code></div><div style="border-bottom:none"><code>SKILL.md</code></div>
+</div>
+</div>
+```
+
+
+
+## What Do Language Models Know?
+
+```{=html}
+<div class="ds">
+<ul>
+<li>LLMs do not store facts in their neural-network memory; they only generate text by predicting likely sequences of words.</li>
+<li>They can produce factually correct answers when facts are statistically very common in their training data.</li>
+<li>Research questions typically lack universally valid correct answers that are commonly repeated online.</li>
+</ul>
+<div class="cards cols-2" style="grid-auto-rows:auto;margin-top:12px">
+  <div class="card c-prompt">
+    <span class="tag t-prompt">FACTUAL</span>
+    <h3 style="font-size:23px!important">General Factual Question</h3>
+    <div class="foot"><i>Prompt:</i> What is the capital of France?<br><i>AI answer:</i> The capital of France is &hellip;</div>
+  </div>
+  <div class="card c-prompt">
+    <span class="tag t-prompt">RESEARCH</span>
+    <h3 style="font-size:23px!important">Specific Research Question</h3>
+    <div class="foot"><i>Prompt:</i> What control variables are needed to make my regression valid?<br><i>AI answer:</i> You need to control for &hellip;</div>
+  </div>
+</div>
+<p class="note" style="margin-top:12px">It's very similar to asking what an AI can do versus an intern or an RA.</p>
+</div>
+```
+
+## Populating the Context Window
+
+```{=html}
+<div class="ds im-2col" style="grid-template-columns:1.6fr 1fr">
+<div>
+<ul>
+<li>The agent is new to your project every request &mdash; it doesn't know the language, where files live, or anything else until it gathers that context.</li>
+<li>It can search and gather that context itself, but doing so every time is <b>token-expensive</b>, <b>non-deterministic</b> (it may gather different context each time), and still <b>incomplete</b> (not everything relevant lives in the project files).</li>
+</ul>
+<div class="takeaway">Agents have features for humans to provide context in an efficient and predictable way. We should use them.</div>
+</div>
+<div><img src="./img/context-window-no-memory.png" style="max-width:100%"></div>
+</div>
+```
+
+## Memory Files - What to Put in Them?
+
+```{=html}
+<div class="ds im-2col" style="grid-template-columns:1.6fr 1fr">
+<div>
+<ul>
+<li>Think of the memory file as project-specific context that can be added to each new request.</li>
+<li>The agent will gather more context when relevant, while the memory file reduces the need to rediscover recurring information.</li>
+<li>A good memory file provides both: what the agent otherwise gathers for each request, and project-specific context that is not available in the project files.</li>
+</ul>
+<div class="deck-link">Read more about memory files →
+<a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/onboarding-ai-agents/">Onboarding AI agents: memory files</a>
+</div>
+</div>
+<div><img src="./img/context-window-memory.png" style="max-width:100%"></div>
+</div>
+```
+
+## Progressive Disclosure
+
+```{=html}
+<div class="ds">
+<ul>
+<li>Instructions can be loaded only when the agent deems them relevant.</li>
+<li>This is called <b>progressive disclosure</b>. It is central to skills, but not unique to them.</li>
+<li>We could write instructions in the memory file for where the agent can find more information about something. For example, by pointing to codebooks in the memory file. </li>
+<li>The agent will look into those files if it decides it needs that context for the current request. </li>
+</ul>
+</div>
+```
+
+```markdown
+### Input Datasets
+- `data/raw/census_2011.csv`:
+  - household demographics. Main variables: household ID and income.
+  - Full codebook: `data/raw/census_2011_codebook.csv`.
+```
+
+## Skills Format - Technical Requirements
+
+:::: {.columns .v-center-container}
+
+::: {.column width="65%" }
+
+```{=html}
+<div class="ds">
+<ul>
+<li>Skills are also files with natural-language content, similar to prompts and memory files.</li>
+<li>A skill requires "<i>frontmatter</i>" with at least a name and a description.</li>
+<li>The description should not include how the skill solves a task.</li>
+<li>The description's purpose is only to tell the agent when to use it and when not to use it.</li>
+<li>The content (everything but the frontmatter) contains the actual instructions and details for the skill.</li>
+</ul>
+</div>
+```
+
+```markdown
+---
+name: new-shiny-dash
+description: Use when setting up a new dashboard - use when Shiny or no specific
+  dashboard tool is specified
+---
+# New Shiny Dashboard Skill
+Always start from the templates in `templates/` and build toward one of the
+`examples/`. If not sure which example is the best fit, ask the user.
+Then populate it by [...]
+```
+
+```{=html}
+<div class="ds"><div class="deck-link">Find all skills here →
+<a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library" target="_blank">Skills library</a>
+</div></div>
+```
+
+:::
+
+::: {.column width="35%" }
+![](./img/context-windows-skills.png)
+:::
+
+::::
+
+# Thank You! Questions? {background-color="#002A4F"}
