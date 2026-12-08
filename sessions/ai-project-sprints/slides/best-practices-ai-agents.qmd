@@ -71,10 +71,11 @@ format:
 .arrow{font-size:37px;color:var(--blue);font-weight:900;text-align:center}
 /* ladder */
 .ladder{display:flex;flex-direction:column;gap:8px}
+.step .tag{white-space:nowrap;flex-shrink:0}
 .step{display:grid;grid-template-columns:420px 1fr;align-items:center;gap:14px;font-size:25px}
 .step .task{text-align:right;color:var(--grey);font-weight:700}
 .step .need{background:var(--bg);border-radius:8px;padding:9px 14px;display:flex;gap:10px;align-items:center;border-left:7px solid}
-.step:nth-child(1) .need{margin-right:320px}.step:nth-child(2) .need{margin-right:240px}.step:nth-child(3) .need{margin-right:160px}.step:nth-child(4) .need{margin-right:80px}
+.step:nth-child(1) .need{margin-right:300px}.step:nth-child(2) .need{margin-right:240px}.step:nth-child(3) .need{margin-right:180px}.step:nth-child(4) .need{margin-right:120px}.step:nth-child(5) .need{margin-right:60px}
 /* examples */
 .ex-step{display:flex;gap:10px;align-items:flex-start;font-size:20px;line-height:1.35}
 .ex-step .tag{flex:0 0 130px;text-align:center;margin-top:2px}
@@ -201,6 +202,9 @@ format:
   <li>A <b>reminder/introduction to a few key concepts</b>, based on what you told us in the intake form</li>
   <li>Every slide links to a past session in the <a href="https://dime-worldbank.github.io/ai-research-training/">AI for Research series</a>, where you can go deeper</li>
 </ul>
+<div class="deck-link" style="font-size:26px;margin-top:20px">Open these slides on your laptop →
+<a href="https://dime-worldbank.github.io/ai-research-training/sessions/ai-project-sprints/slides/" target="_blank">dime-worldbank.github.io/ai-research-training/sessions/ai-project-sprints/slides</a>
+</div>
 </div>
 ```
 
@@ -239,7 +243,7 @@ format:
 
   <div class="kg-term kg-model">Model<small>the brain</small></div>
   <div><span>The AI that <b>reads text and writes text</b>. On its own it can't open your files or run code.</span></div>
-  <div class="kg-ex"><span>Claude Haiku · Sonnet · Opus<br>GPT · Gemini</span></div>
+  <div class="kg-ex"><span>Claude Haiku · Sonnet · Opus<br>GPT Luna · Terra · Sol · Gemini</span></div>
 
   <div class="kg-term kg-agent">Agent<small>brain + hands</small></div>
   <div><span>Software that gives a model <b>tools</b>: it reads and edits files in your project, runs code, checks the result and tries again.</span></div>
@@ -357,9 +361,10 @@ format:
 <div class="ladder">
   <div class="step"><span class="task">A one-off task</span><div class="need" style="border-color:var(--grey)"><span class="tag t-prompt">Prompt</span> A good prompt, in plan mode</div></div>
   <div class="step fragment"><span class="task">A project you'll come back to</span><div class="need" style="border-color:var(--orange)"><span class="tag t-mem">+ Memory file</span> What's true about the project</div></div>
-  <div class="step fragment"><span class="task">A procedure you repeat across projects</span><div class="need" style="border-color:var(--purple)"><span class="tag t-skill">+ Skill</span> How your team does it</div></div>
+  <div class="step fragment"><span class="task">A procedure you repeat</span><div class="need" style="border-color:var(--purple)"><span class="tag t-skill">+ Skill</span> How your team does it (e.g. reproducibility)</div></div>
   <div class="step fragment"><span class="task">Something you rerun on new data</span><div class="need" style="border-color:var(--green)"><span class="tag t-script">+ Script</span> The agent writes it once, you run it (cost only to create the script)</div></div> 
-  <div class="step fragment"><span class="task">Needs model judgment every time</span><div class="need" style="border-color:var(--navy)"><span class="tag t-agent">+ Scheduled agent</span> Or an API call. Rare.</div></div>
+  <div class="step fragment"><span class="task">One step needs judgment each run</span><div class="need" style="border-color:var(--blue)"><span class="tag t-model">+ API call</span> The script calls the model only for that step</div></div>
+  <div class="step fragment"><span class="task">Works alone, picks its own steps</span><div class="need" style="border-color:var(--navy)"><span class="tag t-agent">+ Custom agent</span> Only when the steps above can't do it</div></div>
 </div>
 <div class="takeaway fragment">Most tasks need a <b>memory file</b>, a <b>skill</b> or a <b>script</b>, not a new agent.<br>
 <div class="deck-link">Go deeper →
@@ -377,17 +382,17 @@ format:
     <h3>"An agent that writes high-frequency checks"</h3>
     <div class="ex-step"><span class="tag t-mem">Memory file</span><span>For the survey project: folders, where the raw data and questionnaire live, ID variables, naming rules.</span></div>
     <div class="ex-step"><span class="tag t-prompt">Prompt</span><span>In plan mode: "Write <code>hfc.do</code> with these checks: duplicates on <code>hhid</code>, income outliers, survey duration, enumerator productivity. Output to <code>Outputs/hfc/</code>."</span></div>
-    <div class="ex-step"><span class="tag t-agent">Agent</span><span>Works from the questionnaire and a <b>data inventory</b> or the data depending on the tool and data classifiation see slide 12.. You review the plan, then the code.</span></div>
+    <div class="ex-step"><span class="tag t-agent">Agent</span><span>Works from the questionnaire and a <b>data inventory</b>, or from the data itself if your tool is cleared for it (<a href="#/which-tool-for-my-task-play-it">Which tool for my task?</a>). You review the plan, then the code.</span></div>
     <div class="ex-step"><span class="tag t-script">Script</span><span><b>You run it</b> every day on new data.</span></div>
     <div class="ex-result"><b>You end up with:</b> a memory file + a script. The <b>script</b> runs the checks every day, with no AI and zero tokens. Checks on every survey? Turn the prompt into a <span class="tag t-skill">Skill</span>: it helps the agent <b>write</b> the next survey's script, it doesn't run the checks.</div>
   </div>
   <div class="card c-agent">
     <h3>"Build the reproducibility package for my working paper"</h3>
     <div class="ex-step"><span class="tag" style="background:var(--bad)">Check first</span><span><b>Has someone already automated this?</b> Here, yes: a skill exists. Look before you build.</span></div>
-    <div class="ex-step"><span class="tag t-skill">Skill</span><span>Install the <b>WB reproducibility skill</b>. It already knows the standard: folders, main do-file, README, data availability statement.</span></div>
-    <div class="ex-step"><span class="tag t-prompt">Prompt</span><span>Just: "Prepare a reproducibility package for this project." <b>No memory file needed</b>: the skill brings the standard, its audit learns your project.</span></div>
-    <div class="ex-step"><span class="tag t-agent">Agent</span><span>Asks how your data is classified first (confidential → it works from a data inventory, never the data). Then audit → outline → build, <b>stopping for your approval</b> after each.</span></div>
-    <div class="ex-step"><span class="tag t-script">Script</span><span>The main do-file it builds. <b>You run it</b> end to end and compare the outputs to the paper.</span></div>
+    <div class="ex-step"><span class="tag t-skill">Skill</span><span>Install the <b>WB reproducibility skill</b>. It already knows the standard.</span></div>
+    <div class="ex-step"><span class="tag t-prompt">Prompt</span><span>Just: "Prepare a reproducibility package for this project."</span></div>
+    <div class="ex-step"><span class="tag t-agent">Agent</span><span>Runs the steps in the skill and <b>asks for your input</b> when it needs it.</span></div>
+    <div class="ex-step"><span class="tag t-script">Script</span><span>The main do-file it builds. <b>You run it</b> end to end.</span></div>
     <div class="ex-result"><b>You end up with:</b> a package that runs with one command. Someone already turned this procedure into a <span class="tag t-skill">Skill</span>: you just use it. 
   </div>
 </div>
@@ -669,7 +674,7 @@ format:
 
 ```{=html}
 <div class="ds">
-<div class="kd-sub"><b>Code + data workspace</b>, a last resort: some tasks need the <b>values</b>, not just the structure.</div>
+<div class="kd-sub"><b>Code + data workspace</b>: Some tasks need the <b>values</b>, not just the structure.</div>
 <div class="kd1">
   <div>
     <div class="kd-folders">
