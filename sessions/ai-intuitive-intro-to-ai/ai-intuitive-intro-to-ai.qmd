@@ -209,7 +209,7 @@ format:
 * There are indeed a lot of AI-features with different names.
 * They are all combinations of two technologies. Two types of large language models.
 * By having an intuition for these two tools, you can understand most AI features quickly. 
-* As these many features are just different ways interacting with these two types of technologies.
+* As these many features are just different ways of interacting with these two types of technologies.
 
 # The two types of large language models
 
@@ -380,8 +380,8 @@ format:
 </div>
 </div>
 <div>
-<p>We can easily intuitively understand vectors of thee three RGB colors. While harder to understand, vectors produced by embeddings work similarly.</p>
-<p>Generative models such as, GPT-5, Claude Opus etc. tend to be more well knows than embedding models - but all generative models use embeddings internally to understand your prompt before generating an answer.</p>
+<p>We can easily intuitively understand vectors of the three RGB colors. While harder to understand, vectors produced by embeddings work similarly.</p>
+<p>Generative models such as GPT-5, Claude Opus etc. tend to be more well known than embedding models - but all generative models use embeddings internally to understand your prompt before generating an answer.</p>
 <p> There are many embedding models. A common one is <code>text-embedding-ada-002</code>. It has <b>1536 dimensions</b> so we will use that in our examples.<p/>
 <p>Each dimension is a direction of meaning. Values act like correlations: 1 = exactly this meaning, -1 = the opposite, 0 = no relation.</p>
 <p>With 15 decimals, there are about (10<sup>15</sup>)<sup>1536</sup> possible vectors &mdash; vastly more than RGB's ~17 million colors.</p>
@@ -397,7 +397,7 @@ format:
 <p>If we embed "king", "man" and "woman" and plug their vectors into this equation, what does V<sub>?</sub> represent?</p>
 <div class="im-eq">V<sub>king</sub> <span class="op">&minus;</span> V<sub>man</sub> <span class="op">+</span> V<sub>woman</sub> <span class="op">=</span> V<sub>?</sub></div>
 <p class="fragment" style="font-size:25px">The answer is <b>nothing</b> &mdash; with (10<sup>15</sup>)<sup>1536</sup> possible vectors and only ~200,000 English words, it's like picking a random point in the universe and expecting a solar system to sit exactly there.</p>
-<div class="im-lesson fragment">Lesson 3: Every word corresponds to a vector, but very few of the possible vectors represent an actual word.</div>
+<div class="im-lesson fragment">Lesson 2: Every word corresponds to a vector, but very few of the possible vectors represent an actual word.</div>
 </div>
 ```
 
@@ -415,7 +415,7 @@ format:
 <div class="im-bar-row"><span>sultan</span><div class="im-bar rest" style="width:71%">0.53</div></div>
 </div>
 <p>In practice, we often embed many words, such as a sentence or a text, at the time, but the principle is exactly the same.</p>
-<div class="im-lesson">Lesson 4: Even a vector that matches no specific word can be used to find <b>semantically similar</b> words.</div>
+<div class="im-lesson">Lesson 3: Even a vector that matches no specific word can be used to find <b>semantically similar</b> words.</div>
 </div>
 ```
 
@@ -455,7 +455,7 @@ format:
 
 ::: {.fragment}
 ```{=html}
-<div class="im-lesson">Lesson 5: We have seen that we can enumerate the meaning of words, and that we can predict the next <b>vector</b> of non-numeric colors in a sequence. But can we combine these two to predict words?</div>
+<div class="im-lesson">Lesson 4: We have seen that we can enumerate the meaning of words, and that we can predict the next <b>vector</b> of non-numeric colors in a sequence. But can we combine these two to predict words?</div>
 ```
 :::
 
@@ -752,7 +752,7 @@ Bob, Alice, and Tom each have 7 apples. How many apples do they have altogether?
 <ul>
 <li>Instructions can be loaded only when the agent deems them relevant.</li>
 <li>This is called <b>progressive disclosure</b>. It is central to skills, but not unique to them.</li>
-<li>We could write instuctions in the memory file for where the agent can find more information about something. For example, we by pointing to codebooks in the memory file. </li>
+<li>We could write instructions in the memory file for where the agent can find more information about something. For example, by pointing to codebooks in the memory file. </li>
 <li>The agent will look into those files if it decides it needs that context for the current request. </li>
 </ul>
 </div>
