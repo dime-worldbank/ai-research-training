@@ -31,6 +31,7 @@ A hands-on day to apply the series to your own task, outside the eight core sess
 | Session | Date | Status |
 |---------|------|--------|
 | [AI Project Sprints]({{ '/sessions/ai-project-sprints/' | relative_url }}) | Dec 8 (makeup Jan 14) | **Available** &middot; [Slides →]({{ '/sessions/ai-project-sprints/slides/' | relative_url }}) |
+| Intuitive Introduction to AI | Dec 8 | **Available** &middot; [Slides →]({{ '/sessions/ai-intuitive-intro-to-ai/' | relative_url }}) |
 
 ## Onboarding series (delivered)
 

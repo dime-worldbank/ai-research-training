@@ -199,7 +199,7 @@ format:
 </div>
 <ul>
   <li>A <b>reminder/introduction to a few key concepts</b>, based on what you told us in the intake form</li>
-  <li>Every slide links to a past session in the <a href="https://dime-worldbank.github.io/ai-research-training/">AI for Research series</a>, where you can go deeper</li>
+  <li>To go deeper, see past sessions in the <a href="https://dime-worldbank.github.io/ai-research-training/roadmap/">AI for Research Roadmap</a> and the <a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/">AI-Enabled Research Bootcamp</a></li>
 </ul>
 </div>
 ```
@@ -740,6 +740,9 @@ Bob, Alice, and Tom each have 7 apples. How many apples do they have altogether?
 <li>The agent will gather more context when relevant, while the memory file reduces the need to rediscover recurring information.</li>
 <li>A good memory file provides both: what the agent otherwise gathers for each request, and project-specific context that is not available in the project files.</li>
 </ul>
+<div class="deck-link">Read more about memory files →
+<a href="https://dime-worldbank.github.io/ai-research-training/bootcamp/sessions/day-1/onboarding-ai-agents/">Onboarding AI agents: memory files</a>
+</div>
 </div>
 <div><img src="./img/context-window-memory.png" style="max-width:100%"></div>
 </div>
@@ -793,6 +796,12 @@ description: Use when setting up a new dashboard - use when Shiny or no specific
 Always start from the templates in `templates/` and build toward one of the
 `examples/`. If not sure which example is the best fit, ask the user.
 Then populate it by [...]
+```
+
+```{=html}
+<div class="ds"><div class="deck-link">Find all skills here →
+<a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library" target="_blank">Skills library</a>
+</div></div>
 ```
 
 :::
