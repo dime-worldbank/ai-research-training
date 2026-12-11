@@ -1,0 +1,1442 @@
+---
+title: "AI for Quantitative Surveys"
+subtitle: "Skills and tools across the survey lifecycle"
+author:
+  - "Roshni Khincha, Impact Analytics"
+date: "14 December, 2026"
+format:
+  revealjs:
+    width: 1280
+    height: 720
+    margin: 0.04
+    center: false
+    transition: none
+    slide-number: true
+    footer: "AI for Quantitative Surveys"
+    embed-resources: true
+    title-slide-attributes:
+      data-background-image: logo_dec.png
+      data-background-size: 230px
+      data-background-position: 51px 36px
+      data-background-repeat: no-repeat
+    include-in-header:
+      text: |
+        <style>
+        :root {
+          --purple: #530153; --purple-mid: #800280; --tint: #F4EAF4; --border: #E2E2E2;
+          --ink: #1A1A1A; --muted: #6B6B6B; --amber: #A6640C; --green: #1E8F5B;
+          --red: #C0392B; --lilac: #B974B9;
+        }
+        .reveal { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 19px; color: var(--ink); }
+        .reveal .slides { text-align: left; }
+        .reveal .slides section { padding: 0; }
+        .reveal h1, .reveal h2 {
+          font-family: Cambria, Caladea, Georgia, serif; font-weight: 700; color: var(--purple);
+          text-transform: none; letter-spacing: 0; line-height: 1.15; margin: 0 0 4px 0;
+        }
+        .reveal h2 { font-size: 43px; }
+        .reveal p { margin: 0 0 8px 0; line-height: 1.3; }
+        .reveal ul, .reveal ol { margin: 0 0 0 24px; display: block; }
+        .reveal li { margin-bottom: 8px; line-height: 1.3; }
+        .reveal a { color: var(--purple-mid); }
+        .reveal .footer, .reveal .footer p { font-size: 13px; color: var(--muted); }
+        .reveal .slide-number { font-size: 13px; color: var(--muted); background: none; }
+
+        /* Title slide */
+        .reveal .title-slide { text-align: left; }
+        .reveal .title-slide h1.title { font-size: 60px; margin-top: 190px; }
+        .reveal .title-slide .subtitle { font-size: 28px; font-style: italic; color: var(--muted); margin-bottom: 70px; }
+        .reveal .title-slide .author, .reveal .title-slide .date { font-size: 19px; color: var(--ink); }
+
+        /* Dividers and dark slides */
+        .reveal section.divider h1 { color: #fff; font-size: 52px; margin-top: 250px; }
+        .reveal .kicker { display: block; font-family: Calibri, Carlito, Arial, sans-serif; font-size: 15px;
+          font-weight: 700; letter-spacing: 4px; color: var(--lilac); margin-bottom: 14px; }
+        .reveal section.dark h2 { color: #fff; font-size: 48px; margin-top: 20px; }
+        .reveal section.dark .kicker { margin-top: 20px; }
+
+        /* Shared components */
+        .reveal .sub p { font-size: 21px; font-style: italic; color: var(--muted); margin: 0 0 16px 0; }
+        .reveal .stagelabel { display: block; font-family: Calibri, Carlito, Arial, sans-serif; font-size: 13px;
+          letter-spacing: 2px; color: var(--purple-mid); font-weight: 700; margin-bottom: 2px; }
+        .reveal .card { background: var(--tint); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; }
+        .reveal .caveat { background: var(--tint); border: 1px solid var(--border); border-radius: 10px;
+          padding: 12px 22px; margin-top: 16px; }
+        .reveal .caveat p { margin: 0; }
+        .reveal .caveat strong { color: var(--red); letter-spacing: 0.5px; margin-right: 6px; }
+        .reveal .caveat.purple strong { color: var(--purple); }
+        .reveal .colhead p { margin: 0 0 12px 0; font-size: 21px; font-weight: 700; letter-spacing: 1px; }
+        .reveal .colhead.green p { color: var(--green); }
+        .reveal .colhead.purple p { color: var(--purple); }
+        .reveal .pill { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1px; line-height: 1;
+          padding: 5px 14px; border-radius: 14px; color: #fff; white-space: nowrap; }
+        .reveal .pill.avail { background: var(--green); }
+        .reveal .pill.works { background: var(--amber); }
+        .reveal .pill.next { background: #6B6B6B; }
+        .reveal .pill.partner { background: var(--purple-mid); }
+        .reveal .pill.draft { background: #fff; color: var(--purple); border: 1.5px solid var(--purple); padding: 3.5px 12.5px; }
+        .reveal .letter { display: inline-flex; width: 38px; height: 38px; border-radius: 50%; background: var(--purple);
+          color: #fff; font: 700 18px Cambria, Caladea, Georgia, serif; align-items: center; justify-content: center;
+          margin-right: 12px; vertical-align: middle; }
+        .reveal .cardhead { display: flex; align-items: center; margin-bottom: 8px; }
+        .reveal .cardhead p { margin: 0; display: flex; align-items: center; font-weight: 700; color: var(--purple);
+          font-size: 19px; letter-spacing: 1px; }
+        .reveal .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .reveal .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .reveal .grid3 .card p, .reveal .grid2 .card p { margin: 0 0 8px 0; }
+
+        /* Stage slides */
+        .reveal .cols { display: flex; gap: 24px; align-items: stretch; }
+        .reveal .support { flex: 0 0 46%; background: var(--tint); border: 1px solid var(--border); border-radius: 10px;
+          padding: 18px 24px; min-height: 410px; }
+        .reveal .resources { flex: 1; }
+        .reveal .res { background: var(--tint); border: 1px solid var(--border); border-radius: 8px; padding: 10px 18px; margin-bottom: 9px; }
+        .reveal .res p:first-child { display: flex; justify-content: space-between; align-items: center; margin: 0 0 4px 0; }
+        .reveal .res p:last-child { margin: 0; font-size: 16px; color: var(--muted); line-height: 1.25; }
+        .reveal .res-name { font-weight: 700; color: var(--purple); font-size: 19px; }
+
+        /* Overview */
+        .reveal .stages { display: flex; gap: 16px; }
+        .reveal .stage-card { flex: 1; background: var(--tint); border: 1px solid var(--border); border-radius: 10px;
+          padding: 16px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; min-height: 392px; }
+        .reveal .stage-card p { margin: 0 0 10px 0; }
+        .reveal .stage-card .title { font-weight: 700; color: var(--purple); font-size: 19px; min-height: 52px; display: block; }
+        .reveal .stage-card .acts { font-size: 16px; line-height: 1.5; }
+        .reveal .stage-card .pills { margin-top: auto; }
+        .reveal .stage-card .pills p { display: flex; flex-direction: column; gap: 6px; align-items: center; margin: 0; }
+        .reveal .num { display: inline-flex; width: 46px; height: 46px; border-radius: 50%; background: var(--purple); color: #fff;
+          font: 700 20px Cambria, Caladea, Georgia, serif; align-items: center; justify-content: center; }
+        .reveal .legend p { font-size: 15px; color: var(--muted); margin: 12px 0 0 0; }
+        .reveal .legend strong { color: var(--purple); }
+
+        /* Matrix */
+        .reveal .matrix table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 8px; font-size: 16px; margin: 0; border: none; }
+        .reveal .matrix th { color: #fff; font-size: 12px; letter-spacing: 1px; text-align: center !important; padding: 6px 4px;
+          border-radius: 14px; border: none; }
+        .reveal .matrix th:nth-child(1) { background: none; }
+        .reveal .matrix th:nth-child(2) { background: var(--green); }
+        .reveal .matrix th:nth-child(3) { background: #fff; color: var(--purple); border: 1.5px solid var(--purple); }
+        .reveal .matrix th:nth-child(4) { background: var(--amber); }
+        .reveal .matrix th:nth-child(5) { background: #6B6B6B; }
+        .reveal .matrix td { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px;
+          vertical-align: middle; line-height: 1.3; height: 66px; }
+        .reveal .matrix td:nth-child(1) { background: var(--tint); font-weight: 700; color: var(--purple); width: 20%; }
+        .reveal .matrix td:not(:empty):not(:first-child) { background: var(--tint); }
+
+        /* Demo steps */
+        .reveal .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+        .reveal .step { background: var(--purple-mid); border-radius: 10px; padding: 22px 26px; color: #fff; min-height: 210px; }
+        .reveal .step p { margin: 0 0 10px 0; color: #fff; }
+        .reveal .step .n { font: 700 36px Cambria, Caladea, Georgia, serif; }
+        .reveal .step strong { font-size: 24px; }
+        .reveal .step p:last-child { color: var(--tint); font-size: 19px; }
+        .reveal .darknote p { font-style: italic; color: var(--tint); margin-top: 30px; }
+
+        /* Reading */
+        .reveal .refs ol { margin: 0; padding: 0; list-style-position: inside; }
+        .reveal .refs li { background: var(--tint); border: 1px solid var(--border); border-radius: 8px;
+          padding: 9px 16px; margin-bottom: 10px; font-size: 15px; line-height: 1.3; }
+
+        /* Closing */
+        .reveal section.closing h2 { font-size: 52px; margin-top: 240px; color: #fff; }
+        .reveal section.closing p { color: var(--tint); font-size: 19px; }
+
+        /* ---- v2 additions ---- */
+        .reveal code { color: var(--purple-mid); font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+        .reveal pre { width: 100%; margin: 12px 0; box-shadow: none; font-size: 17px; background: var(--tint);
+          border: 1px solid var(--border); border-radius: 8px; }
+        .reveal pre code { padding: 14px 18px; max-height: none; color: var(--ink); background: transparent; line-height: 1.35; }
+        .reveal table { width: 100%; border-collapse: separate; border-spacing: 0 8px; font-size: 18px; margin: 4px 0 0 0; border: none; }
+        .reveal table th { text-align: left; font-size: 15px; letter-spacing: 1px; color: var(--purple); border: none; padding: 6px 14px; }
+        .reveal table td { background: var(--tint); padding: 10px 14px; border: none; vertical-align: middle; line-height: 1.3; }
+        .reveal table td:first-child { border-radius: 8px 0 0 8px; font-weight: 700; color: var(--purple); width: 22%; }
+        .reveal table td:last-child { border-radius: 0 8px 8px 0; }
+        .reveal .agenda ol { list-style: none; counter-reset: n; margin: 22px 0 0 0; padding: 0; }
+        .reveal .agenda li { counter-increment: n; background: var(--tint); border: 1px solid var(--border); border-radius: 10px;
+          padding: 18px 24px 18px 86px; position: relative; margin-bottom: 14px; font-size: 23px; line-height: 1.3; }
+        .reveal .agenda li::before { content: counter(n); position: absolute; left: 24px; top: 50%; transform: translateY(-50%);
+          width: 42px; height: 42px; border-radius: 50%; background: var(--purple); color: #fff;
+          font: 700 21px Cambria, Caladea, Georgia, serif; display: flex; align-items: center; justify-content: center; }
+        .reveal .agenda li strong { color: var(--purple); }
+        .reveal .grid3.big .card { min-height: 345px; padding: 24px 28px; }
+        .reveal .grid2.big .card { min-height: 240px; padding: 24px 28px; }
+        .reveal .big .cardhead p { font-size: 21px; }
+        .reveal .big .letter { width: 44px; height: 44px; font-size: 20px; }
+        .reveal .lead p { font-size: 24px; line-height: 1.3; margin: 0; }
+        .reveal .card.lead p { font-size: 24px; line-height: 1.35; }
+        .reveal .eg p { font-size: 18px; color: var(--muted); margin: 18px 0 0 0; padding-top: 12px; border-top: 1px solid #dcc3dc; }
+        .reveal .big ul { font-size: 22px; margin-left: 22px; }
+        .reveal .grid2.tight { margin-top: 18px; }
+        .reveal .res-note p { font-size: 17px; font-style: italic; color: var(--muted); margin-top: 14px; }
+        .reveal .flow { display: flex; gap: 26px; margin-top: 6px; }
+        .reveal .flow-col { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+        .reveal .flow-box { position: relative; background: var(--purple); color: #fff; font-weight: 700; font-size: 21px; text-align: center;
+          border-radius: 10px; padding: 16px 10px; min-height: 100px; display: flex; align-items: center; justify-content: center; line-height: 1.2; }
+        .reveal .flow-box p { margin: 0; color: #fff; }
+        .reveal .flow-col:not(:last-child) .flow-box::after { content: ""; position: absolute; right: -21px; top: 50%; transform: translateY(-50%);
+          border-left: 14px solid #9AA0A6; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+        .reveal .flow-desc { background: var(--tint); border: 1px solid #d9b9d9; border-radius: 10px; padding: 16px 14px; text-align: center;
+          font-size: 19px; min-height: 170px; display: flex; align-items: center; justify-content: center; line-height: 1.3; }
+        .reveal .flow-desc p { margin: 0; }
+        .reveal .flowcaption p { font-size: 22px; color: var(--purple); font-weight: 700; margin: 20px 0 0 0; }
+        .reveal .matrix td { font-size: 16px; }
+        .reveal .matrix td:first-child { font-size: 16px; }
+
+        .reveal section.roomy p, .reveal section.roomy li { font-size: 26px; line-height: 1.35; }
+        .reveal section.roomy li { margin-bottom: 14px; }
+        .reveal section.roomy ul ul li { font-size: 23px; margin-bottom: 8px; }
+        .reveal section.roomy h2 { margin-bottom: 18px; }
+        .reveal section.roomy pre { font-size: 21px; }
+        .reveal section.roomy .caveat p { font-size: 22px; }
+        .reveal .grid2.big.tight .card { min-height: 210px; }
+        .reveal .grid2.big .card { min-height: 205px; }
+        .reveal table { font-size: 21px; }
+        .reveal table th { font-size: 16px; }
+        .reveal table td { padding: 14px 16px; }
+        .reveal table td:first-child { width: 24%; }
+        .reveal .refs li { font-size: 17px; padding: 12px 18px; }
+        .reveal .agenda li { padding: 24px 24px 24px 90px; margin-bottom: 18px; font-size: 25px; }
+        .reveal .matrix table, .reveal .matrix td { font-size: 16px; }
+        .reveal .card.lead { padding: 24px 28px; margin-bottom: 8px; }
+
+        .reveal section.bigtable table { font-size: 25px; }
+        .reveal section.bigtable table td { padding: 24px 20px; }
+        .reveal section.bigtable table th { font-size: 17px; }
+        .reveal section.skills table { font-size: 17px; }
+        .reveal section.skills table td { padding: 9px 14px; }
+        .reveal section.skills table th { font-size: 14px; }
+        .reveal .grid2.big.tight .card { min-height: 165px; padding: 20px 26px; }
+        .reveal .grid2.big.tight .lead p { font-size: 22px; }
+        .reveal .card.lead p { font-size: 27px; }
+        .reveal .agenda li { padding: 30px 24px 30px 90px; font-size: 26px; }
+
+        .reveal .grid3.big.tall .card { min-height: 430px; padding: 28px 30px; }
+        .reveal .grid3.big.tall .lead p { font-size: 27px; }
+
+        .reveal section.exercise p, .reveal section.exercise li { font-size: 24px; line-height: 1.35; }
+        .reveal section.exercise pre { font-size: 20px; }
+        .reveal section.exercise h2 { margin-bottom: 14px; }
+
+        .reveal section.asktable table { font-size: 21px; }
+        .reveal section.asktable table td { padding: 11px 16px; }
+        .reveal section.asktable table th { font-size: 15px; }
+        .reveal section.asktable table td:first-child { width: 26%; }
+        </style>
+---
+
+## What we will do today
+
+::: {.agenda}
+1. **Why this matters.** Where surveys eat time, and how we think about using AI.
+2. **Stage by stage.** What we have built, what is in draft, and what is still open.
+3. **Choosing where to start.** How to pick, and what to watch for.
+4. **Hands-on.** Install a skill and try it on your own project, or follow a demo: paper to XLSForm.
+:::
+
+::: {.notes}
+Keep this short. The hands-on part is the heart of the session, so protect its time.
+:::
+
+# [SECTION 01]{.kicker}Why it matters {.divider background-color="#530153"}
+
+## Surveys take a lot of effort. AI can help if aimed well.
+
+::: {.sub}
+The question is not where AI can be added. It is where AI gives the most useful and fairest return.
+:::
+
+::: {.grid3 .big}
+::: {.card}
+::: {.cardhead}
+[T]{.letter} TIME
+:::
+
+::: {.lead}
+Drafting, programming, translating, testing, supervising and cleaning all take staff hours.
+:::
+
+::: {.eg}
+For example: one change to the questionnaire after piloting can mean redoing the programming, the translation and the testing.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[Q]{.letter} QUALITY
+:::
+
+::: {.lead}
+A small mistake early on can travel through the whole survey. We often see it only after fieldwork has started.
+:::
+
+::: {.eg}
+For example: a wrong skip pattern or a badly translated question can run for weeks before anyone notices.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[C]{.letter} COST
+:::
+
+::: {.lead}
+AI can take some manual work off the team, but it brings its own costs: tools, review time, infrastructure, privacy and skills.
+:::
+
+::: {.eg}
+For example: a tool that saves ten hours can still need a reviewer, a secure set-up and some training.
+:::
+:::
+:::
+
+::: {.caveat .purple}
+**WHERE WE START** Pick the use cases that save the most time or prevent the most errors. Then check that the benefits and the costs are shared fairly.
+:::
+
+::: {.notes}
+Invite the team to name one bottleneck that eats a lot of their time, and one group that could lose out if we get this wrong.
+:::
+
+## Our approach: AI gives a first draft, people make the call
+
+::: {.sub}
+AI can sound sure even when it is wrong. So every skill we build has a human check in it.
+:::
+
+::: {.grid3 .big .tall}
+::: {.card}
+::: {.cardhead}
+[1]{.letter} FIRST DRAFTS AND SECOND LOOKS
+:::
+
+::: {.lead}
+AI is good at drafting, reformatting, checking and summarizing. That is where we use it first.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[2]{.letter} A PERSON DECIDES
+:::
+
+::: {.lead}
+Someone who knows the survey reviews what AI produces before it goes into a form, a plan or a dataset.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[3]{.letter} TEST BEFORE WE TRUST
+:::
+
+::: {.lead}
+We compare each tool with how we do the task today, and we say plainly what we could not verify.
+:::
+:::
+:::
+
+::: {.notes}
+This slide sets expectations. We are not claiming proven results. The tools are in draft, and feedback from real projects is what will improve them.
+:::
+
+# [SECTION 02]{.kicker}AI through the survey lifecycle {.divider background-color="#530153"}
+
+## Where AI can help across a survey
+
+::: {.sub}
+A practical view for teams who already run surveys.
+:::
+
+::: {.flow}
+::: {.flow-col}
+::: {.flow-box}
+Survey design
+:::
+::: {.flow-desc}
+Question drafts, tested wording, timelines, terms of reference, translation
+:::
+:::
+
+::: {.flow-col}
+::: {.flow-box}
+Programming and testing
+:::
+::: {.flow-desc}
+Paper to form, paper-versus-form checks, test runs
+:::
+:::
+
+::: {.flow-col}
+::: {.flow-box}
+Response collection and field work
+:::
+::: {.flow-desc}
+Training plans, manuals, phone-based data collection
+:::
+:::
+
+::: {.flow-col}
+::: {.flow-box}
+Data quality checks
+:::
+::: {.flow-desc}
+Interview audits, high-frequency checks
+:::
+:::
+
+::: {.flow-col}
+::: {.flow-box}
+Cleaning, analysis and publication
+:::
+::: {.flow-desc}
+Code review, reproducibility, de-identification
+:::
+:::
+:::
+
+::: {.flowcaption}
+AI can sound sure even when it is wrong, so every stage still needs a person to check the work.
+:::
+
+::: {.caveat .purple}
+**YOUR INPUT** Teams are already trying things on their own. Tell us what you use at each stage, or what would be useful to have.
+:::
+
+::: {.notes}
+Walk through the five stages left to right, then go stage by stage. For each one we show how AI can help and what we have for it.
+:::
+
+## [STAGE 1 OF 5 | SURVEY DESIGN]{.stagelabel}Survey design
+
+::: {.sub}
+Get to a solid first draft faster, then let people make it right.
+:::
+
+:::: {.cols}
+::: {.support}
+::: {.colhead .green}
+HOW AI CAN HELP
+:::
+
+- Pull together the literature and how other surveys measure the same thing
+- Find questions other teams have already tested, instead of starting from scratch
+- Check wording for the usual problems: two questions in one, vague terms, no time period
+- List every preparation step, check none is missing, and build the timeline
+- Draft the terms of reference for the survey firm
+- Translate into widely spoken languages
+:::
+
+::: {.resources}
+::: {.colhead .purple}
+RESOURCES
+:::
+
+::: {.res}
+[Translation]{.res-name}[NO SKILL NEEDED]{.pill .avail}
+
+Common AI platforms can translate into widely spoken languages. Have a speaker review it. Local languages are still an open question.
+:::
+
+::: {.res}
+[Instrument database]{.res-name}[IN THE WORKS]{.pill .works}
+
+A searchable, AI-supported database, plus question generation, to help teams build questions and modules. People stay in the loop.
+:::
+
+::: {.res}
+[survey-prep-timeline]{.res-name}[DRAFT]{.pill .draft}
+
+Lists every prep step, checks none is missing, and builds a timeline back from the start of data collection.
+:::
+
+::: {.res}
+[tor-development-impact]{.res-name}[DRAFT]{.pill .draft}
+
+Writes a survey firm terms of reference from the standard template, or reviews one.
+:::
+:::
+::::
+
+::: {.caveat}
+**CAVEAT** Questionnaire design needs the most human work. AI can draft and flag, but people decide what to ask. Check every question and translation before field use.
+:::
+
+::: {.notes}
+Others are working on AI for questionnaire design and testing too: LLM pretesting of cross-cultural surveys (Adhikari et al.), ChatGPT for questionnaire pretesting (Olivos and Liu), and an ISER working paper on how well LLMs find flaws in survey questions. The World Bank AI4Data cookbook also describes matching new questions to a question bank (the Global Question Bank workstream). We are building on that, with a focus on the instruments our own teams use.
+:::
+
+## [STAGE 2 OF 5 | PROGRAMMING AND TESTING]{.stagelabel}Programming and testing
+
+::: {.sub}
+From a paper questionnaire to a working, tested form.
+:::
+
+:::: {.cols}
+::: {.support}
+::: {.colhead .green}
+HOW AI CAN HELP
+:::
+
+- Turn a paper questionnaire into an XLSForm. Assistants like Claude are already good at this
+- Check that the paper version and the form still say the same thing
+- Review the name, label, relevant and constraint columns for mistakes
+- Spot rare paths, loops and constraints that contradict each other
+- Run imaginary respondents through the form to test skip logic before the pilot
+:::
+
+::: {.resources}
+::: {.colhead .purple}
+RESOURCES
+:::
+
+::: {.res}
+[SurveyCTO skill]{.res-name}[EXTERNAL]{.pill .avail}
+
+SurveyCTO's own AI agent skill (public beta) for building, editing and debugging forms. [Link](https://github.com/surveycto/surveycto-agent-skill)
+:::
+
+::: {.res}
+[xlsform-paper-sync]{.res-name}[DRAFT]{.pill .draft}
+
+Compares paper and programmed versions (flow, wording, choices, skips, constraints), and goes from paper to form or form to paper.
+:::
+
+::: {.res}
+[Survey tester toolkit]{.res-name}[EXTERNAL]{.pill .avail}
+
+SurveyCTO tools for testing a form before fieldwork. [Link](https://github.com/surveycto/survey-tester-toolkit)
+:::
+
+::: {.res}
+[Synthetic testing]{.res-name}[IN THE WORKS]{.pill .works}
+
+Imaginary respondents run through the programmed SurveyCTO form to test skip logic and paths.
+:::
+:::
+::::
+
+::: {.caveat}
+**CAVEAT** Check every constraint and skip pattern before field use. Imaginary respondents help, but they do not replace a real pilot.
+:::
+
+::: {.notes}
+This is the stage we go deep on in the hands-on part. xlsform-paper-sync is a draft, so feedback from real forms is very helpful.
+:::
+
+## [STAGE 3 OF 5 | RESPONSE COLLECTION AND FIELD WORK]{.stagelabel}Response collection and field work
+
+::: {.sub}
+Get the team ready for the field, and keep an eye on things once it starts.
+:::
+
+:::: {.cols}
+::: {.support}
+::: {.colhead .green}
+HOW AI CAN HELP
+:::
+
+- Build the enumerator training plan: the agenda, a plan for quizzes and tests, a plan for field practice, and the selection steps
+- Write the enumerator manual from your form
+- Practice interviews with an AI playing the respondent
+- Collect data by phone with AI voice or chat (IVR and chatbots)
+- Combine GPS and completion data to see where fieldwork is falling behind
+:::
+
+::: {.resources}
+::: {.colhead .purple}
+RESOURCES
+:::
+
+::: {.res}
+[enum-training-plan]{.res-name}[DRAFT]{.pill .draft}
+
+Builds a training agenda, quiz and test plan, field practice plan and selection steps.
+:::
+
+::: {.res}
+[enum-manual]{.res-name}[DRAFT]{.pill .draft}
+
+Writes an enumerator manual from your form and your answers to a few questions.
+:::
+
+::: {.res}
+[IVR and chatbots]{.res-name}[PARTNERS]{.pill .partner}
+
+LSMS pilots on the Resonance platform in Nepal and Bangladesh.
+:::
+:::
+::::
+
+::: {.caveat}
+**CAVEAT** Check mode effects, accessibility, consent and respondent trust before using AI to collect data.
+:::
+
+::: {.notes}
+Feedback on the two draft skills is very helpful as teams test them.
+:::
+
+## [STAGE 4 OF 5 | DATA QUALITY CHECKS]{.stagelabel}Data quality checks
+
+::: {.sub}
+Catch problems while the team is still in the field.
+:::
+
+:::: {.cols}
+::: {.support}
+::: {.colhead .green}
+HOW AI CAN HELP
+:::
+
+- Transcribe recorded interviews and review them
+- Set up back checks
+- Spot odd patterns, skipped questions and changes to the question wording
+- Pick which interviews a supervisor should look at first
+- Summarize the findings so supervisors can act on them
+:::
+
+::: {.resources}
+::: {.colhead .purple}
+RESOURCES
+:::
+
+::: {.res}
+[HFC agent skill]{.res-name}[EXTERNAL]{.pill .avail}
+
+Builds a data quality plan, develops and runs high-frequency checks, and generates a report. [Link](https://github.com/AigleBlanc/hfc-agent-skill)
+:::
+
+::: {.res}
+[iehfc]{.res-name}[AVAILABLE]{.pill .avail}
+
+High-frequency check tools from the DECDI team.
+:::
+
+::: {.res}
+[Audio audits]{.res-name}[PARTNERS]{.pill .partner}
+
+Automated transcription pipeline trialed by LSMS in several countries.
+:::
+:::
+::::
+
+::: {.caveat}
+**CAVEAT** An AI flag is a reason to look closer. It is not proof of fraud or poor work.
+:::
+
+::: {.notes}
+Show how the HFC skill, iehfc and the LSMS audio audit work fit together rather than overlap.
+:::
+
+## [STAGE 5 OF 5 | CLEANING, ANALYSIS AND PUBLICATION]{.stagelabel}Cleaning, analysis and publication
+
+::: {.sub}
+Reuse what already works, and check the code before you trust it.
+:::
+
+:::: {.cols}
+::: {.support}
+::: {.colhead .green}
+HOW AI CAN HELP
+:::
+
+- Review cleaning and analysis code for mistakes, without changing your files
+- Make sure the work can be reproduced, including the package for publication
+- Sort and summarize open-ended answers
+- Write codebooks and documentation
+- Check the data for personal identifiers before release
+:::
+
+::: {.resources}
+::: {.colhead .purple}
+RESOURCES
+:::
+
+::: {.res}
+[Code review skill]{.res-name}[AVAILABLE]{.pill .avail}
+
+Reviews code and documentation without running it, and reports findings by severity. [Blog](https://blogs.worldbank.org/en/impactevaluations/ai-is-writing-more-research-code---who-is-reviewing-it--)
+:::
+
+::: {.res}
+[Reproducibility and analysis skills]{.res-name}[AVAILABLE]{.pill .avail}
+
+We already have a good set from the AI Bootcamp materials. [Materials](https://www.worldbank.org/en/about/unit/unit-dec/impactevaluation/analytics/impact-analytics/enablingresearch)
+:::
+
+::: {.res}
+[De-identification checks]{.res-name}[IN THE WORKS]{.pill .works}
+
+Finds variables that could identify people and suggests ways to reduce the risk before release. With MDL [to be confirmed].
+:::
+
+::: {.res}
+[Catalog checklist]{.res-name}[UPCOMING]{.pill .next}
+
+Step-by-step help with Microdata Catalog submission.
+:::
+:::
+::::
+
+::: {.caveat}
+**CAVEAT** Keep code, prompts, model versions and human decisions on record, so someone else can reproduce the work.
+:::
+
+::: {.notes}
+Analysis is the stage where we already have the most. Point people to the AI Bootcamp materials and the code review skill. De-identification checks are in the works with MDL, which is still to be confirmed.
+:::
+
+## What we have built, stage by stage
+
+::: {.sub}
+Green means you can use it today. Outlined means a draft to test. Amber means we are building it.
+:::
+
+::: {.matrix}
+| Stage | READY TO USE | DRAFT | IN THE WORKS | UPCOMING AND PARTNERS |
+|:--------|:--------|:--------|:--------|:--------|
+| Survey design | Translation (common AI platforms) | survey-prep-timeline<br>tor-development-impact | Instrument database | |
+| Programming and testing | SurveyCTO skill<br>Survey tester toolkit | xlsform-paper-sync | Synthetic testing | |
+| Response collection and field work | | enum-training-plan<br>enum-manual | | IVR and chatbots (LSMS) |
+| Data quality checks | HFC agent skill<br>iehfc | | | Audio audits (LSMS) |
+| Cleaning, analysis and publication | Code review skill<br>Reproducibility and analysis skills | | De-identification checks (MDL, to be confirmed) | Catalog checklist |
+:::
+
+::: {.legend}
+**Feedback on draft skills is very helpful as you test them.**
+:::
+
+::: {.notes}
+This is the one-slide summary of resources by stage. Use it as the reference point for the rest of the session.
+:::
+
+## Not sure where to start? Ask `surveys-agent`
+
+:::: {.cols}
+::: {.support}
+::: {.colhead .green}
+WHAT IT DOES
+:::
+
+- Asks what you need to do right now
+- Asks a few short questions about your survey
+- Hands you to the right skill, with your answers already filled in
+
+::: {.res-note}
+It does not do any skill's work itself. No files, no scripts.
+:::
+:::
+
+::: {.resources}
+::: {.colhead .purple}
+WHY START HERE
+:::
+
+::: {.res}
+[surveys-agent]{.res-name}[DRAFT]{.pill .draft}
+
+The overall starting point for all the skills. Tell it what you are working on and it points you to the right one.
+:::
+
+::: {.res}
+[Everything else is a skill]{.res-name}
+
+Planning, forms, training, quality checks and publication each have their own skill or tool, as we saw stage by stage.
+:::
+
+::: {.res}
+[Good for]{.res-name}
+
+Anyone new to the skills, or anyone who knows the task but not which skill fits it.
+:::
+:::
+::::
+
+# [SECTION 03]{.kicker}Choosing where to start, and safeguards {.divider background-color="#530153"}
+
+## How to choose where to start
+
+::: {.sub}
+Start from a problem your team really has, not from a tool.
+:::
+
+::: {.grid2 .big}
+::: {.card}
+::: {.cardhead}
+[V]{.letter} VALUE
+:::
+
+::: {.lead}
+How many hours, how much delay or how many errors does this problem cost us today?
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[F]{.letter} FEASIBILITY
+:::
+
+::: {.lead}
+Do we have the data, infrastructure, language coverage and people to make it work?
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[E]{.letter} EQUITY
+:::
+
+::: {.lead}
+Who gains, who could be left out, and who ends up doing the extra checking?
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[R]{.letter} RISK
+:::
+
+::: {.lead}
+What happens if the AI gets it wrong, shows bias or leaks something?
+:::
+:::
+:::
+
+## Before we rely on AI: six things to build in
+
+::: {.sub}
+Build the safeguards into the workflow, rather than adding them after the fact.
+:::
+
+::: {.grid3}
+::: {.card}
+::: {.cardhead}
+[H]{.letter} PEOPLE STAY ACCOUNTABLE
+:::
+
+Name who reviews the output. Decide which decisions AI should never make alone.
+:::
+
+::: {.card}
+::: {.cardhead}
+[V]{.letter} CHECK IT
+:::
+
+Compare AI output with expert review and field evidence, in the setting where you will use it.
+:::
+
+::: {.card}
+::: {.cardhead}
+[E]{.letter} FAIR ACROSS LANGUAGES AND GROUPS
+:::
+
+Test across languages, survey modes, places and respondent groups.
+:::
+
+::: {.card}
+::: {.cardhead}
+[P]{.letter} PRIVACY AND CONSENT
+:::
+
+Use as little sensitive data as you can. Tell respondents when AI is involved. Protect audio, text and location data.
+:::
+
+::: {.card}
+::: {.cardhead}
+[R]{.letter} KEEP A RECORD
+:::
+
+Save prompts, versions, code, inputs and what people changed, so someone else can retrace the steps.
+:::
+
+::: {.card}
+::: {.cardhead}
+[T]{.letter} COUNT THE FULL COST
+:::
+
+Include licenses, computing, connectivity, set-up, review time, training and upkeep.
+:::
+:::
+
+::: {.caveat .purple}
+**DEFAULT APPROACH** Start small, make the review visible, keep monitoring, and keep a way to work without AI.
+:::
+
+::: {.notes}
+Full reproducibility is not easy to achieve in the end.
+:::
+
+# [SECTION 04]{.kicker}Hands-on: try the skills {.divider background-color="#530153"}
+
+## Objective {.roomy}
+
+**Install a skill and try it on real survey work.**
+
+::: {.agenda}
+1. **Get ready.** What a skill is, what you need, and how to install one.
+2. **Meet the skills.** What each skill does.
+3. **Try it.** Use any skill on your own project, or follow the demo: paper to XLSForm.
+4. **Check the results.** What to look for, and what to watch out for.
+:::
+
+::: {.notes}
+The section runs in four parts, left to right. The signpost at the top of each slide says which part you are in. In part 3 people choose their own project or the demo, and then stay on that track until part 4.
+:::
+
+## [HANDS-ON | 1 OF 4 | GET READY]{.stagelabel}What is an AI skill?
+
+::: {.card .lead}
+A skill is a saved set of instructions, templates and checklists that an AI assistant reads before it starts a task.
+
+Think of it as a recipe card with the ingredients attached. The assistant follows our method instead of making it up each time.
+:::
+
+```text
+a-skill/
+├── SKILL.md       the instructions the assistant reads
+├── references/    standards and checklists it can look up
+└── assets/        templates and starter files
+```
+
+::: {.grid2 .tight}
+::: {.card}
+::: {.cardhead}
+[A]{.letter} WHEN IT SWITCHES ON
+:::
+
+The assistant sees that your request matches the skill, or you tell it to read the skill file.
+:::
+
+::: {.card}
+::: {.cardhead}
+[B]{.letter} WHAT IT ADDS
+:::
+
+Our task-specific steps and files, on top of what the assistant already knows how to do.
+:::
+:::
+
+::: {.notes}
+Plain-language version: a skill is a folder with a file of instructions (SKILL.md) and any supporting material. The agent reads it when it needs it.
+:::
+
+## [HANDS-ON | 1 OF 4 | GET READY]{.stagelabel}A skill makes good practice easy to repeat {.bigtable}
+
+| A prompt on its own | A prompt using the skill |
+|:--------------------|:-------------------------|
+| You explain the process every time | A short request starts the process we agreed on |
+| Templates and standards might be forgotten | Templates and standards travel with the instructions |
+| Quality depends on what the assistant remembers to check | The checks are written into the workflow |
+| The process lives in one person's head | The whole team can use the same process |
+
+::: {.caveat .purple}
+**IN SHORT** The skill does not replace your prompt. You say what you need. The skill supplies the method.
+:::
+
+## [HANDS-ON | 1 OF 4 | GET READY]{.stagelabel}Before we begin: what you need {.roomy}
+
+- **Visual Studio Code**, installed from the Software Center
+- One AI assistant signed in within VS Code:
+    - GitHub Copilot with the Copilot Chat extension and a Claude model
+    - Claude Code extension linked to a personal or team account
+- The skill you want to try, downloaded: [download links to be added]
+- Your own project, or the demo project: [download link to be added]
+
+::: {.notes}
+People can follow the demonstration if they cannot finish the setup. Some skills have extra needs, which the install slides cover.
+:::
+
+## [HANDS-ON | 1 OF 4 | GET READY]{.stagelabel}How to install a skill {.roomy}
+
+1. Download and unzip the skill
+2. Create a `.agents/skills/` folder at the root of your project
+3. Copy the **complete** skill folder into it
+4. Open the project in VS Code and tell the assistant to read the skill's `SKILL.md`
+
+```text
+your-project/
+└── .agents/
+    └── skills/
+        └── xlsform-paper-sync/
+            ├── SKILL.md
+            └── ...
+```
+
+`.agents/skills/` is a convention. Use your assistant's own skills folder if it has one.
+
+## [HANDS-ON | 1 OF 4 | GET READY]{.stagelabel}Some skills have their own set-up
+
+::: {.grid3 .big}
+::: {.card}
+::: {.cardhead}
+[1]{.letter} THE USUAL WAY
+:::
+
+::: {.lead}
+Most of our skills (the XLSForm, planning and training skills) are a folder you copy into `.agents/skills/`.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[2]{.letter} SURVEYCTO SKILL
+:::
+
+::: {.lead}
+Upload it to your AI assistant, then add the SurveyCTO MCP server as a connector. To update it, replace the skill.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[3]{.letter} HFC AGENT SKILL
+:::
+
+::: {.lead}
+Needs Claude Code, R and the OneDrive app. You copy it into `.claude/skills/` and fill in a `config.json` file.
+:::
+:::
+:::
+
+::: {.caveat .purple}
+**CHECK THE README** Each skill's README lists what it needs. Read it before you install.
+:::
+
+::: {.notes}
+Sources: the SurveyCTO page on its AI agent skill and MCP server (public beta, June 2026), and the HFC agent skill README on GitHub.
+
+:::
+
+## [HANDS-ON | 2 OF 4 | MEET THE SKILLS]{.stagelabel}What `xlsform-paper-sync` does
+
+::: {.grid2 .big .tight}
+::: {.card}
+::: {.cardhead}
+[1]{.letter} REVIEW A FORM
+:::
+
+::: {.lead}
+Looks at the name, label, relevant and constraint columns and flags anything that looks wrong.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[2]{.letter} COMPARE PAPER AND FORM
+:::
+
+::: {.lead}
+Checks flow, wording, choice lists, skip logic and constraints, and lists the differences.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[3]{.letter} PAPER TO FORM
+:::
+
+::: {.lead}
+Creates a first version of the form from a paper questionnaire, working with the SurveyCTO skill.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[4]{.letter} FORM TO PAPER
+:::
+
+::: {.lead}
+Creates a paper version from an existing form, so reviewers can read it without opening the XLSForm.
+:::
+:::
+:::
+
+::: {.caveat .purple}
+**GOOD TO KNOW** It works from Markdown, with no custom Python. It is a draft, so feedback from real forms is very welcome.
+:::
+
+## [HANDS-ON | 2 OF 4 | MEET THE SKILLS]{.stagelabel}What the planning skills do
+
+::: {.grid2 .big .tight}
+::: {.card}
+::: {.cardhead}
+[1]{.letter} CHECK THE PREP STEPS
+:::
+
+::: {.lead}
+`survey-prep-timeline` lists every preparation step and checks that none is missing.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[2]{.letter} BUILD THE TIMELINE
+:::
+
+::: {.lead}
+It builds a timeline backward from the start of data collection, or forward from what is already done.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[3]{.letter} DRAFT THE TOR
+:::
+
+::: {.lead}
+`tor-development-impact` creates a survey firm terms of reference from the standard template. You edit it in chat.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[4]{.letter} REVIEW A TOR
+:::
+
+::: {.lead}
+It can also review a terms of reference you already have.
+:::
+:::
+
+:::
+
+::: {.caveat .purple}
+**BOTH ARE DRAFTS** Try them on a real project and tell us what to fix.
+:::
+
+## [HANDS-ON | 2 OF 4 | MEET THE SKILLS]{.stagelabel}What the training skills do
+
+::: {.grid2 .big .tight}
+::: {.card}
+::: {.cardhead}
+[1]{.letter} TRAINING AGENDA
+:::
+
+::: {.lead}
+`enum-training-plan` builds the training agenda.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[2]{.letter} QUIZ, TEST AND PRACTICE PLANS
+:::
+
+::: {.lead}
+It plans the quizzes, tests and field practice. It does not write the quizzes or run the practice.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[3]{.letter} SELECTION STEPS
+:::
+
+::: {.lead}
+It sets out the steps for selecting enumerators.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[4]{.letter} ENUMERATOR MANUAL
+:::
+
+::: {.lead}
+`enum-manual` writes an enumerator manual from your form and your answers to a few questions.
+:::
+:::
+
+:::
+
+::: {.caveat .purple}
+**BOTH ARE DRAFTS** `enum-manual` works from Markdown, with no custom Python.
+:::
+
+## [HANDS-ON | 2 OF 4 | MEET THE SKILLS]{.stagelabel}What the HFC agent skill does
+
+::: {.grid2 .big .tight}
+::: {.card}
+::: {.cardhead}
+[1]{.letter} RUN THE CHECKS
+:::
+
+::: {.lead}
+Runs high-frequency checks on your survey data, from completion and duplicates to timing, outliers and GPS.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[2]{.letter} REPORT BACK
+:::
+
+::: {.lead}
+Builds a short HTML update for the day and a detailed HTML report, and a data quality plan to go with them.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[3]{.letter} TRACK THE ISSUES
+:::
+
+::: {.lead}
+One shared spreadsheet where the field team, the RA and the AI agent track and resolve issues together.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[4]{.letter} PROCESS FEEDBACK
+:::
+
+::: {.lead}
+Applies fixes to a separate copy of the data. Your original export is never touched.
+:::
+:::
+
+:::
+
+::: {.caveat}
+**NEEDS SET-UP** Works in Claude Code, and needs R and the OneDrive app. Do not paste respondent-level data into commercial AI chat tools. [Link](https://github.com/AigleBlanc/hfc-agent-skill)
+:::
+
+::: {.notes}
+Based on the skill's README: 14 check modules, a short and a detailed HTML report, a shared issue_tracking.xlsx, and an Updated Data folder so raw data is never changed. It is built by someone outside our team, so it is shown as external.
+:::
+
+## [HANDS-ON | 2 OF 4 | MEET THE SKILLS]{.stagelabel}What the SurveyCTO tools do
+
+::: {.grid2 .big .tight}
+::: {.card}
+::: {.cardhead}
+[1]{.letter} CREATE FORMS
+:::
+
+::: {.lead}
+The SurveyCTO skill creates forms from a description in plain language, and helps edit and debug them.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[2]{.letter} TRANSLATE FORMS
+:::
+
+::: {.lead}
+It can translate a form into other languages.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[3]{.letter} CONVERT OTHER FORMS
+:::
+
+::: {.lead}
+It can turn forms from other platforms into SurveyCTO forms.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[4]{.letter} TEST BEFORE FIELDWORK
+:::
+
+::: {.lead}
+The survey tester toolkit gives you tools to test a SurveyCTO form before fieldwork.
+:::
+:::
+
+:::
+
+::: {.caveat}
+**BETA, SO REVIEW** SurveyCTO says its skill is in public beta and can make mistakes. Always review the output before you use it. [SurveyCTO skill](https://github.com/surveycto/surveycto-agent-skill) | [Tester toolkit](https://github.com/surveycto/survey-tester-toolkit)
+:::
+
+::: {.notes}
+Use the skill together with the SurveyCTO MCP server for best results, as SurveyCTO recommends.
+:::
+
+## [HANDS-ON | 3 OF 4 | TRY IT: CHOOSE]{.stagelabel}Choose your starting point
+
+::: {.grid2 .big .tight}
+::: {.card}
+::: {.cardhead}
+[1]{.letter} USE YOUR OWN PROJECT
+:::
+
+::: {.lead}
+Pick **any skill** and try it on a form, plan or dataset you already have.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[2]{.letter} FOLLOW THE DEMO
+:::
+
+::: {.lead}
+Use the FANSEP demo folder and `xlsform-paper-sync`. It uses a real DIME survey from Nepal. [Download link to be added]
+:::
+:::
+:::
+
+::: {.caveat .purple}
+**NOT SURE WHICH SKILL?** Ask `surveys-agent`. It asks a few questions and points you to the right one.
+:::
+
+## [HANDS-ON | 3 OF 4 | TRY IT: YOUR OWN PROJECT]{.stagelabel}Your own project: set up {.roomy}
+
+1. Pick a skill from the last few slides
+2. Install it the way its README says (usually into `.agents/skills/`)
+3. Open your project folder in VS Code: **File > Open Folder** (the folder, not a single file)
+4. Open the Copilot Chat or Claude Code panel
+
+Always work on copies of your files.
+
+## [HANDS-ON | 3 OF 4 | TRY IT: YOUR OWN PROJECT]{.stagelabel}Your own project: what to ask {.asktable}
+
+::: {.sub}
+Start any request with "Read [skill-name]/SKILL.md and use it to...". These are ideas to adapt.
+:::
+
+| Skill | A first request to try |
+|:--------|:--------|
+| `survey-prep-timeline` | Check my survey preparation plan and build a timeline back from the start of data collection |
+| `tor-development-impact` | Create a terms of reference for a survey firm for [PROJECT], or review this one |
+| `xlsform-paper-sync` | Compare [PAPER QUESTIONNAIRE] with [XLSFORM] and list every difference |
+| `enum-training-plan` | Build a training plan for enumerators for [XLSFORM] |
+| `enum-manual` | Write an enumerator manual from [XLSFORM] |
+| HFC agent skill | Run HFCs |
+| SurveyCTO skill | Create a form from this description: [DESCRIPTION] |
+
+## [HANDS-ON | 3 OF 4 | TRY IT: THE DEMO]{.stagelabel}The demo project: a real DIME survey
+
+::: {.sub}
+Food and Nutrition Security Enhancement Project baseline, Nepal 2021. A household survey collected with SurveyCTO, and public in the Microdata Library. We use two modules: the household roster and farmer group membership.
+:::
+
+::: {.grid3 .big}
+::: {.card}
+::: {.cardhead}
+[A]{.letter} FORM TO PAPER
+:::
+
+::: {.lead}
+Start with the XLSForm. Make a paper questionnaire a reviewer can read.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[B]{.letter} PAPER TO FORM
+:::
+
+::: {.lead}
+Start with the paper questionnaire. Build the form, then compare it with the real one.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[C]{.letter} FIND THE DIFFERENCES
+:::
+
+::: {.lead}
+A paper questionnaire and a form that do not quite match. How many differences can you find?
+:::
+:::
+:::
+
+::: {.notes}
+The answer key and the list of planted differences are in the facilitator-only folder. Do not show them to participants. Source: Microdata Library, reference ID NPL_2021_FANSEPIE-BL_v01_M, DOI 10.48529/0kye-j387.
+:::
+
+## [HANDS-ON | 3 OF 4 | TRY IT: THE DEMO]{.stagelabel}Demo: set up {.roomy}
+
+1. Download and unzip the demo folder: [download link to be added]
+2. Copy the skills into its `.agents/skills/` folder
+3. Open the demo folder in VS Code: **File > Open Folder**
+4. Open the Copilot Chat or Claude Code panel
+
+```text
+fansep-demo/
+├── .agents/skills/                       (the skills go here)
+├── 01-demo-form/                         the two modules, as an XLSForm
+├── 02-exercise-A-form-to-paper/
+├── 03-exercise-B-paper-to-form/
+└── 04-exercise-C-find-the-differences/
+```
+
+## [HANDS-ON | 3 OF 4 | TRY IT: THE DEMO]{.stagelabel}Exercise A: form to paper {.exercise}
+
+**Goal:** make a paper questionnaire from the XLSForm.
+
+```text
+Read xlsform-paper-sync/SKILL.md and use it to create a paper
+questionnaire from 01-demo-form/fansep_demo_modules.xlsx.
+Use the English labels. Save it as a Word file. Do not change the form.
+```
+
+**Check:**
+
+- Are all the questions there, in the right order?
+- Does the paper show who is asked what, and the valid answers?
+- Is the original form unchanged?
+
+## [HANDS-ON | 3 OF 4 | TRY IT: THE DEMO]{.stagelabel}Exercise B: paper to form {.exercise}
+
+**Goal:** build the form from the paper questionnaire, then compare it with the real one.
+
+```text
+1. Read xlsform-paper-sync/SKILL.md and the SurveyCTO skill. Create an
+   XLSForm from 03-exercise-B-paper-to-form/paper_questionnaire.docx.
+2. Compare it with 01-demo-form/fansep_demo_modules.xlsx and list every
+   difference. Say which ones matter and which are probably harmless.
+```
+
+**Check:**
+
+- Did it build both repeat groups, with matching skip logic and constraints?
+- Which differences are real mistakes, and which are harmless?
+
+## [HANDS-ON | 3 OF 4 | TRY IT: THE DEMO]{.stagelabel}Exercise C: find the differences {.exercise}
+
+**Goal:** find where a form no longer matches its paper questionnaire. Some differences have been planted.
+
+```text
+Read xlsform-paper-sync/SKILL.md and use it to compare the paper
+questionnaire with the form in 04-exercise-C-find-the-differences/.
+For each difference give the question, what each says, and where to
+fix it. Do not change any files.
+```
+
+**Check:**
+
+- Is each difference real? Open the cell it points to.
+- Is it clear enough to fix?
+- Did it miss any you found by hand?
+
+## [HANDS-ON | 4 OF 4 | CHECK THE RESULTS]{.stagelabel}Check what comes back {.roomy}
+
+- Did it find the right files and say what it could not read?
+- Do the differences it lists match what you can see yourself?
+- Did it miss a skip pattern or a constraint you know is there?
+- Did it change anything you did not ask it to change?
+- Does the form behave as expected when you test it in SurveyCTO?
+
+Fix problems before you accept the output. Tell it what it got wrong and ask again.
+
+## [HANDS-ON | 4 OF 4 | CHECK THE RESULTS]{.stagelabel}What to watch for {.roomy}
+
+- **It is a draft.** Expect to correct things, and tell us what you find.
+- **Paper and form can both be out of date.** The assistant cannot know which one is right. You decide.
+- **It can only check what you give it.** If the paper version is missing a page, so is the check.
+- **Test the form for real.** Use the survey tester toolkit or a test run in SurveyCTO before fieldwork.
+- **If Copilot Chat shows a Claude CLI error,** start a new chat and check that **Local** is selected.
+
+## Start with the bottleneck, not the technology. {.closing background-color="#530153"}
+
+Questions and discussion
+
