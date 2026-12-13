@@ -344,7 +344,7 @@ This slide sets expectations. We are not claiming proven results. The tools are 
 ## Where AI can help across a survey
 
 ::: {.sub}
-A practical view for teams who already run surveys.
+A practical view for teams who run surveys.
 :::
 
 ::: {.flow}
