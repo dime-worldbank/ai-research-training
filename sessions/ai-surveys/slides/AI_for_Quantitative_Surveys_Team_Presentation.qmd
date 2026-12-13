@@ -3,7 +3,8 @@ title: "AI for Quantitative Surveys"
 subtitle: "Skills and tools across the survey lifecycle"
 author:
   - "Roshni Khincha, Impact Analytics"
-date: "14 December 2026"
+date: 2026-12-14
+date-format: "D MMMM YYYY"
 format:
   revealjs:
     width: 1280
@@ -247,20 +248,36 @@ format:
         .reveal .caveat { margin-top: 12px; padding: 10px 20px; }
         </style>
 ---
-
-## What we will do today
+## Objective {.roomy}
 
 :::::: {.body}
-::: {.agenda}
-1. **Why this matters.** Where surveys eat time, and how we think about using AI.
-2. **Stage by stage.** What we have built, what is in draft, and what is still open.
-3. **Choosing where to start.** How to pick, and what to watch for.
-4. **Hands-on.** Install a skill and try it on your own project, or follow a demo: paper to XLSForm.
-:::
+By the end of this session, you will have:
+
+- Seen where AI can support each stage of a survey, and which skills and tools we already have
+- Installed a skill and tried it, on your own project or on a real DIME survey from Nepal
+- Checked what the AI produced, and decided what to keep
+
+**We'll cover:** why it matters → stage by stage → choosing where to start → hands-on
 ::::::
 
 ::: {.notes}
 Keep this short. The hands-on part is the heart of the session, so protect its time.
+:::
+
+## Before we begin: prerequisites {.roomy}
+
+:::::: {.body}
+- Access the [training slides]([link to be added])
+- **Visual Studio Code** installed from the Software Center
+- One AI assistant signed in within VS Code:
+    - GitHub Copilot with the Copilot Chat extension and a Claude model
+    - Claude Code extension linked to a personal or team account
+- Use your own project, or download the [demo project](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
+- Download the skill you want to try, from the [skills library](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness)
+::::::
+
+::: {.notes}
+Participants can follow the demonstration if they cannot complete the setup. Some skills have extra needs, which the install slides cover.
 :::
 
 # [SECTION 01]{.kicker}Why it matters {.divider background-color="#530153"}
@@ -929,7 +946,7 @@ Full reproducibility is not easy to achieve in the end.
 
 # [SECTION 04]{.kicker}Hands-on: try the skills {.divider background-color="#530153"}
 
-## Objective {.roomy}
+## The hands-on, in five parts {.roomy}
 
 :::::: {.body}
 **Install a skill and try it on real survey work.**
@@ -1317,21 +1334,6 @@ Plain-language version: a skill is a folder with a file of instructions (SKILL.m
 **IN SHORT** The skill does not replace your prompt. You say what you need. The skill supplies the method.
 :::
 ::::::
-
-## [HANDS-ON | 3 OF 5 | GET SET UP]{.stagelabel}Before we begin: what you need {.roomy}
-
-:::::: {.body}
-- **Visual Studio Code**, installed from the Software Center
-- One AI assistant signed in within VS Code:
-    - GitHub Copilot with the Copilot Chat extension and a Claude model
-    - Claude Code extension linked to a personal or team account
-- The skill you want to try, from the [skills library](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness)
-- Your own project, or the [demo project](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
-::::::
-
-::: {.notes}
-People can follow the demonstration if they cannot finish the setup. Some skills have extra needs, which the install slides cover.
-:::
 
 ## [HANDS-ON | 3 OF 5 | GET SET UP]{.stagelabel}How to install a skill {.roomy}
 
