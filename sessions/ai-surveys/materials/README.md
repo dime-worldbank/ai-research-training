@@ -4,7 +4,7 @@ A small practice project for the `xlsform-paper-sync` skill. It uses a real surv
 
 | Project | What's inside | What it does |
 |---|---|---|
-| [fansep-demo.zip](fansep-demo.zip) | `00-original/` (the full original form), `01-demo-form/` (the two modules as one XLSForm), three exercise folders, `facilitator-notes/` (answer key and guide), `SOURCE.md` | Two modules (household roster and farmer group membership) from the Nepal Food and Nutrition Security Enhancement Project baseline survey, 2021, collected with SurveyCTO. You make a paper questionnaire from the form, build a form from paper, and find planted differences |
+| [fansep-demo.zip](fansep-demo.zip) | `00-original/` (the full original form), `01-demo-form/` (the two modules as one XLSForm), three exercise folders | Two modules (household roster and farmer group membership) from the Nepal Food and Nutrition Security Enhancement Project baseline survey, 2021, collected with SurveyCTO. You make a paper questionnaire from the form, build a form from paper, and find planted differences |
 
 ## The three exercises
 
