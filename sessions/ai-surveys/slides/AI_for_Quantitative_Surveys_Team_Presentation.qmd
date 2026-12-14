@@ -7,6 +7,7 @@ date: 2026-12-14
 date-format: "D MMMM YYYY"
 format:
   revealjs:
+    output-file: index.html
     width: 1280
     height: 720
     margin: 0.04
