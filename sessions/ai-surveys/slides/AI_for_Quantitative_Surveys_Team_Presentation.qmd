@@ -274,12 +274,12 @@ Keep this short. The hands-on part is the heart of the session, so protect its t
 ## Before we begin: prerequisites {.roomy}
 
 :::::: {.body}
-- Access the [training slides](https://github.com/dime-worldbank/ai-research-training/blob/ai-surveys/sessions/ai-surveys/slides/AI_for_Quantitative_Surveys_Team_Presentation.html)
+- Access the [training slides](https://github.com/dime-worldbank/ai-research-training/tree/main/sessions/ai-surveys/slides/AI_for_Quantitative_Surveys_Team_Presentation.html)
 - **Visual Studio Code** installed from the Software Center
 - One AI assistant signed in within VS Code:
     - GitHub Copilot with the Copilot Chat extension and a Claude model
     - Claude Code extension linked to a personal or team account
-- Use your own project, or download the [demo project](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
+- Use your own project, or download the [demo project](https://github.com/dime-worldbank/ai-research-training/tree/main/sessions/ai-surveys/materials)
 - Download the skill you want to try, from the [skills library](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness)
 ::::::
 
@@ -1216,7 +1216,7 @@ Pick **any skill** and try it on a form, plan or dataset you already have.
 :::
 
 ::: {.lead}
-Use the demo folder and `xlsform-paper-sync`, based on a fielded survey. [Demo files](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
+Use the demo folder and `xlsform-paper-sync`, based on a fielded survey. [Demo files](https://github.com/dime-worldbank/ai-research-training/tree/main/sessions/ai-surveys/materials)
 :::
 :::
 :::
@@ -1302,7 +1302,7 @@ The answer key and the list of planted differences are in the facilitator-notes 
 ## [HANDS-ON | 3 OF 4 | THE DEMO]{.stagelabel}Demo: set up {.roomy}
 
 :::::: {.body}
-1. Download the demo folder from GitHub: [demo files](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
+1. Download the demo folder from GitHub: [demo files](https://github.com/dime-worldbank/ai-research-training/tree/main/sessions/ai-surveys/materials)
 2. Unzip it and save the `fansep-demo` folder on your computer
 3. Copy the skills ([xlsform-paper-sync](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/xlsform-paper-sync) and the [SurveyCTO skill](https://github.com/surveycto/surveycto-agent-skill)) into its `.agents/skills/` folder
 4. Open the demo folder in VS Code: **File > Open Folder**
@@ -1323,7 +1323,7 @@ fansep-demo/
 :::::: {.body}
 **Goal:** make a paper questionnaire from the XLSForm.
 
-**Files:** [demo files](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
+**Files:** [demo files](https://github.com/dime-worldbank/ai-research-training/tree/main/sessions/ai-surveys/materials)
 
 ```text
 Read xlsform-paper-sync/SKILL.md and use it to create a paper
@@ -1343,7 +1343,7 @@ Use the English labels. Save it as a Word file. Do not change the form.
 :::::: {.body}
 **Goal:** build the form from the paper questionnaire, then compare it with the real one.
 
-**Files:** [demo files](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
+**Files:** [demo files](https://github.com/dime-worldbank/ai-research-training/tree/main/sessions/ai-surveys/materials)
 
 ```text
 1. Read xlsform-paper-sync/SKILL.md and the SurveyCTO skill. Create an
@@ -1363,7 +1363,7 @@ Use the English labels. Save it as a Word file. Do not change the form.
 :::::: {.body}
 **Goal:** find where a form no longer matches its paper questionnaire. Some differences have been planted.
 
-**Files:** [demo files](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
+**Files:** [demo files](https://github.com/dime-worldbank/ai-research-training/tree/main/sessions/ai-surveys/materials)
 
 ```text
 Read xlsform-paper-sync/SKILL.md and use it to compare the paper
