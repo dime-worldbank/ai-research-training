@@ -1254,6 +1254,12 @@ font-size: 21px; min-height: 170px; display: flex; align-items: center; justify-
 .reveal .support { min-height: 0; }
 .reveal .res { padding: 8px 16px; margin-bottom: 7px; }
 .reveal .caveat { margin-top: 12px; padding: 10px 20px; }
+.reveal section.dense .res { padding: 6px 14px; margin-bottom: 5px; }
+.reveal section.dense .res p:last-child { font-size: 16px; }
+.reveal section.dense .support li { margin-bottom: 4px; }
+.reveal section.dense .support { padding: 14px 22px; }
+.reveal .matrix td { padding: 5px 12px; height: 52px; }
+.reveal .legend p { margin: 6px 0 0 0; }
 </style>
 </head>
 <body class="quarto-light">
@@ -1280,7 +1286,7 @@ Roshni Khincha, Impact Analytics
 <p>By the end of this session, you will have:</p>
 <ul>
 <li>Seen where AI can support each stage of a survey, and which skills and tools we already have</li>
-<li>Installed a skill and tried it, on your own project or on a real DIME survey from Nepal</li>
+<li>Installed a skill and tried it, on your own project or on a demo based on a fielded survey</li>
 <li>Checked what the AI produced, and decided what to keep</li>
 </ul>
 <p><strong>We’ll cover:</strong> why it matters → stage by stage → choosing where to start → hands-on</p>
@@ -1303,7 +1309,7 @@ display:block!important;
 <h2>Before we begin: prerequisites</h2>
 <div class="body">
 <ul>
-<li>Access the <a href="%5Blink%20to%20be%20added%5D">training slides</a></li>
+<li>Access the <a href="https://github.com/dime-worldbank/ai-research-training/blob/ai-surveys/sessions/ai-surveys/slides/AI_for_Quantitative_Surveys_Team_Presentation.html">training slides</a></li>
 <li><strong>Visual Studio Code</strong> installed from the Software Center</li>
 <li>One AI assistant signed in within VS Code:
 <ul>
@@ -1311,11 +1317,11 @@ display:block!important;
 <li>Claude Code extension linked to a personal or team account</li>
 </ul></li>
 <li>Use your own project, or download the <a href="https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials">demo project</a></li>
-<li>Download the skill you want to try, from the <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness">skills library</a></li>
+<li>Download the skill you want to try, from the <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness">skills library</a></li>
 </ul>
 </div>
 <aside class="notes">
-<p>Participants can follow the demonstration if they cannot complete the setup. Some skills have extra needs, which the install slides cover.</p>
+<p>Participants can follow the demonstration if they cannot complete the setup. Some skills have extra needs, which the appendix covers.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1464,12 +1470,12 @@ display:block!important;
 <p>Survey design</p>
 </div>
 <div class="flow-desc">
-<p>Tested questions, wording checks, timelines, terms of reference, translation</p>
+<p>Tested questions, wording checks, translation</p>
 </div>
 </div>
 <div class="flow-col">
 <div class="flow-box">
-<p>Programming and testing</p>
+<p>Programming, testing and pilot</p>
 </div>
 <div class="flow-desc">
 <p>Paper to form, paper-versus-form checks, test runs</p>
@@ -1477,10 +1483,10 @@ display:block!important;
 </div>
 <div class="flow-col">
 <div class="flow-box">
-<p>Response collection and field work</p>
+<p>Field logistics</p>
 </div>
 <div class="flow-desc">
-<p>Training plans, manuals, practice interviews</p>
+<p>Timelines, terms of reference, training plans, manuals, practice interviews</p>
 </div>
 </div>
 <div class="flow-col">
@@ -1488,7 +1494,7 @@ display:block!important;
 <p>Data quality checks</p>
 </div>
 <div class="flow-desc">
-<p>Interview audits, transcription and translation, high-frequency checks</p>
+<p>Audio audits, transcription and translation, high-frequency checks</p>
 </div>
 </div>
 <div class="flow-col">
@@ -1536,8 +1542,6 @@ display:block!important;
 <li>Pull together the literature and how other surveys measure the same thing</li>
 <li>Find questions other teams have already tested, instead of starting from scratch</li>
 <li>Check wording for the usual problems: two questions in one, vague terms, no time period</li>
-<li>List every preparation step, check none is missing, and build the timeline</li>
-<li>Draft the terms of reference for the survey firm</li>
 <li>Translate into widely spoken languages</li>
 </ul>
 </div>
@@ -1552,14 +1556,6 @@ display:block!important;
 <div class="res">
 <p><span class="res-name">Instrument database</span><span class="pill works">IN THE WORKS</span></p>
 <p>A searchable, AI-supported database, plus a module builder, to help teams build questions and modules. People stay in the loop.</p>
-</div>
-<div class="res">
-<p><span class="res-name">survey-prep-timeline</span><span class="pill draft">DRAFT</span></p>
-<p>Lists every prep step, checks none is missing, and builds a timeline back from the start of data collection. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/survey-prep-timeline">Link</a></p>
-</div>
-<div class="res">
-<p><span class="res-name">tor-development-impact</span><span class="pill draft">DRAFT</span></p>
-<p>Writes a survey firm terms of reference from the standard template, or reviews one. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/tor-development-impact">Link</a></p>
 </div>
 </div>
 </div>
@@ -1581,10 +1577,10 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="stage-2-of-5-programming-and-testingprogramming-and-testing" class="slide level2">
-<h2><span class="stagelabel">STAGE 2 OF 5 | PROGRAMMING AND TESTING</span>Programming and testing</h2>
+<section id="stage-2-of-5-programming-testing-and-pilotprogramming-testing-and-pilot" class="slide level2">
+<h2><span class="stagelabel">STAGE 2 OF 5 | PROGRAMMING, TESTING AND PILOT</span>Programming, testing and pilot</h2>
 <div class="sub">
-<p>From a paper questionnaire to a working, tested form.</p>
+<p>From a paper questionnaire to a working form, tested and ready to pilot.</p>
 </div>
 <div class="body">
 <div class="cols">
@@ -1605,20 +1601,16 @@ display:block!important;
 <p>RESOURCES</p>
 </div>
 <div class="res">
-<p><span class="res-name">SurveyCTO skill</span><span class="pill avail">EXTERNAL</span></p>
+<p><span class="res-name">SurveyCTO skill</span><span class="pill partner">PARTNERS</span></p>
 <p>SurveyCTO’s own AI agent skill (public beta) for building, editing and debugging forms. <a href="https://github.com/surveycto/surveycto-agent-skill">Link</a></p>
 </div>
 <div class="res">
 <p><span class="res-name">xlsform-paper-sync</span><span class="pill draft">DRAFT</span></p>
-<p>Compares paper and programmed versions (flow, wording, choices, skips, constraints), and goes from paper to form or form to paper. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/xlsform-paper-sync">Link</a></p>
+<p>Compares paper and programmed versions (flow, wording, choices, skips, constraints), and goes from paper to form or form to paper. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/xlsform-paper-sync">Link</a></p>
 </div>
 <div class="res">
-<p><span class="res-name">Survey tester toolkit</span><span class="pill avail">EXTERNAL</span></p>
-<p>SurveyCTO tools for testing a form before fieldwork. <a href="https://github.com/surveycto/survey-tester-toolkit">Link</a></p>
-</div>
-<div class="res">
-<p><span class="res-name">Synthetic testing</span><span class="pill works">IN THE WORKS</span></p>
-<p>Imaginary respondents run through the programmed SurveyCTO form to test skip logic and paths.</p>
+<p><span class="res-name">Survey tester toolkit</span><span class="pill partner">PARTNERS, DRAFT</span></p>
+<p>SurveyCTO’s tools for testing a form before fieldwork, including synthetic respondents that run through the form to test skip logic and paths. <a href="https://github.com/surveycto/survey-tester-toolkit">Link</a></p>
 </div>
 </div>
 </div>
@@ -1640,8 +1632,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="stage-3-of-5-response-collection-and-field-workresponse-collection-and-field-work" class="slide level2">
-<h2><span class="stagelabel">STAGE 3 OF 5 | RESPONSE COLLECTION AND FIELD WORK</span>Response collection and field work</h2>
+<section id="stage-3-of-5-field-logisticsfield-logistics" class="slide level2 dense">
+<h2><span class="stagelabel">STAGE 3 OF 5 | FIELD LOGISTICS</span>Field logistics</h2>
 <div class="sub">
 <p>Get the team ready for the field, and keep an eye on things once it starts.</p>
 </div>
@@ -1652,6 +1644,7 @@ display:block!important;
 <p>HOW AI CAN HELP</p>
 </div>
 <ul>
+<li>Check the preparation steps, build the timeline, and draft the terms of reference for the survey firm</li>
 <li>Build the enumerator training plan: the agenda, a plan for quizzes and tests, a plan for field practice, and the selection steps</li>
 <li>Write the enumerator manual from your form</li>
 <li>Practice interviews with an AI playing the respondent</li>
@@ -1664,12 +1657,20 @@ display:block!important;
 <p>RESOURCES</p>
 </div>
 <div class="res">
+<p><span class="res-name">survey-prep-timeline</span><span class="pill draft">DRAFT</span></p>
+<p>Lists every prep step, checks none is missing, and builds a timeline back from the start of data collection. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/survey-prep-timeline">Link</a></p>
+</div>
+<div class="res">
+<p><span class="res-name">tor-development-impact</span><span class="pill draft">DRAFT</span></p>
+<p>Writes a survey firm terms of reference from the standard template, or reviews one. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/tor-development-impact">Link</a></p>
+</div>
+<div class="res">
 <p><span class="res-name">enum-training-plan</span><span class="pill draft">DRAFT</span></p>
-<p>Builds a training agenda, quiz and test plan, field practice plan and selection steps. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/enum-training-plan">Link</a></p>
+<p>Builds a training agenda, quiz and test plan, field practice plan and selection steps. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/enum-training-plan">Link</a></p>
 </div>
 <div class="res">
 <p><span class="res-name">enum-manual</span><span class="pill draft">DRAFT</span></p>
-<p>Writes an enumerator manual from your form and your answers to a few questions. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/enum-manual">Link</a></p>
+<p>Writes an enumerator manual from your form and your answers to a few questions. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/enum-manual">Link</a></p>
 </div>
 <div class="res">
 <p><span class="res-name">IVR and chatbots</span><span class="pill partner">PARTNERS</span></p>
@@ -1707,8 +1708,7 @@ display:block!important;
 <p>HOW AI CAN HELP</p>
 </div>
 <ul>
-<li>Transcribe and translate recorded interviews, then review them (see the LSMS audio audits)</li>
-<li>Set up back checks</li>
+<li>Transcribe and translate recorded interviews, then review them</li>
 <li>Spot odd patterns, skipped questions and changes to the question wording</li>
 <li>Pick which interviews a supervisor should look at first</li>
 <li>Summarize the findings so supervisors can act on them</li>
@@ -1719,7 +1719,7 @@ display:block!important;
 <p>RESOURCES</p>
 </div>
 <div class="res">
-<p><span class="res-name">HFC agent skill</span><span class="pill avail">EXTERNAL</span></p>
+<p><span class="res-name">HFC agent skill</span><span class="pill partner">PARTNERS</span></p>
 <p>Builds a data quality plan, develops and runs high-frequency checks, and generates a report. <a href="https://github.com/AigleBlanc/hfc-agent-skill">Link</a></p>
 </div>
 <div class="res">
@@ -1780,7 +1780,7 @@ display:block!important;
 </div>
 <div class="res">
 <p><span class="res-name">Reproducibility and analysis skills</span><span class="pill avail">AVAILABLE</span></p>
-<p>A good set from the AI Bootcamp materials (<a href="https://www.worldbank.org/en/about/unit/unit-dec/impactevaluation/analytics/impact-analytics/enablingresearch">Materials</a>), plus external libraries such as <a href="https://github.com/JonasWeinert/EconAgentSkills">EconAgentSkills</a>.</p>
+<p>A good set from the AI Bootcamp materials (<a href="https://www.worldbank.org/en/about/unit/unit-dec/impactevaluation/analytics/impact-analytics/enablingresearch">Materials</a>), plus other skills libraries such as <a href="https://github.com/JonasWeinert/EconAgentSkills">EconAgentSkills</a>.</p>
 </div>
 <div class="res">
 <p><span class="res-name">PII review</span><span class="pill works">IN THE WORKS</span></p>
@@ -1831,41 +1831,41 @@ display:block!important;
 <th style="text-align: left;">READY TO USE</th>
 <th style="text-align: left;">DRAFT</th>
 <th style="text-align: left;">IN THE WORKS</th>
-<th style="text-align: left;">UPCOMING AND PARTNERS</th>
+<th style="text-align: left;">PARTNERS</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Survey design</td>
 <td style="text-align: left;">Translation (common AI platforms)</td>
-<td style="text-align: left;">survey-prep-timeline<br>tor-development-impact</td>
+<td style="text-align: left;"></td>
 <td style="text-align: left;">Instrument database</td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Programming and testing</td>
-<td style="text-align: left;">SurveyCTO skill<br>Survey tester toolkit</td>
-<td style="text-align: left;">xlsform-paper-sync</td>
-<td style="text-align: left;">Synthetic testing</td>
+<td style="text-align: left;">Programming, testing and pilot</td>
 <td style="text-align: left;"></td>
+<td style="text-align: left;">xlsform-paper-sync</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">SurveyCTO skill (partner)<br>Survey tester toolkit</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Response collection and field work</td>
+<td style="text-align: left;">Field logistics</td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">enum-training-plan<br>enum-manual</td>
+<td style="text-align: left;">survey-prep-timeline<br>tor-development-impact<br>enum-training-plan<br>enum-manual</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">IVR and chatbots (LSMS)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Data quality checks</td>
-<td style="text-align: left;">HFC agent skill<br>iehfc</td>
+<td style="text-align: left;">HFC agent (Claude only)</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Audio audits (LSMS)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Cleaning, analysis and publication</td>
-<td style="text-align: left;">Code review skill<br>Reproducibility and analysis skills<br>EconAgentSkills (external)</td>
+<td style="text-align: left;">Code review skill<br>Reproducibility and analysis skills<br>EconAgentSkills</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">PII review (MDL)<br>MDL publication skill</td>
 <td style="text-align: left;"></td>
@@ -1914,11 +1914,11 @@ display:block!important;
 </div>
 <div class="res">
 <p><span class="res-name">survey-toolkit</span><span class="pill draft">DRAFT</span></p>
-<p>The overall starting point for all the skills. Tell it what you are working on and it points you to the right one. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/survey-toolkit">Link</a></p>
+<p>The overall starting point for all the skills. Tell it what you are working on and it points you to the right one. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/survey-toolkit">Link</a></p>
 </div>
 <div class="res">
-<p><span class="res-name">Everything else is a skill</span></p>
-<p>Planning, forms, training, quality checks and publication each have their own skill or tool, as we saw stage by stage.</p>
+<p><span class="res-name">Calls on other skills</span></p>
+<p>It calls on the relevant skills we discussed, based on the task.</p>
 </div>
 <div class="res">
 <p><span class="res-name">Good for</span></p>
@@ -2042,22 +2042,21 @@ display:block!important;
 <h1><span class="kicker">SECTION 04</span>Hands-on: try the skills</h1>
 
 </section>
-<section id="the-hands-on-in-five-parts" class="slide level2 roomy">
-<h2>The hands-on, in five parts</h2>
+<section id="the-hands-on-in-four-parts" class="slide level2 roomy">
+<h2>The hands-on, in four parts</h2>
 <div class="body">
 <p><strong>Install a skill and try it on real survey work.</strong></p>
 <div class="agenda">
 <ol type="1">
 <li><strong>Meet the skills.</strong> What each skill does.</li>
 <li><strong>Your own project.</strong> Pick any skill and try it on work you already have.</li>
-<li><strong>Get set up.</strong> What a skill is, what you need, and how to install one.</li>
-<li><strong>The demo.</strong> Go from a paper questionnaire to a working XLSForm, with a real DIME survey.</li>
+<li><strong>The demo.</strong> Go from a paper questionnaire to a working XLSForm, with a demo based on a fielded survey.</li>
 <li><strong>Check the results.</strong> What to look for, and what to watch out for.</li>
 </ol>
 </div>
 </div>
 <aside class="notes">
-<p>The section runs in five parts. The signpost at the top of each slide says which part you are in. You can try a skill on your own project, or follow the demo.</p>
+<p>The section runs in four parts. The signpost at the top of each slide says which part you are in. You can try a skill on your own project, or follow the demo. How skills work and how to install them are in the appendix.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -2070,50 +2069,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="hands-on-1-of-5-meet-the-skillswhat-xlsform-paper-sync-does" class="slide level2">
-<h2><span class="stagelabel">HANDS-ON | 1 OF 5 | MEET THE SKILLS</span>What <code>xlsform-paper-sync</code> does</h2>
-<div class="body">
-<div class="grid2 big tight">
-<div class="card">
-<div class="cardhead">
-<p><span class="letter">1</span> REVIEW A FORM</p>
-</div>
-<div class="lead">
-<p>Looks at the name, label, relevant and constraint columns and flags anything that looks wrong.</p>
-</div>
-</div>
-<div class="card">
-<div class="cardhead">
-<p><span class="letter">2</span> COMPARE PAPER AND FORM</p>
-</div>
-<div class="lead">
-<p>Checks flow, wording, choice lists, skip logic and constraints, and lists the differences.</p>
-</div>
-</div>
-<div class="card">
-<div class="cardhead">
-<p><span class="letter">3</span> PAPER TO FORM</p>
-</div>
-<div class="lead">
-<p>Creates a first version of the form from a paper questionnaire, working with the SurveyCTO skill.</p>
-</div>
-</div>
-<div class="card">
-<div class="cardhead">
-<p><span class="letter">4</span> FORM TO PAPER</p>
-</div>
-<div class="lead">
-<p>Creates a paper version from an existing form, so reviewers can read it without opening the XLSForm.</p>
-</div>
-</div>
-</div>
-<div class="caveat purple">
-<p><strong>GOOD TO KNOW</strong> It works from Markdown, with no custom Python. It is a draft, so feedback from real forms is very welcome. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/xlsform-paper-sync">Skill</a></p>
-</div>
-</div>
-</section>
-<section id="hands-on-1-of-5-meet-the-skillswhat-the-planning-skills-do" class="slide level2">
-<h2><span class="stagelabel">HANDS-ON | 1 OF 5 | MEET THE SKILLS</span>What the planning skills do</h2>
+<section id="hands-on-1-of-4-meet-the-skillswhat-the-planning-skills-do" class="slide level2">
+<h2><span class="stagelabel">HANDS-ON | 1 OF 4 | MEET THE SKILLS</span>What the planning skills do</h2>
 <div class="body">
 <div class="grid2 big tight">
 <div class="card">
@@ -2150,12 +2107,83 @@ display:block!important;
 </div>
 </div>
 <div class="caveat purple">
-<p><strong>BOTH ARE DRAFTS</strong> Try them on a real project and tell us what to fix. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/survey-prep-timeline">survey-prep-timeline</a> | <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/tor-development-impact">tor-development-impact</a></p>
+<p><strong>BOTH ARE DRAFTS</strong> Try them on a real project and tell us what to fix. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/survey-prep-timeline">survey-prep-timeline</a> | <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/tor-development-impact">tor-development-impact</a></p>
 </div>
 </div>
 </section>
-<section id="hands-on-1-of-5-meet-the-skillswhat-the-training-skills-do" class="slide level2">
-<h2><span class="stagelabel">HANDS-ON | 1 OF 5 | MEET THE SKILLS</span>What the training skills do</h2>
+<section id="hands-on-1-of-4-meet-the-skillswhat-the-surveycto-and-xlsform-skills-do" class="slide level2">
+<h2><span class="stagelabel">HANDS-ON | 1 OF 4 | MEET THE SKILLS</span>What the SurveyCTO and XLSForm skills do</h2>
+<div class="body">
+<div class="grid3 big compact">
+<div class="card">
+<div class="cardhead">
+<p><span class="letter">1</span> PAPER TO FORM</p>
+</div>
+<div class="lead">
+<p><code>xlsform-paper-sync</code> creates a first version of the form from a paper questionnaire, working with the SurveyCTO skill.</p>
+</div>
+</div>
+<div class="card">
+<div class="cardhead">
+<p><span class="letter">2</span> FORM TO PAPER</p>
+</div>
+<div class="lead">
+<p>It creates a paper version from an existing form, so reviewers can read it without opening the XLSForm.</p>
+</div>
+</div>
+<div class="card">
+<div class="cardhead">
+<p><span class="letter">3</span> COMPARE PAPER AND FORM</p>
+</div>
+<div class="lead">
+<p>It checks flow, wording, choice lists, skip logic and constraints, and lists the differences.</p>
+</div>
+</div>
+<div class="card">
+<div class="cardhead">
+<p><span class="letter">4</span> REVIEW A FORM</p>
+</div>
+<div class="lead">
+<p>It looks at the name, label, relevant and constraint columns and flags anything that looks wrong.</p>
+</div>
+</div>
+<div class="card">
+<div class="cardhead">
+<p><span class="letter">5</span> CREATE AND EDIT FORMS</p>
+</div>
+<div class="lead">
+<p>The SurveyCTO skill helps create forms from a description in plain language, and edit, debug, translate and convert them.</p>
+</div>
+</div>
+<div class="card">
+<div class="cardhead">
+<p><span class="letter">6</span> TEST BEFORE FIELDWORK</p>
+</div>
+<div class="lead">
+<p>The survey tester toolkit gives you tools to test a SurveyCTO form before fieldwork.</p>
+</div>
+</div>
+</div>
+<div class="caveat purple">
+<p><strong>DRAFT AND BETA</strong> <code>xlsform-paper-sync</code> is a draft and works from Markdown, with no custom Python. SurveyCTO says its skill is in public beta. Review the output. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/xlsform-paper-sync">xlsform-paper-sync</a> | <a href="https://github.com/surveycto/surveycto-agent-skill">SurveyCTO skill</a> | <a href="https://github.com/surveycto/survey-tester-toolkit">Tester toolkit</a></p>
+</div>
+</div>
+<aside class="notes">
+<p>xlsform-paper-sync is a draft, so feedback from real forms is very helpful. SurveyCTO describes its skill as a public beta that can make mistakes.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="hands-on-1-of-4-meet-the-skillswhat-the-training-skills-do" class="slide level2">
+<h2><span class="stagelabel">HANDS-ON | 1 OF 4 | MEET THE SKILLS</span>What the training skills do</h2>
 <div class="body">
 <div class="grid2 big tight">
 <div class="card">
@@ -2192,12 +2220,12 @@ display:block!important;
 </div>
 </div>
 <div class="caveat purple">
-<p><strong>BOTH ARE DRAFTS</strong> <code>enum-manual</code> works from Markdown, with no custom Python. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/enum-training-plan">enum-training-plan</a> | <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/enum-manual">enum-manual</a></p>
+<p><strong>BOTH ARE DRAFTS</strong> <code>enum-manual</code> works from Markdown, with no custom Python. <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/enum-training-plan">enum-training-plan</a> | <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/enum-manual">enum-manual</a></p>
 </div>
 </div>
 </section>
-<section id="hands-on-1-of-5-meet-the-skillswhat-the-hfc-agent-skill-does" class="slide level2">
-<h2><span class="stagelabel">HANDS-ON | 1 OF 5 | MEET THE SKILLS</span>What the HFC agent skill does</h2>
+<section id="hands-on-1-of-4-meet-the-skillswhat-the-hfc-agent-skill-does" class="slide level2">
+<h2><span class="stagelabel">HANDS-ON | 1 OF 4 | MEET THE SKILLS</span>What the HFC agent skill does</h2>
 <div class="body">
 <div class="grid2 big tight">
 <div class="card">
@@ -2238,7 +2266,7 @@ display:block!important;
 </div>
 </div>
 <aside class="notes">
-<p>Based on the skill’s README: 14 check modules, a short and a detailed HTML report, a shared issue_tracking.xlsx, and an Updated Data folder so raw data is never changed. It is built by someone outside our team, so it is shown as external.</p>
+<p>Based on the skill’s README: 14 check modules, a short and a detailed HTML report, a shared issue_tracking.xlsx, and an Updated Data folder so raw data is never changed. It is built by someone outside our team, so it is shown as a partner skill.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -2251,50 +2279,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="hands-on-1-of-5-meet-the-skillswhat-the-surveycto-tools-do" class="slide level2">
-<h2><span class="stagelabel">HANDS-ON | 1 OF 5 | MEET THE SKILLS</span>What the SurveyCTO tools do</h2>
-<div class="body">
-<div class="grid2 big tight">
-<div class="card">
-<div class="cardhead">
-<p><span class="letter">1</span> CREATE FORMS</p>
-</div>
-<div class="lead">
-<p>The SurveyCTO skill helps create forms from a description in plain language, and edit and debug them.</p>
-</div>
-</div>
-<div class="card">
-<div class="cardhead">
-<p><span class="letter">2</span> TRANSLATE FORMS</p>
-</div>
-<div class="lead">
-<p>It can help translate a form into other languages.</p>
-</div>
-</div>
-<div class="card">
-<div class="cardhead">
-<p><span class="letter">3</span> CONVERT OTHER FORMS</p>
-</div>
-<div class="lead">
-<p>It can help turn forms from other platforms into SurveyCTO forms.</p>
-</div>
-</div>
-<div class="card">
-<div class="cardhead">
-<p><span class="letter">4</span> TEST BEFORE FIELDWORK</p>
-</div>
-<div class="lead">
-<p>The survey tester toolkit gives you tools to test a SurveyCTO form before fieldwork.</p>
-</div>
-</div>
-</div>
-<div class="caveat">
-<p><strong>BETA, SO REVIEW</strong> SurveyCTO says its skill is in public beta and can make mistakes. Always review the output before you use it. <a href="https://github.com/surveycto/surveycto-agent-skill">SurveyCTO skill</a> | <a href="https://github.com/surveycto/survey-tester-toolkit">Tester toolkit</a></p>
-</div>
-</div>
-</section>
-<section id="hands-on-2-of-5-your-own-projecttwo-ways-to-try-a-skill" class="slide level2">
-<h2><span class="stagelabel">HANDS-ON | 2 OF 5 | YOUR OWN PROJECT</span>Two ways to try a skill</h2>
+<section id="hands-on-2-of-4-your-own-projecttwo-ways-to-try-a-skill" class="slide level2">
+<h2><span class="stagelabel">HANDS-ON | 2 OF 4 | YOUR OWN PROJECT</span>Two ways to try a skill</h2>
 <div class="body">
 <div class="grid2 big tight tall2">
 <div class="card">
@@ -2310,29 +2296,29 @@ display:block!important;
 <p><span class="letter">2</span> THE DEMO</p>
 </div>
 <div class="lead">
-<p>Use the FANSEP demo folder and <code>xlsform-paper-sync</code>, with a real DIME survey from Nepal. <a href="https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials">Demo files</a></p>
+<p>Use the demo folder and <code>xlsform-paper-sync</code>, based on a fielded survey. <a href="https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials">Demo files</a></p>
 </div>
 </div>
 </div>
 <div class="caveat purple">
-<p><strong>NOT SURE WHICH SKILL?</strong> Ask <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/survey-toolkit"><code>survey-toolkit</code></a>. It asks a few questions and points you to the right one.</p>
+<p><strong>NOT SURE WHICH SKILL?</strong> Ask <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/survey-toolkit"><code>survey-toolkit</code></a>. It asks a few questions and points you to the right one.</p>
 </div>
 </div>
 </section>
-<section id="hands-on-2-of-5-your-own-projectyour-own-project-set-up" class="slide level2 roomy">
-<h2><span class="stagelabel">HANDS-ON | 2 OF 5 | YOUR OWN PROJECT</span>Your own project: set up</h2>
+<section id="hands-on-2-of-4-your-own-projectyour-own-project-set-up" class="slide level2 roomy">
+<h2><span class="stagelabel">HANDS-ON | 2 OF 4 | YOUR OWN PROJECT</span>Your own project: set up</h2>
 <div class="body">
 <ol type="1">
 <li>Pick a skill from the last few slides</li>
-<li>Install it the way its README says (usually into <code>.agents/skills/</code>). The set-up slides come next</li>
+<li>Install it the way its README says (usually into <code>.agents/skills/</code>). The appendix shows how</li>
 <li>Open your project folder in VS Code: <strong>File &gt; Open Folder</strong> (the folder, not a single file)</li>
 <li>Open the Copilot Chat or Claude Code panel</li>
 </ol>
 <p>Always work on copies of your files.</p>
 </div>
 </section>
-<section id="hands-on-2-of-5-your-own-projectyour-own-project-what-to-ask" class="slide level2 asktable">
-<h2><span class="stagelabel">HANDS-ON | 2 OF 5 | YOUR OWN PROJECT</span>Your own project: what to ask</h2>
+<section id="hands-on-2-of-4-your-own-projectyour-own-project-what-to-ask" class="slide level2 asktable">
+<h2><span class="stagelabel">HANDS-ON | 2 OF 4 | YOUR OWN PROJECT</span>Your own project: what to ask</h2>
 <div class="sub">
 <p>Start any request with “Read [skill-name]/SKILL.md and use it to…”. These are ideas to adapt.</p>
 </div>
@@ -2346,48 +2332,197 @@ display:block!important;
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/survey-prep-timeline"><code>survey-prep-timeline</code></a></td>
+<td style="text-align: left;"><a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/survey-prep-timeline"><code>survey-prep-timeline</code></a></td>
 <td style="text-align: left;">Check my survey preparation plan and build a timeline back from the start of data collection</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/tor-development-impact"><code>tor-development-impact</code></a></td>
+<td style="text-align: left;"><a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/tor-development-impact"><code>tor-development-impact</code></a></td>
 <td style="text-align: left;">Create a terms of reference for a survey firm for [PROJECT], or review this one</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/xlsform-paper-sync"><code>xlsform-paper-sync</code></a></td>
-<td style="text-align: left;">Compare [PAPER QUESTIONNAIRE] with [XLSFORM] and list every difference</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/enum-training-plan"><code>enum-training-plan</code></a></td>
-<td style="text-align: left;">Build a training plan for enumerators for [XLSFORM]</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/enum-manual"><code>enum-manual</code></a></td>
-<td style="text-align: left;">Write an enumerator manual from [XLSFORM]</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="https://github.com/AigleBlanc/hfc-agent-skill">HFC agent skill</a></td>
-<td style="text-align: left;">Run HFCs</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://github.com/surveycto/surveycto-agent-skill">SurveyCTO skill</a></td>
 <td style="text-align: left;">Create a form from this description: [DESCRIPTION]</td>
 </tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/xlsform-paper-sync"><code>xlsform-paper-sync</code></a></td>
+<td style="text-align: left;">Compare [PAPER QUESTIONNAIRE] with [XLSFORM] and list every difference</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/enum-training-plan"><code>enum-training-plan</code></a></td>
+<td style="text-align: left;">Build a training plan for enumerators for [XLSFORM]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/enum-manual"><code>enum-manual</code></a></td>
+<td style="text-align: left;">Write an enumerator manual from [XLSFORM]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://github.com/AigleBlanc/hfc-agent-skill">HFC agent skill</a></td>
+<td style="text-align: left;">Run HFCs</td>
+</tr>
 </tbody>
 </table>
 </div>
 </section>
-<section id="hands-on-3-of-5-get-set-upwhat-is-an-ai-skill" class="slide level2">
-<h2><span class="stagelabel">HANDS-ON | 3 OF 5 | GET SET UP</span>What is an AI skill?</h2>
+<section id="hands-on-3-of-4-the-demothe-demo-project" class="slide level2">
+<h2><span class="stagelabel">HANDS-ON | 3 OF 4 | THE DEMO</span>The demo project</h2>
+<div class="sub">
+<p>Taken from an actually fielded survey, available in the <a href="https://microdata.worldbank.org/catalog/4557">World Bank Microdata Library</a>. We use two modules: the household roster and farmer group membership.</p>
+</div>
+<div class="body">
+<div class="grid3 big">
+<div class="card">
+<div class="cardhead">
+<p><span class="letter">A</span> FORM TO PAPER</p>
+</div>
+<div class="lead">
+<p>Start with the XLSForm. Make a paper questionnaire a reviewer can read.</p>
+</div>
+</div>
+<div class="card">
+<div class="cardhead">
+<p><span class="letter">B</span> PAPER TO FORM</p>
+</div>
+<div class="lead">
+<p>Start with the paper questionnaire. Build the form, then compare it with the real one.</p>
+</div>
+</div>
+<div class="card">
+<div class="cardhead">
+<p><span class="letter">C</span> FIND THE DIFFERENCES</p>
+</div>
+<div class="lead">
+<p>A paper questionnaire and a form that do not quite match. How many differences can you find?</p>
+</div>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>The answer key and the list of planted differences are in the facilitator-notes folder. Source: Microdata Library, reference ID NPL_2021_FANSEPIE-BL_v01_M, DOI 10.48529/0kye-j387.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="hands-on-3-of-4-the-demodemo-set-up" class="slide level2 roomy">
+<h2><span class="stagelabel">HANDS-ON | 3 OF 4 | THE DEMO</span>Demo: set up</h2>
+<div class="body">
+<ol type="1">
+<li>Download the demo folder from GitHub: <a href="https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials">demo files</a></li>
+<li>Unzip it and save the <code>fansep-demo</code> folder on your computer</li>
+<li>Copy the skills (<a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/xlsform-paper-sync">xlsform-paper-sync</a> and the <a href="https://github.com/surveycto/surveycto-agent-skill">SurveyCTO skill</a>) into its <code>.agents/skills/</code> folder</li>
+<li>Open the demo folder in VS Code: <strong>File &gt; Open Folder</strong></li>
+<li>Open the Copilot Chat or Claude Code panel</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a href></a>fansep-demo/</span>
+<span id="cb1-2"><a href></a>├── .agents/skills/                       (the skills go here)</span>
+<span id="cb1-3"><a href></a>├── 01-demo-form/                         the two modules, as an XLSForm</span>
+<span id="cb1-4"><a href></a>├── 02-exercise-A-form-to-paper/</span>
+<span id="cb1-5"><a href></a>├── 03-exercise-B-paper-to-form/</span>
+<span id="cb1-6"><a href></a>└── 04-exercise-C-find-the-differences/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="hands-on-3-of-4-the-demoexercise-a-form-to-paper" class="slide level2 exercise">
+<h2><span class="stagelabel">HANDS-ON | 3 OF 4 | THE DEMO</span>Exercise A: form to paper</h2>
+<div class="body">
+<p><strong>Goal:</strong> make a paper questionnaire from the XLSForm.</p>
+<p><strong>Files:</strong> <a href="https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials">demo files</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a href></a>Read xlsform-paper-sync/SKILL.md and use it to create a paper</span>
+<span id="cb2-2"><a href></a>questionnaire from 01-demo-form/fansep_demo_modules.xlsx.</span>
+<span id="cb2-3"><a href></a>Use the English labels. Save it as a Word file. Do not change the form.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Are all the questions there, in the right order?</li>
+<li>Does the paper show who is asked what, and the valid answers?</li>
+<li>Is the original form unchanged?</li>
+</ul>
+</div>
+</section>
+<section id="hands-on-3-of-4-the-demoexercise-b-paper-to-form" class="slide level2 exercise">
+<h2><span class="stagelabel">HANDS-ON | 3 OF 4 | THE DEMO</span>Exercise B: paper to form</h2>
+<div class="body">
+<p><strong>Goal:</strong> build the form from the paper questionnaire, then compare it with the real one.</p>
+<p><strong>Files:</strong> <a href="https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials">demo files</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a href></a>1. Read xlsform-paper-sync/SKILL.md and the SurveyCTO skill. Create an</span>
+<span id="cb3-2"><a href></a>   XLSForm from 03-exercise-B-paper-to-form/paper_questionnaire.docx.</span>
+<span id="cb3-3"><a href></a>2. Compare it with 01-demo-form/fansep_demo_modules.xlsx and list every</span>
+<span id="cb3-4"><a href></a>   difference. Say which ones matter and which are probably harmless.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Did it build both repeat groups, with matching skip logic and constraints?</li>
+<li>Which differences are real mistakes, and which are harmless?</li>
+</ul>
+</div>
+</section>
+<section id="hands-on-3-of-4-the-demoexercise-c-find-the-differences" class="slide level2 exercise">
+<h2><span class="stagelabel">HANDS-ON | 3 OF 4 | THE DEMO</span>Exercise C: find the differences</h2>
+<div class="body">
+<p><strong>Goal:</strong> find where a form no longer matches its paper questionnaire. Some differences have been planted.</p>
+<p><strong>Files:</strong> <a href="https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials">demo files</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a href></a>Read xlsform-paper-sync/SKILL.md and use it to compare the paper</span>
+<span id="cb4-2"><a href></a>questionnaire with the form in 04-exercise-C-find-the-differences/.</span>
+<span id="cb4-3"><a href></a>For each difference give the question, what each says, and where to</span>
+<span id="cb4-4"><a href></a>fix it. Do not change any files.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Is each difference real? Open the cell it points to.</li>
+<li>Is it clear enough to fix?</li>
+<li>Did it miss any you found by hand?</li>
+</ul>
+</div>
+</section>
+<section id="hands-on-4-of-4-check-the-resultscheck-what-comes-back" class="slide level2 roomy">
+<h2><span class="stagelabel">HANDS-ON | 4 OF 4 | CHECK THE RESULTS</span>Check what comes back</h2>
+<div class="body">
+<ul>
+<li>Did it find the right files and say what it could not read?</li>
+<li>Do the differences it lists match what you can see yourself?</li>
+<li>Did it miss a skip pattern or a constraint you know is there?</li>
+<li>Did it change anything you did not ask it to change?</li>
+<li>Does the form behave as expected when you test it in SurveyCTO?</li>
+</ul>
+<p>Fix problems before you accept the output. Tell it what it got wrong and ask again.</p>
+</div>
+</section>
+<section id="hands-on-4-of-4-check-the-resultswhat-to-watch-for" class="slide level2 roomy">
+<h2><span class="stagelabel">HANDS-ON | 4 OF 4 | CHECK THE RESULTS</span>What to watch for</h2>
+<div class="body">
+<ul>
+<li><strong>It is a draft.</strong> Expect to correct things, and tell us what you find.</li>
+<li><strong>Paper and form can both be out of date.</strong> The assistant cannot know which one is right. You decide.</li>
+<li><strong>Give it context.</strong> Tell the assistant about your survey: its purpose, protocol, sample and languages. Without that, its answers are less trustworthy.</li>
+<li><strong>It can only check what you give it.</strong> If the paper version is missing a page, so is the check.</li>
+<li><strong>Test the form for real.</strong> Use the <a href="https://github.com/surveycto/survey-tester-toolkit">survey tester toolkit</a> or a test run in SurveyCTO before fieldwork.</li>
+<li><strong>If Copilot Chat shows a Claude CLI error,</strong> start a new chat and check that <strong>Local</strong> is selected.</li>
+</ul>
+</div>
+</section>
+<section id="start-with-the-bottleneck-not-the-technology." class="slide level2 closing" data-background-color="#530153">
+<h2>Start with the bottleneck, not the technology.</h2>
+<p>Questions and discussion</p>
+</section></section>
+<section>
+<section id="appendixbackground-and-set-up" class="title-slide slide level1 divider center" data-background-color="#530153">
+<h1><span class="kicker">APPENDIX</span>Background and set-up</h1>
+
+</section>
+<section id="appendixwhat-is-an-ai-skill" class="slide level2">
+<h2><span class="stagelabel">APPENDIX</span>What is an AI skill?</h2>
 <div class="body">
 <div class="card lead">
 <p>A skill is a saved set of instructions, templates and checklists that an AI assistant reads before it starts a task.</p>
 <p>Think of it as a recipe card with the ingredients attached. The assistant follows our method instead of making it up each time.</p>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a href></a>a-skill/</span>
-<span id="cb1-2"><a href></a>├── SKILL.md       the instructions the assistant reads</span>
-<span id="cb1-3"><a href></a>├── references/    standards and checklists it can look up</span>
-<span id="cb1-4"><a href></a>└── assets/        templates and starter files</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a href></a>a-skill/</span>
+<span id="cb5-2"><a href></a>├── SKILL.md       the instructions the assistant reads</span>
+<span id="cb5-3"><a href></a>├── references/    standards and checklists it can look up</span>
+<span id="cb5-4"><a href></a>└── assets/        templates and starter files</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="grid2 tight">
 <div class="card">
 <div class="cardhead">
@@ -2417,8 +2552,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="hands-on-3-of-5-get-set-upa-skill-makes-good-practice-easy-to-repeat" class="slide level2 bigtable">
-<h2><span class="stagelabel">HANDS-ON | 3 OF 5 | GET SET UP</span>A skill makes good practice easy to repeat</h2>
+<section id="appendixa-skill-makes-good-practice-easy-to-repeat" class="slide level2 bigtable">
+<h2><span class="stagelabel">APPENDIX</span>A skill makes good practice easy to repeat</h2>
 <div class="body">
 <table class="caption-top">
 <colgroup>
@@ -2455,26 +2590,26 @@ display:block!important;
 </div>
 </div>
 </section>
-<section id="hands-on-3-of-5-get-set-uphow-to-install-a-skill" class="slide level2 roomy">
-<h2><span class="stagelabel">HANDS-ON | 3 OF 5 | GET SET UP</span>How to install a skill</h2>
+<section id="appendixhow-to-install-a-skill" class="slide level2 roomy">
+<h2><span class="stagelabel">APPENDIX</span>How to install a skill</h2>
 <div class="body">
 <ol type="1">
-<li>Get the skill folder from the <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness">skills library</a></li>
+<li>Get the skill folder from the <a href="https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness">skills library</a></li>
 <li>Create a <code>.agents/skills/</code> folder at the root of your project</li>
 <li>Copy the <strong>complete</strong> skill folder into it</li>
 <li>Open the project in VS Code and tell the assistant to read the skill’s <code>SKILL.md</code></li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a href></a>your-project/</span>
-<span id="cb2-2"><a href></a>└── .agents/</span>
-<span id="cb2-3"><a href></a>    └── skills/</span>
-<span id="cb2-4"><a href></a>        └── xlsform-paper-sync/</span>
-<span id="cb2-5"><a href></a>            ├── SKILL.md</span>
-<span id="cb2-6"><a href></a>            └── ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a href></a>your-project/</span>
+<span id="cb6-2"><a href></a>└── .agents/</span>
+<span id="cb6-3"><a href></a>    └── skills/</span>
+<span id="cb6-4"><a href></a>        └── xlsform-paper-sync/</span>
+<span id="cb6-5"><a href></a>            ├── SKILL.md</span>
+<span id="cb6-6"><a href></a>            └── ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>.agents/skills/</code> is a convention. Use your assistant’s own skills folder if it has one.</p>
 </div>
 </section>
-<section id="hands-on-3-of-5-get-set-upsome-skills-have-their-own-set-up" class="slide level2">
-<h2><span class="stagelabel">HANDS-ON | 3 OF 5 | GET SET UP</span>Some skills have their own set-up</h2>
+<section id="appendixsome-skills-have-their-own-set-up" class="slide level2">
+<h2><span class="stagelabel">APPENDIX</span>Some skills have their own set-up</h2>
 <div class="body">
 <div class="grid3 big">
 <div class="card">
@@ -2519,149 +2654,6 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-</section>
-<section id="hands-on-4-of-5-the-demothe-demo-project-a-real-dime-survey" class="slide level2">
-<h2><span class="stagelabel">HANDS-ON | 4 OF 5 | THE DEMO</span>The demo project: a real DIME survey</h2>
-<div class="sub">
-<p>Food and Nutrition Security Enhancement Project baseline, Nepal 2021. A household survey collected with SurveyCTO, and public in the <a href="https://microdata.worldbank.org/catalog/4557">Microdata Library</a>. We use two modules: the household roster and farmer group membership.</p>
-</div>
-<div class="body">
-<div class="grid3 big">
-<div class="card">
-<div class="cardhead">
-<p><span class="letter">A</span> FORM TO PAPER</p>
-</div>
-<div class="lead">
-<p>Start with the XLSForm. Make a paper questionnaire a reviewer can read.</p>
-</div>
-</div>
-<div class="card">
-<div class="cardhead">
-<p><span class="letter">B</span> PAPER TO FORM</p>
-</div>
-<div class="lead">
-<p>Start with the paper questionnaire. Build the form, then compare it with the real one.</p>
-</div>
-</div>
-<div class="card">
-<div class="cardhead">
-<p><span class="letter">C</span> FIND THE DIFFERENCES</p>
-</div>
-<div class="lead">
-<p>A paper questionnaire and a form that do not quite match. How many differences can you find?</p>
-</div>
-</div>
-</div>
-</div>
-<aside class="notes">
-<p>The answer key and the list of planted differences are in the facilitator-only folder. Do not show them to participants. Source: Microdata Library, reference ID NPL_2021_FANSEPIE-BL_v01_M, DOI 10.48529/0kye-j387.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-</section>
-<section id="hands-on-4-of-5-the-demodemo-set-up" class="slide level2 roomy">
-<h2><span class="stagelabel">HANDS-ON | 4 OF 5 | THE DEMO</span>Demo: set up</h2>
-<div class="body">
-<ol type="1">
-<li>Download the demo folder from GitHub: <a href="https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials">demo files</a></li>
-<li>Copy the skills (<a href="https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/xlsform-paper-sync">xlsform-paper-sync</a> and the <a href="https://github.com/surveycto/surveycto-agent-skill">SurveyCTO skill</a>) into its <code>.agents/skills/</code> folder</li>
-<li>Open the demo folder in VS Code: <strong>File &gt; Open Folder</strong></li>
-<li>Open the Copilot Chat or Claude Code panel</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a href></a>fansep-demo/</span>
-<span id="cb3-2"><a href></a>├── .agents/skills/                       (the skills go here)</span>
-<span id="cb3-3"><a href></a>├── 01-demo-form/                         the two modules, as an XLSForm</span>
-<span id="cb3-4"><a href></a>├── 02-exercise-A-form-to-paper/</span>
-<span id="cb3-5"><a href></a>├── 03-exercise-B-paper-to-form/</span>
-<span id="cb3-6"><a href></a>└── 04-exercise-C-find-the-differences/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="hands-on-4-of-5-the-demoexercise-a-form-to-paper" class="slide level2 exercise">
-<h2><span class="stagelabel">HANDS-ON | 4 OF 5 | THE DEMO</span>Exercise A: form to paper</h2>
-<div class="body">
-<p><strong>Goal:</strong> make a paper questionnaire from the XLSForm.</p>
-<p><strong>Files:</strong> <a href="https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials">demo files</a></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a href></a>Read xlsform-paper-sync/SKILL.md and use it to create a paper</span>
-<span id="cb4-2"><a href></a>questionnaire from 01-demo-form/fansep_demo_modules.xlsx.</span>
-<span id="cb4-3"><a href></a>Use the English labels. Save it as a Word file. Do not change the form.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Check:</strong></p>
-<ul>
-<li>Are all the questions there, in the right order?</li>
-<li>Does the paper show who is asked what, and the valid answers?</li>
-<li>Is the original form unchanged?</li>
-</ul>
-</div>
-</section>
-<section id="hands-on-4-of-5-the-demoexercise-b-paper-to-form" class="slide level2 exercise">
-<h2><span class="stagelabel">HANDS-ON | 4 OF 5 | THE DEMO</span>Exercise B: paper to form</h2>
-<div class="body">
-<p><strong>Goal:</strong> build the form from the paper questionnaire, then compare it with the real one.</p>
-<p><strong>Files:</strong> <a href="https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials">demo files</a></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a href></a>1. Read xlsform-paper-sync/SKILL.md and the SurveyCTO skill. Create an</span>
-<span id="cb5-2"><a href></a>   XLSForm from 03-exercise-B-paper-to-form/paper_questionnaire.docx.</span>
-<span id="cb5-3"><a href></a>2. Compare it with 01-demo-form/fansep_demo_modules.xlsx and list every</span>
-<span id="cb5-4"><a href></a>   difference. Say which ones matter and which are probably harmless.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Check:</strong></p>
-<ul>
-<li>Did it build both repeat groups, with matching skip logic and constraints?</li>
-<li>Which differences are real mistakes, and which are harmless?</li>
-</ul>
-</div>
-</section>
-<section id="hands-on-4-of-5-the-demoexercise-c-find-the-differences" class="slide level2 exercise">
-<h2><span class="stagelabel">HANDS-ON | 4 OF 5 | THE DEMO</span>Exercise C: find the differences</h2>
-<div class="body">
-<p><strong>Goal:</strong> find where a form no longer matches its paper questionnaire. Some differences have been planted.</p>
-<p><strong>Files:</strong> <a href="https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials">demo files</a></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a href></a>Read xlsform-paper-sync/SKILL.md and use it to compare the paper</span>
-<span id="cb6-2"><a href></a>questionnaire with the form in 04-exercise-C-find-the-differences/.</span>
-<span id="cb6-3"><a href></a>For each difference give the question, what each says, and where to</span>
-<span id="cb6-4"><a href></a>fix it. Do not change any files.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Check:</strong></p>
-<ul>
-<li>Is each difference real? Open the cell it points to.</li>
-<li>Is it clear enough to fix?</li>
-<li>Did it miss any you found by hand?</li>
-</ul>
-</div>
-</section>
-<section id="hands-on-5-of-5-check-the-resultscheck-what-comes-back" class="slide level2 roomy">
-<h2><span class="stagelabel">HANDS-ON | 5 OF 5 | CHECK THE RESULTS</span>Check what comes back</h2>
-<div class="body">
-<ul>
-<li>Did it find the right files and say what it could not read?</li>
-<li>Do the differences it lists match what you can see yourself?</li>
-<li>Did it miss a skip pattern or a constraint you know is there?</li>
-<li>Did it change anything you did not ask it to change?</li>
-<li>Does the form behave as expected when you test it in SurveyCTO?</li>
-</ul>
-<p>Fix problems before you accept the output. Tell it what it got wrong and ask again.</p>
-</div>
-</section>
-<section id="hands-on-5-of-5-check-the-resultswhat-to-watch-for" class="slide level2 roomy">
-<h2><span class="stagelabel">HANDS-ON | 5 OF 5 | CHECK THE RESULTS</span>What to watch for</h2>
-<div class="body">
-<ul>
-<li><strong>It is a draft.</strong> Expect to correct things, and tell us what you find.</li>
-<li><strong>Paper and form can both be out of date.</strong> The assistant cannot know which one is right. You decide.</li>
-<li><strong>Give it context.</strong> Tell the assistant about your survey: its purpose, protocol, sample and languages. Without that, its answers are less trustworthy.</li>
-<li><strong>It can only check what you give it.</strong> If the paper version is missing a page, so is the check.</li>
-<li><strong>Test the form for real.</strong> Use the <a href="https://github.com/surveycto/survey-tester-toolkit">survey tester toolkit</a> or a test run in SurveyCTO before fieldwork.</li>
-<li><strong>If Copilot Chat shows a Claude CLI error,</strong> start a new chat and check that <strong>Local</strong> is selected.</li>
-</ul>
-</div>
-</section>
-<section id="start-with-the-bottleneck-not-the-technology." class="slide level2 closing" data-background-color="#530153">
-<h2>Start with the bottleneck, not the technology.</h2>
-<p>Questions and discussion</p>
 
 </section></section>
     </div>

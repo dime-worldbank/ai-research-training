@@ -246,6 +246,13 @@ format:
         .reveal .support { min-height: 0; }
         .reveal .res { padding: 8px 16px; margin-bottom: 7px; }
         .reveal .caveat { margin-top: 12px; padding: 10px 20px; }
+
+        .reveal section.dense .res { padding: 6px 14px; margin-bottom: 5px; }
+        .reveal section.dense .res p:last-child { font-size: 16px; }
+        .reveal section.dense .support li { margin-bottom: 4px; }
+        .reveal section.dense .support { padding: 14px 22px; }
+        .reveal .matrix td { padding: 5px 12px; height: 52px; }
+        .reveal .legend p { margin: 6px 0 0 0; }
         </style>
 ---
 ## Objective {.roomy}
@@ -254,7 +261,7 @@ format:
 By the end of this session, you will have:
 
 - Seen where AI can support each stage of a survey, and which skills and tools we already have
-- Installed a skill and tried it, on your own project or on a real DIME survey from Nepal
+- Installed a skill and tried it, on your own project or on a demo based on a fielded survey
 - Checked what the AI produced, and decided what to keep
 
 **We'll cover:** why it matters → stage by stage → choosing where to start → hands-on
@@ -267,17 +274,17 @@ Keep this short. The hands-on part is the heart of the session, so protect its t
 ## Before we begin: prerequisites {.roomy}
 
 :::::: {.body}
-- Access the [training slides]([link to be added])
+- Access the [training slides](https://github.com/dime-worldbank/ai-research-training/blob/ai-surveys/sessions/ai-surveys/slides/AI_for_Quantitative_Surveys_Team_Presentation.html)
 - **Visual Studio Code** installed from the Software Center
 - One AI assistant signed in within VS Code:
     - GitHub Copilot with the Copilot Chat extension and a Claude model
     - Claude Code extension linked to a personal or team account
 - Use your own project, or download the [demo project](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
-- Download the skill you want to try, from the [skills library](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness)
+- Download the skill you want to try, from the [skills library](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness)
 ::::::
 
 ::: {.notes}
-Participants can follow the demonstration if they cannot complete the setup. Some skills have extra needs, which the install slides cover.
+Participants can follow the demonstration if they cannot complete the setup. Some skills have extra needs, which the appendix covers.
 :::
 
 # [SECTION 01]{.kicker}Why it matters {.divider background-color="#530153"}
@@ -411,13 +418,13 @@ A practical view for teams who run surveys.
 Survey design
 :::
 ::: {.flow-desc}
-Tested questions, wording checks, timelines, terms of reference, translation
+Tested questions, wording checks, translation
 :::
 :::
 
 ::: {.flow-col}
 ::: {.flow-box}
-Programming and testing
+Programming, testing and pilot
 :::
 ::: {.flow-desc}
 Paper to form, paper-versus-form checks, test runs
@@ -426,10 +433,10 @@ Paper to form, paper-versus-form checks, test runs
 
 ::: {.flow-col}
 ::: {.flow-box}
-Response collection and field work
+Field logistics
 :::
 ::: {.flow-desc}
-Training plans, manuals, practice interviews
+Timelines, terms of reference, training plans, manuals, practice interviews
 :::
 :::
 
@@ -438,7 +445,7 @@ Training plans, manuals, practice interviews
 Data quality checks
 :::
 ::: {.flow-desc}
-Interview audits, transcription and translation, high-frequency checks
+Audio audits, transcription and translation, high-frequency checks
 :::
 :::
 
@@ -481,8 +488,6 @@ HOW AI CAN HELP
 - Pull together the literature and how other surveys measure the same thing
 - Find questions other teams have already tested, instead of starting from scratch
 - Check wording for the usual problems: two questions in one, vague terms, no time period
-- List every preparation step, check none is missing, and build the timeline
-- Draft the terms of reference for the survey firm
 - Translate into widely spoken languages
 :::
 
@@ -503,17 +508,6 @@ Common AI platforms can translate into widely spoken languages. Have a speaker r
 A searchable, AI-supported database, plus a module builder, to help teams build questions and modules. People stay in the loop.
 :::
 
-::: {.res}
-[survey-prep-timeline]{.res-name}[DRAFT]{.pill .draft}
-
-Lists every prep step, checks none is missing, and builds a timeline back from the start of data collection. [Link](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/survey-prep-timeline)
-:::
-
-::: {.res}
-[tor-development-impact]{.res-name}[DRAFT]{.pill .draft}
-
-Writes a survey firm terms of reference from the standard template, or reviews one. [Link](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/tor-development-impact)
-:::
 :::
 ::::
 
@@ -526,10 +520,10 @@ Writes a survey firm terms of reference from the standard template, or reviews o
 Others are working on AI for questionnaire design and testing too: LLM pretesting of cross-cultural surveys (Adhikari et al.), ChatGPT for questionnaire pretesting (Olivos and Liu), and an ISER working paper on how well LLMs find flaws in survey questions. The World Bank AI4Data cookbook also describes matching new questions to a question bank (the Global Question Bank workstream). We are building on that, with a focus on the instruments our own teams use.
 :::
 
-## [STAGE 2 OF 5 | PROGRAMMING AND TESTING]{.stagelabel}Programming and testing
+## [STAGE 2 OF 5 | PROGRAMMING, TESTING AND PILOT]{.stagelabel}Programming, testing and pilot
 
 ::: {.sub}
-From a paper questionnaire to a working, tested form.
+From a paper questionnaire to a working form, tested and ready to pilot.
 :::
 
 :::::: {.body}
@@ -552,7 +546,7 @@ RESOURCES
 :::
 
 ::: {.res}
-[SurveyCTO skill]{.res-name}[EXTERNAL]{.pill .avail}
+[SurveyCTO skill]{.res-name}[PARTNERS]{.pill .partner}
 
 SurveyCTO's own AI agent skill (public beta) for building, editing and debugging forms. [Link](https://github.com/surveycto/surveycto-agent-skill)
 :::
@@ -560,20 +554,15 @@ SurveyCTO's own AI agent skill (public beta) for building, editing and debugging
 ::: {.res}
 [xlsform-paper-sync]{.res-name}[DRAFT]{.pill .draft}
 
-Compares paper and programmed versions (flow, wording, choices, skips, constraints), and goes from paper to form or form to paper. [Link](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/xlsform-paper-sync)
+Compares paper and programmed versions (flow, wording, choices, skips, constraints), and goes from paper to form or form to paper. [Link](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/xlsform-paper-sync)
 :::
 
 ::: {.res}
-[Survey tester toolkit]{.res-name}[EXTERNAL]{.pill .avail}
+[Survey tester toolkit]{.res-name}[PARTNERS, DRAFT]{.pill .partner}
 
-SurveyCTO tools for testing a form before fieldwork. [Link](https://github.com/surveycto/survey-tester-toolkit)
+SurveyCTO's tools for testing a form before fieldwork, including synthetic respondents that run through the form to test skip logic and paths. [Link](https://github.com/surveycto/survey-tester-toolkit)
 :::
 
-::: {.res}
-[Synthetic testing]{.res-name}[IN THE WORKS]{.pill .works}
-
-Imaginary respondents run through the programmed SurveyCTO form to test skip logic and paths.
-:::
 :::
 ::::
 
@@ -586,7 +575,7 @@ Imaginary respondents run through the programmed SurveyCTO form to test skip log
 This is the stage we go deep on in the hands-on part. xlsform-paper-sync is a draft, so feedback from real forms is very helpful.
 :::
 
-## [STAGE 3 OF 5 | RESPONSE COLLECTION AND FIELD WORK]{.stagelabel}Response collection and field work
+## [STAGE 3 OF 5 | FIELD LOGISTICS]{.stagelabel}Field logistics {.dense}
 
 ::: {.sub}
 Get the team ready for the field, and keep an eye on things once it starts.
@@ -599,6 +588,7 @@ Get the team ready for the field, and keep an eye on things once it starts.
 HOW AI CAN HELP
 :::
 
+- Check the preparation steps, build the timeline, and draft the terms of reference for the survey firm
 - Build the enumerator training plan: the agenda, a plan for quizzes and tests, a plan for field practice, and the selection steps
 - Write the enumerator manual from your form
 - Practice interviews with an AI playing the respondent
@@ -612,15 +602,27 @@ RESOURCES
 :::
 
 ::: {.res}
+[survey-prep-timeline]{.res-name}[DRAFT]{.pill .draft}
+
+Lists every prep step, checks none is missing, and builds a timeline back from the start of data collection. [Link](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/survey-prep-timeline)
+:::
+
+::: {.res}
+[tor-development-impact]{.res-name}[DRAFT]{.pill .draft}
+
+Writes a survey firm terms of reference from the standard template, or reviews one. [Link](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/tor-development-impact)
+:::
+
+::: {.res}
 [enum-training-plan]{.res-name}[DRAFT]{.pill .draft}
 
-Builds a training agenda, quiz and test plan, field practice plan and selection steps. [Link](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/enum-training-plan)
+Builds a training agenda, quiz and test plan, field practice plan and selection steps. [Link](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/enum-training-plan)
 :::
 
 ::: {.res}
 [enum-manual]{.res-name}[DRAFT]{.pill .draft}
 
-Writes an enumerator manual from your form and your answers to a few questions. [Link](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/enum-manual)
+Writes an enumerator manual from your form and your answers to a few questions. [Link](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/enum-manual)
 :::
 
 ::: {.res}
@@ -653,8 +655,7 @@ Catch problems while the team is still in the field.
 HOW AI CAN HELP
 :::
 
-- Transcribe and translate recorded interviews, then review them (see the LSMS audio audits)
-- Set up back checks
+- Transcribe and translate recorded interviews, then review them
 - Spot odd patterns, skipped questions and changes to the question wording
 - Pick which interviews a supervisor should look at first
 - Summarize the findings so supervisors can act on them
@@ -666,7 +667,7 @@ RESOURCES
 :::
 
 ::: {.res}
-[HFC agent skill]{.res-name}[EXTERNAL]{.pill .avail}
+[HFC agent skill]{.res-name}[PARTNERS]{.pill .partner}
 
 Builds a data quality plan, develops and runs high-frequency checks, and generates a report. [Link](https://github.com/AigleBlanc/hfc-agent-skill)
 :::
@@ -730,7 +731,7 @@ Reviews code and documentation without running it, and reports findings by sever
 ::: {.res}
 [Reproducibility and analysis skills]{.res-name}[AVAILABLE]{.pill .avail}
 
-A good set from the AI Bootcamp materials ([Materials](https://www.worldbank.org/en/about/unit/unit-dec/impactevaluation/analytics/impact-analytics/enablingresearch)), plus external libraries such as [EconAgentSkills](https://github.com/JonasWeinert/EconAgentSkills).
+A good set from the AI Bootcamp materials ([Materials](https://www.worldbank.org/en/about/unit/unit-dec/impactevaluation/analytics/impact-analytics/enablingresearch)), plus other skills libraries such as [EconAgentSkills](https://github.com/JonasWeinert/EconAgentSkills).
 :::
 
 ::: {.res}
@@ -764,13 +765,13 @@ Green means you can use it today. Outlined means a draft to test. Amber means we
 
 :::::: {.body}
 ::: {.matrix}
-| Stage | READY TO USE | DRAFT | IN THE WORKS | UPCOMING AND PARTNERS |
+| Stage | READY TO USE | DRAFT | IN THE WORKS | PARTNERS |
 |:--------|:--------|:--------|:--------|:--------|
-| Survey design | Translation (common AI platforms) | survey-prep-timeline<br>tor-development-impact | Instrument database | |
-| Programming and testing | SurveyCTO skill<br>Survey tester toolkit | xlsform-paper-sync | Synthetic testing | |
-| Response collection and field work | | enum-training-plan<br>enum-manual | | IVR and chatbots (LSMS) |
-| Data quality checks | HFC agent skill<br>iehfc | | | Audio audits (LSMS) |
-| Cleaning, analysis and publication | Code review skill<br>Reproducibility and analysis skills<br>EconAgentSkills (external) | | PII review (MDL)<br>MDL publication skill | |
+| Survey design | Translation (common AI platforms) | | Instrument database | |
+| Programming, testing and pilot | | xlsform-paper-sync | | SurveyCTO skill (partner)<br>Survey tester toolkit|
+| Field logistics | | survey-prep-timeline<br>tor-development-impact<br>enum-training-plan<br>enum-manual | | IVR and chatbots (LSMS) |
+| Data quality checks | HFC agent (Claude only) | | | Audio audits (LSMS) |
+| Cleaning, analysis and publication | Code review skill<br>Reproducibility and analysis skills<br>EconAgentSkills | | PII review (MDL)<br>MDL publication skill | |
 :::
 
 ::: {.legend}
@@ -808,13 +809,13 @@ WHY START HERE
 ::: {.res}
 [survey-toolkit]{.res-name}[DRAFT]{.pill .draft}
 
-The overall starting point for all the skills. Tell it what you are working on and it points you to the right one. [Link](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/survey-toolkit)
+The overall starting point for all the skills. Tell it what you are working on and it points you to the right one. [Link](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/survey-toolkit)
 :::
 
 ::: {.res}
-[Everything else is a skill]{.res-name}
+[Calls on other skills]{.res-name}
 
-Planning, forms, training, quality checks and publication each have their own skill or tool, as we saw stage by stage.
+It calls on the relevant skills we discussed, based on the task.
 :::
 
 ::: {.res}
@@ -946,7 +947,7 @@ Full reproducibility is not easy to achieve in the end.
 
 # [SECTION 04]{.kicker}Hands-on: try the skills {.divider background-color="#530153"}
 
-## The hands-on, in five parts {.roomy}
+## The hands-on, in four parts {.roomy}
 
 :::::: {.body}
 **Install a skill and try it on real survey work.**
@@ -954,67 +955,16 @@ Full reproducibility is not easy to achieve in the end.
 ::: {.agenda}
 1. **Meet the skills.** What each skill does.
 2. **Your own project.** Pick any skill and try it on work you already have.
-3. **Get set up.** What a skill is, what you need, and how to install one.
-4. **The demo.** Go from a paper questionnaire to a working XLSForm, with a real DIME survey.
-5. **Check the results.** What to look for, and what to watch out for.
+3. **The demo.** Go from a paper questionnaire to a working XLSForm, with a demo based on a fielded survey.
+4. **Check the results.** What to look for, and what to watch out for.
 :::
 ::::::
 
 ::: {.notes}
-The section runs in five parts. The signpost at the top of each slide says which part you are in. You can try a skill on your own project, or follow the demo.
+The section runs in four parts. The signpost at the top of each slide says which part you are in. You can try a skill on your own project, or follow the demo. How skills work and how to install them are in the appendix.
 :::
 
-## [HANDS-ON | 1 OF 5 | MEET THE SKILLS]{.stagelabel}What `xlsform-paper-sync` does
-
-:::::: {.body}
-::: {.grid2 .big .tight}
-::: {.card}
-::: {.cardhead}
-[1]{.letter} REVIEW A FORM
-:::
-
-::: {.lead}
-Looks at the name, label, relevant and constraint columns and flags anything that looks wrong.
-:::
-:::
-
-::: {.card}
-::: {.cardhead}
-[2]{.letter} COMPARE PAPER AND FORM
-:::
-
-::: {.lead}
-Checks flow, wording, choice lists, skip logic and constraints, and lists the differences.
-:::
-:::
-
-::: {.card}
-::: {.cardhead}
-[3]{.letter} PAPER TO FORM
-:::
-
-::: {.lead}
-Creates a first version of the form from a paper questionnaire, working with the SurveyCTO skill.
-:::
-:::
-
-::: {.card}
-::: {.cardhead}
-[4]{.letter} FORM TO PAPER
-:::
-
-::: {.lead}
-Creates a paper version from an existing form, so reviewers can read it without opening the XLSForm.
-:::
-:::
-:::
-
-::: {.caveat .purple}
-**GOOD TO KNOW** It works from Markdown, with no custom Python. It is a draft, so feedback from real forms is very welcome. [Skill](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/xlsform-paper-sync)
-:::
-::::::
-
-## [HANDS-ON | 1 OF 5 | MEET THE SKILLS]{.stagelabel}What the planning skills do
+## [HANDS-ON | 1 OF 4 | MEET THE SKILLS]{.stagelabel}What the planning skills do
 
 :::::: {.body}
 ::: {.grid2 .big .tight}
@@ -1061,11 +1011,86 @@ It can also review a terms of reference you already have.
 :::
 
 ::: {.caveat .purple}
-**BOTH ARE DRAFTS** Try them on a real project and tell us what to fix. [survey-prep-timeline](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/survey-prep-timeline) | [tor-development-impact](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/tor-development-impact)
+**BOTH ARE DRAFTS** Try them on a real project and tell us what to fix. [survey-prep-timeline](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/survey-prep-timeline) | [tor-development-impact](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/tor-development-impact)
 :::
 ::::::
 
-## [HANDS-ON | 1 OF 5 | MEET THE SKILLS]{.stagelabel}What the training skills do
+## [HANDS-ON | 1 OF 4 | MEET THE SKILLS]{.stagelabel}What the SurveyCTO and XLSForm skills do
+
+:::::: {.body}
+::: {.grid3 .big .compact}
+::: {.card}
+::: {.cardhead}
+[1]{.letter} PAPER TO FORM
+:::
+
+::: {.lead}
+`xlsform-paper-sync` creates a first version of the form from a paper questionnaire, working with the SurveyCTO skill.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[2]{.letter} FORM TO PAPER
+:::
+
+::: {.lead}
+It creates a paper version from an existing form, so reviewers can read it without opening the XLSForm.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[3]{.letter} COMPARE PAPER AND FORM
+:::
+
+::: {.lead}
+It checks flow, wording, choice lists, skip logic and constraints, and lists the differences.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[4]{.letter} REVIEW A FORM
+:::
+
+::: {.lead}
+It looks at the name, label, relevant and constraint columns and flags anything that looks wrong.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[5]{.letter} CREATE AND EDIT FORMS
+:::
+
+::: {.lead}
+The SurveyCTO skill helps create forms from a description in plain language, and edit, debug, translate and convert them.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[6]{.letter} TEST BEFORE FIELDWORK
+:::
+
+::: {.lead}
+The survey tester toolkit gives you tools to test a SurveyCTO form before fieldwork.
+:::
+:::
+
+:::
+
+::: {.caveat .purple}
+**DRAFT AND BETA** `xlsform-paper-sync` is a draft and works from Markdown, with no custom Python. SurveyCTO says its skill is in public beta. Review the output. [xlsform-paper-sync](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/xlsform-paper-sync) | [SurveyCTO skill](https://github.com/surveycto/surveycto-agent-skill) | [Tester toolkit](https://github.com/surveycto/survey-tester-toolkit)
+:::
+::::::
+
+::: {.notes}
+xlsform-paper-sync is a draft, so feedback from real forms is very helpful. SurveyCTO describes its skill as a public beta that can make mistakes.
+:::
+
+## [HANDS-ON | 1 OF 4 | MEET THE SKILLS]{.stagelabel}What the training skills do
 
 :::::: {.body}
 ::: {.grid2 .big .tight}
@@ -1112,11 +1137,11 @@ It sets out the steps for selecting enumerators.
 :::
 
 ::: {.caveat .purple}
-**BOTH ARE DRAFTS** `enum-manual` works from Markdown, with no custom Python. [enum-training-plan](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/enum-training-plan) | [enum-manual](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/enum-manual)
+**BOTH ARE DRAFTS** `enum-manual` works from Markdown, with no custom Python. [enum-training-plan](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/enum-training-plan) | [enum-manual](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/enum-manual)
 :::
 ::::::
 
-## [HANDS-ON | 1 OF 5 | MEET THE SKILLS]{.stagelabel}What the HFC agent skill does
+## [HANDS-ON | 1 OF 4 | MEET THE SKILLS]{.stagelabel}What the HFC agent skill does
 
 :::::: {.body}
 ::: {.grid2 .big .tight}
@@ -1168,61 +1193,10 @@ Applies fixes to a separate copy of the data. Your original export is never touc
 ::::::
 
 ::: {.notes}
-Based on the skill's README: 14 check modules, a short and a detailed HTML report, a shared issue_tracking.xlsx, and an Updated Data folder so raw data is never changed. It is built by someone outside our team, so it is shown as external.
+Based on the skill's README: 14 check modules, a short and a detailed HTML report, a shared issue_tracking.xlsx, and an Updated Data folder so raw data is never changed. It is built by someone outside our team, so it is shown as a partner skill.
 :::
 
-## [HANDS-ON | 1 OF 5 | MEET THE SKILLS]{.stagelabel}What the SurveyCTO tools do
-
-:::::: {.body}
-::: {.grid2 .big .tight}
-::: {.card}
-::: {.cardhead}
-[1]{.letter} CREATE FORMS
-:::
-
-::: {.lead}
-The SurveyCTO skill helps create forms from a description in plain language, and edit and debug them.
-:::
-:::
-
-::: {.card}
-::: {.cardhead}
-[2]{.letter} TRANSLATE FORMS
-:::
-
-::: {.lead}
-It can help translate a form into other languages.
-:::
-:::
-
-::: {.card}
-::: {.cardhead}
-[3]{.letter} CONVERT OTHER FORMS
-:::
-
-::: {.lead}
-It can help turn forms from other platforms into SurveyCTO forms.
-:::
-:::
-
-::: {.card}
-::: {.cardhead}
-[4]{.letter} TEST BEFORE FIELDWORK
-:::
-
-::: {.lead}
-The survey tester toolkit gives you tools to test a SurveyCTO form before fieldwork.
-:::
-:::
-
-:::
-
-::: {.caveat}
-**BETA, SO REVIEW** SurveyCTO says its skill is in public beta and can make mistakes. Always review the output before you use it. [SurveyCTO skill](https://github.com/surveycto/surveycto-agent-skill) | [Tester toolkit](https://github.com/surveycto/survey-tester-toolkit)
-:::
-::::::
-
-## [HANDS-ON | 2 OF 5 | YOUR OWN PROJECT]{.stagelabel}Two ways to try a skill
+## [HANDS-ON | 2 OF 4 | YOUR OWN PROJECT]{.stagelabel}Two ways to try a skill
 
 :::::: {.body}
 ::: {.grid2 .big .tight .tall2}
@@ -1242,28 +1216,28 @@ Pick **any skill** and try it on a form, plan or dataset you already have.
 :::
 
 ::: {.lead}
-Use the FANSEP demo folder and `xlsform-paper-sync`, with a real DIME survey from Nepal. [Demo files](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
+Use the demo folder and `xlsform-paper-sync`, based on a fielded survey. [Demo files](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
 :::
 :::
 :::
 
 ::: {.caveat .purple}
-**NOT SURE WHICH SKILL?** Ask [`survey-toolkit`](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/survey-toolkit). It asks a few questions and points you to the right one.
+**NOT SURE WHICH SKILL?** Ask [`survey-toolkit`](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/survey-toolkit). It asks a few questions and points you to the right one.
 :::
 ::::::
 
-## [HANDS-ON | 2 OF 5 | YOUR OWN PROJECT]{.stagelabel}Your own project: set up {.roomy}
+## [HANDS-ON | 2 OF 4 | YOUR OWN PROJECT]{.stagelabel}Your own project: set up {.roomy}
 
 :::::: {.body}
 1. Pick a skill from the last few slides
-2. Install it the way its README says (usually into `.agents/skills/`). The set-up slides come next
+2. Install it the way its README says (usually into `.agents/skills/`). The appendix shows how
 3. Open your project folder in VS Code: **File > Open Folder** (the folder, not a single file)
 4. Open the Copilot Chat or Claude Code panel
 
 Always work on copies of your files.
 ::::::
 
-## [HANDS-ON | 2 OF 5 | YOUR OWN PROJECT]{.stagelabel}Your own project: what to ask {.asktable}
+## [HANDS-ON | 2 OF 4 | YOUR OWN PROJECT]{.stagelabel}Your own project: what to ask {.asktable}
 
 ::: {.sub}
 Start any request with "Read [skill-name]/SKILL.md and use it to...". These are ideas to adapt.
@@ -1272,16 +1246,169 @@ Start any request with "Read [skill-name]/SKILL.md and use it to...". These are 
 :::::: {.body}
 | Skill | A first request to try |
 |:--------|:--------|
-| [`survey-prep-timeline`](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/survey-prep-timeline) | Check my survey preparation plan and build a timeline back from the start of data collection |
-| [`tor-development-impact`](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/tor-development-impact) | Create a terms of reference for a survey firm for [PROJECT], or review this one |
-| [`xlsform-paper-sync`](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/xlsform-paper-sync) | Compare [PAPER QUESTIONNAIRE] with [XLSFORM] and list every difference |
-| [`enum-training-plan`](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/enum-training-plan) | Build a training plan for enumerators for [XLSFORM] |
-| [`enum-manual`](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/enum-manual) | Write an enumerator manual from [XLSFORM] |
-| [HFC agent skill](https://github.com/AigleBlanc/hfc-agent-skill) | Run HFCs |
+| [`survey-prep-timeline`](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/survey-prep-timeline) | Check my survey preparation plan and build a timeline back from the start of data collection |
+| [`tor-development-impact`](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/tor-development-impact) | Create a terms of reference for a survey firm for [PROJECT], or review this one |
 | [SurveyCTO skill](https://github.com/surveycto/surveycto-agent-skill) | Create a form from this description: [DESCRIPTION] |
+| [`xlsform-paper-sync`](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/xlsform-paper-sync) | Compare [PAPER QUESTIONNAIRE] with [XLSFORM] and list every difference |
+| [`enum-training-plan`](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/enum-training-plan) | Build a training plan for enumerators for [XLSFORM] |
+| [`enum-manual`](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/enum-manual) | Write an enumerator manual from [XLSFORM] |
+| [HFC agent skill](https://github.com/AigleBlanc/hfc-agent-skill) | Run HFCs |
 ::::::
 
-## [HANDS-ON | 3 OF 5 | GET SET UP]{.stagelabel}What is an AI skill?
+## [HANDS-ON | 3 OF 4 | THE DEMO]{.stagelabel}The demo project
+
+::: {.sub}
+Taken from an actually fielded survey, available in the [World Bank Microdata Library](https://microdata.worldbank.org/catalog/4557). We use two modules: the household roster and farmer group membership.
+:::
+
+:::::: {.body}
+::: {.grid3 .big}
+::: {.card}
+::: {.cardhead}
+[A]{.letter} FORM TO PAPER
+:::
+
+::: {.lead}
+Start with the XLSForm. Make a paper questionnaire a reviewer can read.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[B]{.letter} PAPER TO FORM
+:::
+
+::: {.lead}
+Start with the paper questionnaire. Build the form, then compare it with the real one.
+:::
+:::
+
+::: {.card}
+::: {.cardhead}
+[C]{.letter} FIND THE DIFFERENCES
+:::
+
+::: {.lead}
+A paper questionnaire and a form that do not quite match. How many differences can you find?
+:::
+:::
+:::
+::::::
+
+::: {.notes}
+The answer key and the list of planted differences are in the facilitator-notes folder. Source: Microdata Library, reference ID NPL_2021_FANSEPIE-BL_v01_M, DOI 10.48529/0kye-j387.
+:::
+
+## [HANDS-ON | 3 OF 4 | THE DEMO]{.stagelabel}Demo: set up {.roomy}
+
+:::::: {.body}
+1. Download the demo folder from GitHub: [demo files](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
+2. Unzip it and save the `fansep-demo` folder on your computer
+3. Copy the skills ([xlsform-paper-sync](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness/xlsform-paper-sync) and the [SurveyCTO skill](https://github.com/surveycto/surveycto-agent-skill)) into its `.agents/skills/` folder
+4. Open the demo folder in VS Code: **File > Open Folder**
+5. Open the Copilot Chat or Claude Code panel
+
+```text
+fansep-demo/
+├── .agents/skills/                       (the skills go here)
+├── 01-demo-form/                         the two modules, as an XLSForm
+├── 02-exercise-A-form-to-paper/
+├── 03-exercise-B-paper-to-form/
+└── 04-exercise-C-find-the-differences/
+```
+::::::
+
+## [HANDS-ON | 3 OF 4 | THE DEMO]{.stagelabel}Exercise A: form to paper {.exercise}
+
+:::::: {.body}
+**Goal:** make a paper questionnaire from the XLSForm.
+
+**Files:** [demo files](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
+
+```text
+Read xlsform-paper-sync/SKILL.md and use it to create a paper
+questionnaire from 01-demo-form/fansep_demo_modules.xlsx.
+Use the English labels. Save it as a Word file. Do not change the form.
+```
+
+**Check:**
+
+- Are all the questions there, in the right order?
+- Does the paper show who is asked what, and the valid answers?
+- Is the original form unchanged?
+::::::
+
+## [HANDS-ON | 3 OF 4 | THE DEMO]{.stagelabel}Exercise B: paper to form {.exercise}
+
+:::::: {.body}
+**Goal:** build the form from the paper questionnaire, then compare it with the real one.
+
+**Files:** [demo files](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
+
+```text
+1. Read xlsform-paper-sync/SKILL.md and the SurveyCTO skill. Create an
+   XLSForm from 03-exercise-B-paper-to-form/paper_questionnaire.docx.
+2. Compare it with 01-demo-form/fansep_demo_modules.xlsx and list every
+   difference. Say which ones matter and which are probably harmless.
+```
+
+**Check:**
+
+- Did it build both repeat groups, with matching skip logic and constraints?
+- Which differences are real mistakes, and which are harmless?
+::::::
+
+## [HANDS-ON | 3 OF 4 | THE DEMO]{.stagelabel}Exercise C: find the differences {.exercise}
+
+:::::: {.body}
+**Goal:** find where a form no longer matches its paper questionnaire. Some differences have been planted.
+
+**Files:** [demo files](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
+
+```text
+Read xlsform-paper-sync/SKILL.md and use it to compare the paper
+questionnaire with the form in 04-exercise-C-find-the-differences/.
+For each difference give the question, what each says, and where to
+fix it. Do not change any files.
+```
+
+**Check:**
+
+- Is each difference real? Open the cell it points to.
+- Is it clear enough to fix?
+- Did it miss any you found by hand?
+::::::
+
+## [HANDS-ON | 4 OF 4 | CHECK THE RESULTS]{.stagelabel}Check what comes back {.roomy}
+
+:::::: {.body}
+- Did it find the right files and say what it could not read?
+- Do the differences it lists match what you can see yourself?
+- Did it miss a skip pattern or a constraint you know is there?
+- Did it change anything you did not ask it to change?
+- Does the form behave as expected when you test it in SurveyCTO?
+
+Fix problems before you accept the output. Tell it what it got wrong and ask again.
+::::::
+
+## [HANDS-ON | 4 OF 4 | CHECK THE RESULTS]{.stagelabel}What to watch for {.roomy}
+
+:::::: {.body}
+- **It is a draft.** Expect to correct things, and tell us what you find.
+- **Paper and form can both be out of date.** The assistant cannot know which one is right. You decide.
+- **Give it context.** Tell the assistant about your survey: its purpose, protocol, sample and languages. Without that, its answers are less trustworthy.
+- **It can only check what you give it.** If the paper version is missing a page, so is the check.
+- **Test the form for real.** Use the [survey tester toolkit](https://github.com/surveycto/survey-tester-toolkit) or a test run in SurveyCTO before fieldwork.
+- **If Copilot Chat shows a Claude CLI error,** start a new chat and check that **Local** is selected.
+::::::
+
+## Start with the bottleneck, not the technology. {.closing background-color="#530153"}
+
+Questions and discussion
+
+# [APPENDIX]{.kicker}Background and set-up {.divider background-color="#530153"}
+
+## [APPENDIX]{.stagelabel}What is an AI skill?
 
 :::::: {.body}
 ::: {.card .lead}
@@ -1320,7 +1447,7 @@ Our task-specific steps and files, on top of what the assistant already knows ho
 Plain-language version: a skill is a folder with a file of instructions (SKILL.md) and any supporting material. The agent reads it when it needs it.
 :::
 
-## [HANDS-ON | 3 OF 5 | GET SET UP]{.stagelabel}A skill makes good practice easy to repeat {.bigtable}
+## [APPENDIX]{.stagelabel}A skill makes good practice easy to repeat {.bigtable}
 
 :::::: {.body}
 | A prompt on its own | A prompt using the skill |
@@ -1335,10 +1462,10 @@ Plain-language version: a skill is a folder with a file of instructions (SKILL.m
 :::
 ::::::
 
-## [HANDS-ON | 3 OF 5 | GET SET UP]{.stagelabel}How to install a skill {.roomy}
+## [APPENDIX]{.stagelabel}How to install a skill {.roomy}
 
 :::::: {.body}
-1. Get the skill folder from the [skills library](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness)
+1. Get the skill folder from the [skills library](https://github.com/dime-worldbank/coding-agents-hub/tree/main/skills-library/survey-readiness)
 2. Create a `.agents/skills/` folder at the root of your project
 3. Copy the **complete** skill folder into it
 4. Open the project in VS Code and tell the assistant to read the skill's `SKILL.md`
@@ -1355,7 +1482,7 @@ your-project/
 `.agents/skills/` is a convention. Use your assistant's own skills folder if it has one.
 ::::::
 
-## [HANDS-ON | 3 OF 5 | GET SET UP]{.stagelabel}Some skills have their own set-up
+## [APPENDIX]{.stagelabel}Some skills have their own set-up
 
 :::::: {.body}
 ::: {.grid3 .big}
@@ -1399,154 +1526,4 @@ Needs Claude Code, R and the OneDrive app. You copy it into `.claude/skills/` an
 Sources: the SurveyCTO page on its AI agent skill (public beta, June 2026), and the HFC agent skill README on GitHub.
 
 :::
-
-## [HANDS-ON | 4 OF 5 | THE DEMO]{.stagelabel}The demo project: a real DIME survey
-
-::: {.sub}
-Food and Nutrition Security Enhancement Project baseline, Nepal 2021. A household survey collected with SurveyCTO, and public in the [Microdata Library](https://microdata.worldbank.org/catalog/4557). We use two modules: the household roster and farmer group membership.
-:::
-
-:::::: {.body}
-::: {.grid3 .big}
-::: {.card}
-::: {.cardhead}
-[A]{.letter} FORM TO PAPER
-:::
-
-::: {.lead}
-Start with the XLSForm. Make a paper questionnaire a reviewer can read.
-:::
-:::
-
-::: {.card}
-::: {.cardhead}
-[B]{.letter} PAPER TO FORM
-:::
-
-::: {.lead}
-Start with the paper questionnaire. Build the form, then compare it with the real one.
-:::
-:::
-
-::: {.card}
-::: {.cardhead}
-[C]{.letter} FIND THE DIFFERENCES
-:::
-
-::: {.lead}
-A paper questionnaire and a form that do not quite match. How many differences can you find?
-:::
-:::
-:::
-::::::
-
-::: {.notes}
-The answer key and the list of planted differences are in the facilitator-only folder. Do not show them to participants. Source: Microdata Library, reference ID NPL_2021_FANSEPIE-BL_v01_M, DOI 10.48529/0kye-j387.
-:::
-
-## [HANDS-ON | 4 OF 5 | THE DEMO]{.stagelabel}Demo: set up {.roomy}
-
-:::::: {.body}
-1. Download the demo folder from GitHub: [demo files](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
-2. Copy the skills ([xlsform-paper-sync](https://github.com/dime-worldbank/coding-agents-hub/tree/survey-readiness/skills-library/survey-readiness/xlsform-paper-sync) and the [SurveyCTO skill](https://github.com/surveycto/surveycto-agent-skill)) into its `.agents/skills/` folder
-3. Open the demo folder in VS Code: **File > Open Folder**
-4. Open the Copilot Chat or Claude Code panel
-
-```text
-fansep-demo/
-├── .agents/skills/                       (the skills go here)
-├── 01-demo-form/                         the two modules, as an XLSForm
-├── 02-exercise-A-form-to-paper/
-├── 03-exercise-B-paper-to-form/
-└── 04-exercise-C-find-the-differences/
-```
-::::::
-
-## [HANDS-ON | 4 OF 5 | THE DEMO]{.stagelabel}Exercise A: form to paper {.exercise}
-
-:::::: {.body}
-**Goal:** make a paper questionnaire from the XLSForm.
-
-**Files:** [demo files](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
-
-```text
-Read xlsform-paper-sync/SKILL.md and use it to create a paper
-questionnaire from 01-demo-form/fansep_demo_modules.xlsx.
-Use the English labels. Save it as a Word file. Do not change the form.
-```
-
-**Check:**
-
-- Are all the questions there, in the right order?
-- Does the paper show who is asked what, and the valid answers?
-- Is the original form unchanged?
-::::::
-
-## [HANDS-ON | 4 OF 5 | THE DEMO]{.stagelabel}Exercise B: paper to form {.exercise}
-
-:::::: {.body}
-**Goal:** build the form from the paper questionnaire, then compare it with the real one.
-
-**Files:** [demo files](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
-
-```text
-1. Read xlsform-paper-sync/SKILL.md and the SurveyCTO skill. Create an
-   XLSForm from 03-exercise-B-paper-to-form/paper_questionnaire.docx.
-2. Compare it with 01-demo-form/fansep_demo_modules.xlsx and list every
-   difference. Say which ones matter and which are probably harmless.
-```
-
-**Check:**
-
-- Did it build both repeat groups, with matching skip logic and constraints?
-- Which differences are real mistakes, and which are harmless?
-::::::
-
-## [HANDS-ON | 4 OF 5 | THE DEMO]{.stagelabel}Exercise C: find the differences {.exercise}
-
-:::::: {.body}
-**Goal:** find where a form no longer matches its paper questionnaire. Some differences have been planted.
-
-**Files:** [demo files](https://github.com/dime-worldbank/ai-research-training/tree/ai-surveys/sessions/ai-surveys/materials)
-
-```text
-Read xlsform-paper-sync/SKILL.md and use it to compare the paper
-questionnaire with the form in 04-exercise-C-find-the-differences/.
-For each difference give the question, what each says, and where to
-fix it. Do not change any files.
-```
-
-**Check:**
-
-- Is each difference real? Open the cell it points to.
-- Is it clear enough to fix?
-- Did it miss any you found by hand?
-::::::
-
-## [HANDS-ON | 5 OF 5 | CHECK THE RESULTS]{.stagelabel}Check what comes back {.roomy}
-
-:::::: {.body}
-- Did it find the right files and say what it could not read?
-- Do the differences it lists match what you can see yourself?
-- Did it miss a skip pattern or a constraint you know is there?
-- Did it change anything you did not ask it to change?
-- Does the form behave as expected when you test it in SurveyCTO?
-
-Fix problems before you accept the output. Tell it what it got wrong and ask again.
-::::::
-
-## [HANDS-ON | 5 OF 5 | CHECK THE RESULTS]{.stagelabel}What to watch for {.roomy}
-
-:::::: {.body}
-- **It is a draft.** Expect to correct things, and tell us what you find.
-- **Paper and form can both be out of date.** The assistant cannot know which one is right. You decide.
-- **Give it context.** Tell the assistant about your survey: its purpose, protocol, sample and languages. Without that, its answers are less trustworthy.
-- **It can only check what you give it.** If the paper version is missing a page, so is the check.
-- **Test the form for real.** Use the [survey tester toolkit](https://github.com/surveycto/survey-tester-toolkit) or a test run in SurveyCTO before fieldwork.
-- **If Copilot Chat shows a Claude CLI error,** start a new chat and check that **Local** is selected.
-::::::
-
-## Start with the bottleneck, not the technology. {.closing background-color="#530153"}
-
-Questions and discussion
 
