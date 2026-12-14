@@ -23,6 +23,7 @@ A series of stand-alone sessions on using AI tools across the research lifecycle
 | 6 | [AI Skills for Code Review]({{ '/sessions/ai-skills-review-code/' | relative_url }}) | Nov 9 | **Available** &middot; [Slides →]({{ '/sessions/ai-skills-review-code/slides/' | relative_url }}) |
 | 7 | [AI Skills for Reproducible Research]({{ '/sessions/ai-skills-reproducibility/' | relative_url }}) | Dec 2 | **Available** &middot; [Slides →]({{ '/sessions/ai-skills-reproducibility/slides/' | relative_url }}) |
 | 8 | [Making Your Workflows AI-Enabled]({{ '/sessions/ai-enabled-workflows/' | relative_url }}) | Dec 3 | **Available** &middot; [Slides →]({{ '/sessions/ai-enabled-workflows/slides/' | relative_url }}) |
+| 9 | [AI for Quantitative Surveys]({{ '/sessions/ai-surveys/' | relative_url }}) | Dec 14 | **Available** &middot; [Slides →]({{ '/sessions/ai-surveys/slides/' | relative_url }}) |
 
 ## AI Sprint
 
